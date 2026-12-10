@@ -121,7 +121,7 @@ def cd_fig():
         ax.plot([r, r], [0.8, yy], color=INK, lw=0.6); ax.plot([r, 1 if left else k], [yy, yy], color=INK, lw=0.6)
         ax.text(0.97 if left else k + 0.03, yy, f'{n} ({float(__import__("decimal").Decimal(str(round(r, 6))).quantize(__import__("decimal").Decimal("0.01"), __import__("decimal").ROUND_HALF_UP)):.2f})', ha='right' if left else 'left', va='center', fontsize=7)
     ax.plot([1, 1 + cd], [0.97, 0.97], color=C[7], lw=1.6); ax.text(1 + cd / 2, 1.0, f'CD = {cd:.2f}', ha='center', fontsize=7, color=INK)
-    ax.set_title(f"Mean ranks by hypervolume over {s['N']} datasets (Friedman p = {s['p']:.3g})", fontsize=8, pad=14)
+    ax.set_title(f"Mean ranks by hypervolume over {s['N']} datasets (Friedman p = {s['p']:.3f})", fontsize=8, pad=14)
     fig.savefig(f'{F}/fig_cd.png'); fig.savefig(f'{F}/fig_cd.pdf'); plt.close(fig)
 
 if __name__ == '__main__':
