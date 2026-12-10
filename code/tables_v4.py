@@ -114,8 +114,18 @@ for (ds, seed), g in main[main.dataset.isin(['German', 'Bank'])].groupby(['datas
         gf = g[g.method.isin(MEM[f])].reset_index(drop=True)
         ok = gf[gf.va_dp_crisp <= 0.05]; s_ = ok.loc[ok.va_acc.idxmax()] if len(ok) else gf.loc[gf.va_dp_crisp.idxmin()]
         CR.append(dict(dataset=ds, seed=seed, family=f, hv=hypervolume(list(zip(gf.te_acc, gf.te_dp_crisp)), maj[ds]), acc=s_.te_acc, gap=s_.te_dp_crisp))
+import glob as _g
+for ds in ['German', 'Bank']:                 # recent penalties trained against the crisp group (DiffDP) or age (GDP)
+    for fn in sorted(_g.glob(f'{R}/recent_{ds}_[0-9]*.csv')):
+        N = pd.read_csv(fn); seed = int(N.seed.iloc[0]); g0 = main[(main.dataset == ds) & (main.seed == seed) & (main.method == 'DNN')]
+        for f in ['DiffDP', 'GDP']:
+            gf = pd.concat([g0, N[N.method == f]]).reset_index(drop=True)
+            ok = gf[gf.va_dp_crisp <= 0.05]; s_ = ok.loc[ok.va_acc.idxmax()] if len(ok) else gf.loc[gf.va_dp_crisp.idxmin()]
+            CR.append(dict(dataset=ds, seed=seed, family=f, hv=hypervolume(list(zip(gf.te_acc, gf.te_dp_crisp)), maj[ds]), acc=s_.te_acc, gap=s_.te_dp_crisp))
+FN.update({'DiffDP': 'DiffDP (crisp group)', 'GDP': 'GDP (age)'})
 CR = pd.DataFrame(CR).groupby(['dataset', 'family']).mean(numeric_only=True)
-for f in TRADE:
+print('crispeval n per family', pd.DataFrame(CR).shape)
+for f in TRADE[:4] + ['DiffDP', 'GDP'] + TRADE[4:]:
     rows.append(f'| {FN[f]} | ' + ' | '.join(f"{r3(CR.loc[(d, f), 'hv'])} | {r3(CR.loc[(d, f), 'acc'])} / {r3(CR.loc[(d, f), 'gap'])}" for d in ['German', 'Bank']) + ' |')
 w('crispeval', '\n'.join(rows)); print(CR.round(3))
 

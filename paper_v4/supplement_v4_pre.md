@@ -10,13 +10,13 @@ Section, equation, proposition and table numbers without the prefix S refer to t
 
 # S1. Hyperparameters and protocol details
 
-**Table S1** Hyperparameters and their origin. "A priori": fixed before any experiment. "Pilot": chosen in pilot runs on split 0 of Adult and German for rule sparsity and training stability. "Validation": selected per split on validation data. Grids: Exponentiated Gradient $\epsilon \in \{0.01,0.02,0.05,0.1\}$; adversarial debiasing $\alpha \in \{0.3,1,3\}$; DNN+FDP, FairTSK and FairTSK-0 $\lambda_f \in \{0,1,3,10,30,100\}$; FairTSK-rule $\lambda \in \{3,30,100\}$; covariance and HGR penalties $\lambda \in \{1,3,10,30,100,300\}$ ($\{0.3,\dots,100\}$ for HGR); fair tree $\theta \in \{0,0.1,0.2,0.3,0.5,0.7,0.9\}$, depth 4 or 6; FairCORELS maximum training unfairness $\{0.01,0.02,0.05,0.1\}$ and unconstrained, rules of one condition, minimum support 0.01, $c = 10^{-3}$, search budget $2 \times 10^5$ nodes, numeric inputs binarised at training quintiles. Recent penalties on the DNN (pilot: set on the validation data of split 0 to span unconstrained to constant predictions; seven values in half-decade steps, 1, 3, 10, …): fairret ℓ1 $\lambda \in \{0.003,0.01,0.03,0.1,0.3,1,3\}$, fairret KL $\{0.03,\dots,30\}$, GDP and DiffDP $\{0.01,\dots,10\}$, HSIC $\{0.3,\dots,300\}$ (Gaussian kernels of unit width on the score and on $\mu$); GDP kernel bandwidth 0.5 s.d. of the standardised age (or group label).
+**Table S1** Hyperparameters and their origin. "A priori": fixed before any experiment. "Pilot": chosen in pilot runs on split 0 of Adult and German for rule sparsity and training stability. "Validation": selected per split on validation data. Grids: Exponentiated Gradient $\epsilon \in \{0.01,0.02,0.05,0.1\}$; adversarial debiasing $\alpha \in \{0.3,1,3\}$; DNN+FDP, FairTSK and FairTSK-0 $\lambda_f \in \{0,1,3,10,30,100\}$; FairTSK-rule $\lambda \in \{3,30,100\}$; covariance and HGR penalties $\lambda \in \{1,3,10,30,100,300\}$ ($\{0.3,\dots,100\}$ for HGR); fair tree $\theta \in \{0,0.1,0.2,0.3,0.5,0.7,0.9\}$, depth 4 or 6; FairCORELS maximum training unfairness $\{0.01,0.02,0.05,0.1\}$ and unconstrained, rules of one condition, minimum support 0.01, $c = 10^{-3}$, search budget $2 \times 10^5$ nodes, numeric inputs binarised at training quintiles. Recent penalties on the DNN (pilot: set on the validation data of split 0 to span unconstrained to constant predictions; seven values in half-decade steps, 1, 3, 10, …): fairret ℓ1 $\lambda \in \{0.003,0.01,0.03,0.1,0.3,1,3\}$, fairret KL $\{0.03,\dots,30\}$, GDP and DiffDP $\{0.01,\dots,10\}$, HSIC $\{0.3,\dots,300\}$ (Gaussian kernels $\exp(-d^2)$ on the score and on $\mu$, i.e. bandwidth $1/\sqrt 2$, as in the FFB implementation); GDP kernel bandwidth 0.5 s.d. of the standardised age (or group label).
 
 | **Hyperparameter** | **Value** | **Origin** |
 |---|---|---|
-| Number of rules $L$ | 16 | A priori; ablation over 4–64 in Section 6.8 |
-| Firing temperature $\tau$ | 1 | A priori; ablation with 0.5 and 2 in Section 6.8 |
-| Load-balancing weight $\lambda_b$ | 0.1 | A priori; ablation without it in Section 6.8 |
+| Number of rules $L$ | 16 | A priori; ablation over 4–64 in Section S9 |
+| Firing temperature $\tau$ | 1 | A priori; ablation with 0.5 and 2 in Section S9 |
+| Load-balancing weight $\lambda_b$ | 0.1 | A priori; ablation without it in Section S9 |
 | Consequent sparsity $\lambda_a$ | $10^{-2}$ | Pilot, from $\{10^{-3},10^{-2},3\cdot10^{-2}\}$; no effect on accuracy |
 | Gate penalty $\lambda_\gamma$ | $10^{-2}$ | Pilot, from $\{10^{-3},10^{-2},3\cdot10^{-2},10^{-1}\}$ |
 | Initialisation | $k$-means++ seeding of centres on ≤5,000 training points; $s_{lj} = 1$; $\gamma_{lj} = 0.73$ | A priori |
@@ -25,6 +25,9 @@ Section, equation, proposition and table numbers without the prefix S refer to t
 | Epochs, early-stopping patience | 100, 10 | A priori |
 | DNN architecture | 2 hidden layers × 64 ReLU units | A priori |
 | LightGBM | 300 trees, learning rate 0.05, 31 leaves | A priori |
+| LightGBM base learner of Exponentiated Gradient (sensitivity analysis) | 100 trees, learning rate 0.1, 31 leaves | A priori; smaller than above because the reduction refits the base learner up to 50 times per configuration |
+| Share penalty $\Omega_S$ (8) | $\lambda \in \{1,3,10,30,100\}$, the grid of the total penalty; all other settings of FairTSK unchanged | A priori |
+| Mixtures of experts | 16 experts; linear softmax gate with sigmoid-linear experts, or MLP experts (one hidden layer of 16 ReLU units) with top-2 gating; load balancing 0.1, $\ell_1$ weight $10^{-2}$, Adam $10^{-2}$; penalties: rule-local $\lambda = 100$, total and share $\lambda = 10$ | A priori (same objective and protocol as FairTSK) |
 
 **Pilot choices.** On Adult, gate penalties $\lambda_{\gamma} \in \{10^{-3},10^{-2},3\cdot10^{-2},10^{-1}\}$ gave accuracies of 0.8458–0.8464; $10^{-2}$ was chosen because larger values made the zero-order model on the small datasets nearly constant. $\lambda_{a} = 10^{-2}$ was chosen among $\{10^{-3},10^{-2},3\cdot10^{-2}\}$, which did not affect accuracy. The mini-batch size was made dependent on the training-set size after the zero-order model failed to leave its initial constant prediction on German with batches of 256. Split 0 is also an evaluation split; repeating all dataset-level tests without it leaves the conclusions unchanged (FairTSK minus DNN+FDP HV difference +0.0034, 90% CI [−0.0016, +0.0085]; Friedman $p = 0.018$).
 
@@ -40,7 +43,7 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 
 ![**Fig. S1** Gap of the same test decisions (unconstrained FairTSK, 5 splits) measured against crisp groups {age ≤ t} and against fuzzy groups with a ramp of width 10 centred at t](figures/fig_threshold.png)
 
-**Table S2** Models trained without penalty, with the crisp-group penalty and with the fuzzy-group penalty ($\lambda_{f} = 10$, 5 splits). Gaps are measured on test decisions; "max" and "mean" over the valid thresholds in parentheses.
+**Table S2** Models trained without penalty, with the crisp-group penalty and with the fuzzy-group penalty ($\lambda_{f} = 10$, 5 splits). Gaps are measured on test decisions; "max" and "mean" over the valid thresholds given in parentheses, i.e. those with 5–95% of instances at or below $t$. On Bank, $t = 25$ lies outside this range; its gap is reported for comparison but does not enter the max and mean.
 
 | **Dataset (valid** $t$**)** | **Model** | **Penalty group** | **Accuracy** | **Gap at** $t$**=25** | **Max gap over** $t$ | **Mean gap over** $t$ | **FDP (*young*)** |
 |---|---|---|---|---|---|---|---|
@@ -90,7 +93,7 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 | German (10 splits) | FairTSK | 25–35 | 0.748 | 0.053 | 0.033 | 0.032 | 0.031 |
 | German (10 splits) | FairTSK | 25–45 | 0.753 | 0.046 | 0.029 | 0.027 | 0.025 |
 
-**Shape of the transition.** Table S4 varies the shape at a fixed crossover ($\mu = 0.5$ at 30 years): linear 25–35, a C¹ Z-spline on the same support, a sigmoid with scale 2 years, and a plateau-free ramp 18–35. On Bank, models trained against any fuzzy specification have gaps of 0.003–0.006 under every fuzzy specification, and the three shapes with the same crossover measure the gap of the unconstrained DNN as 0.023–0.029. The normative content lies in the location of the group, not in the form of the transition.
+**Shape of the transition.** Table S4 varies the shape at a fixed crossover ($\mu = 0.5$ at 30 years): linear 25–35, a C¹ Z-spline on the same support, a sigmoid with scale 2 years, and a plateau-free ramp 18–35 (crossover at 26.5 years). On Bank, models trained against any fuzzy specification have gaps of 0.003–0.006 under every fuzzy specification, and the three shapes with the same crossover measure the gap of the unconstrained DNN as 0.023–0.029. The normative content lies in the location of the group, not in the form of the transition.
 
 **Table S4** Shape of the membership function ($\lambda = 10$; decision-level test gaps, means over splits).
 
@@ -130,8 +133,8 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 | LR | 0.744 / 0.071 | 0.855 / 0.034 | 0.678 / 0.222 | 0.810 / 0.015 | 0.892 / 0.021 | 0.848 / 0.183 | 0.889 / 0.001 | 0.952 / 0.049 |
 | LightGBM | 0.746 / 0.058 | 0.853 / 0.045 | 0.667 / 0.203 | 0.819 / 0.023 | 0.894 / 0.022 | 0.868 / 0.184 | 0.890 / 0.001 | 0.955 / 0.052 |
 | Reweighing | 0.749 / 0.061 | 0.852 / 0.037 | 0.663 / 0.195 | 0.819 / 0.021 | 0.894 / 0.017 | 0.865 / 0.114 | 0.890 / 0.001 | 0.953 / 0.036 |
-| Exp. Gradient | 0.739 / 0.041 | 0.850 / 0.043 | 0.567 / 0.073 | 0.810 / 0.014 | 0.892 / 0.009 | 0.833 / 0.031 | 0.889 / 0.001 | 0.952 / 0.042 |
-| Threshold Opt. | 0.737 / 0.040 | 0.842 / 0.035 | 0.649 / 0.066 | 0.817 / 0.010 | 0.894 / 0.007 | 0.845 / 0.010 | 0.890 / 0.002 | 0.947 / 0.003 |
+| Exp. Gradient | 0.740 / 0.045 | 0.850 / 0.042 | 0.571 / 0.037 | 0.810 / 0.015 | 0.892 / 0.010 | 0.832 / 0.029 | 0.889 / 0.001 | 0.952 / 0.048 |
+| Threshold Opt. | 0.737 / 0.054 | 0.841 / 0.022 | 0.648 / 0.041 | 0.818 / 0.009 | 0.894 / 0.008 | 0.846 / 0.007 | 0.890 / 0.001 | 0.947 / 0.003 |
 | Adv. debiasing | 0.747 / 0.063 | 0.855 / 0.027 | 0.671 / 0.210 | 0.818 / 0.024 | 0.893 / 0.017 | 0.845 / 0.106 | 0.890 / 0.000 | 0.952 / 0.045 |
 | DNN+FDP | 0.744 / 0.044 | 0.852 / 0.043 | 0.565 / 0.024 | 0.818 / 0.022 | 0.893 / 0.014 | 0.838 / 0.043 | 0.890 / 0.001 | 0.952 / 0.045 |
 | FairTSK | 0.742 / 0.032 | 0.852 / 0.026 | 0.565 / 0.020 | 0.819 / 0.018 | 0.893 / 0.014 | 0.840 / 0.049 | 0.889 / 0.000 | 0.953 / 0.044 |
@@ -144,8 +147,8 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 | German | LR | 0.744 ± 0.022 | 0.774 ± 0.034 | 0.826 ± 0.013 | 0.071 ± 0.032 | 0.143 ± 0.070 | — |
 | German | LightGBM | 0.746 ± 0.017 | 0.755 ± 0.032 | 0.827 ± 0.012 | 0.058 ± 0.046 | 0.099 ± 0.076 | — |
 | German | Reweighing | 0.749 ± 0.023 | 0.755 ± 0.026 | 0.829 ± 0.017 | 0.061 ± 0.050 | 0.136 ± 0.059 | 0.121 ± 0.075 |
-| German | Exp. Gradient | 0.739 ± 0.022 | 0.663 ± 0.033 | 0.823 ± 0.015 | 0.041 ± 0.029 | 0.177 ± 0.060 | 0.113 ± 0.040 |
-| German | Threshold Opt. | 0.737 ± 0.031 | 0.672 ± 0.025 | 0.823 ± 0.034 | 0.040 ± 0.041 | 0.193 ± 0.121 | 0.112 ± 0.067 |
+| German | Exp. Gradient | 0.740 ± 0.021 | 0.662 ± 0.033 | 0.824 ± 0.014 | 0.045 ± 0.026 | 0.152 ± 0.073 | 0.114 ± 0.041 |
+| German | Threshold Opt. | 0.737 ± 0.025 | 0.672 ± 0.025 | 0.824 ± 0.025 | 0.054 ± 0.044 | 0.161 ± 0.101 | 0.098 ± 0.065 |
 | German | Adv. debiasing | 0.747 ± 0.013 | 0.774 ± 0.032 | 0.828 ± 0.008 | 0.063 ± 0.038 | 0.205 ± 0.068 | 0.130 ± 0.041 |
 | German | DNN+FDP | 0.744 ± 0.027 | 0.774 ± 0.033 | 0.833 ± 0.012 | 0.044 ± 0.037 | 0.137 ± 0.082 | 0.174 ± 0.032 |
 | German | FairTSK | 0.742 ± 0.014 | 0.775 ± 0.025 | 0.834 ± 0.010 | 0.032 ± 0.034 | 0.107 ± 0.071 | 0.172 ± 0.037 |
@@ -153,8 +156,8 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 | Student | LR | 0.855 ± 0.013 | 0.792 ± 0.050 | 0.918 ± 0.007 | 0.034 ± 0.037 | 0.210 ± 0.137 | — |
 | Student | LightGBM | 0.853 ± 0.009 | 0.793 ± 0.046 | 0.916 ± 0.005 | 0.045 ± 0.034 | 0.191 ± 0.134 | — |
 | Student | Reweighing | 0.852 ± 0.014 | 0.799 ± 0.035 | 0.916 ± 0.008 | 0.037 ± 0.024 | 0.178 ± 0.148 | 0.051 ± 0.060 |
-| Student | Exp. Gradient | 0.850 ± 0.015 | 0.632 ± 0.034 | 0.915 ± 0.009 | 0.043 ± 0.030 | 0.245 ± 0.149 | 0.071 ± 0.079 |
-| Student | Threshold Opt. | 0.842 ± 0.005 | 0.650 ± 0.061 | 0.913 ± 0.004 | 0.035 ± 0.031 | 0.125 ± 0.165 | 0.001 ± 0.001 |
+| Student | Exp. Gradient | 0.850 ± 0.015 | 0.615 ± 0.043 | 0.915 ± 0.009 | 0.042 ± 0.030 | 0.245 ± 0.150 | 0.068 ± 0.074 |
+| Student | Threshold Opt. | 0.841 ± 0.006 | 0.650 ± 0.061 | 0.912 ± 0.005 | 0.022 ± 0.024 | 0.107 ± 0.079 | 0.003 ± 0.009 |
 | Student | Adv. debiasing | 0.855 ± 0.015 | 0.808 ± 0.070 | 0.920 ± 0.008 | 0.027 ± 0.049 | 0.115 ± 0.156 | 0.096 ± 0.107 |
 | Student | DNN+FDP | 0.852 ± 0.019 | 0.822 ± 0.055 | 0.918 ± 0.010 | 0.043 ± 0.050 | 0.130 ± 0.147 | 0.081 ± 0.078 |
 | Student | FairTSK | 0.852 ± 0.007 | 0.819 ± 0.050 | 0.918 ± 0.004 | 0.026 ± 0.045 | 0.082 ± 0.154 | 0.080 ± 0.037 |
@@ -162,8 +165,8 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 | COMPAS | LR | 0.678 ± 0.007 | 0.731 ± 0.010 | 0.730 ± 0.007 | 0.222 ± 0.024 | 0.247 ± 0.029 | — |
 | COMPAS | LightGBM | 0.667 ± 0.010 | 0.709 ± 0.012 | 0.711 ± 0.010 | 0.203 ± 0.024 | 0.193 ± 0.020 | — |
 | COMPAS | Reweighing | 0.663 ± 0.011 | 0.704 ± 0.011 | 0.709 ± 0.011 | 0.195 ± 0.019 | 0.183 ± 0.020 | 0.012 ± 0.018 |
-| COMPAS | Exp. Gradient | 0.567 ± 0.046 | 0.534 ± 0.030 | 0.687 ± 0.041 | 0.073 ± 0.018 | 0.107 ± 0.029 | 0.067 ± 0.024 |
-| COMPAS | Threshold Opt. | 0.649 ± 0.012 | 0.656 ± 0.015 | 0.689 ± 0.015 | 0.066 ± 0.031 | 0.101 ± 0.051 | 0.153 ± 0.039 |
+| COMPAS | Exp. Gradient | 0.571 ± 0.009 | 0.553 ± 0.039 | 0.685 ± 0.014 | 0.037 ± 0.018 | 0.079 ± 0.030 | 0.100 ± 0.019 |
+| COMPAS | Threshold Opt. | 0.648 ± 0.010 | 0.656 ± 0.015 | 0.689 ± 0.011 | 0.041 ± 0.028 | 0.083 ± 0.049 | 0.180 ± 0.035 |
 | COMPAS | Adv. debiasing | 0.671 ± 0.017 | 0.721 ± 0.018 | 0.723 ± 0.015 | 0.210 ± 0.037 | 0.235 ± 0.020 | 0.012 ± 0.023 |
 | COMPAS | DNN+FDP | 0.565 ± 0.010 | 0.644 ± 0.023 | 0.711 ± 0.004 | 0.024 ± 0.014 | 0.037 ± 0.023 | 0.106 ± 0.020 |
 | COMPAS | FairTSK | 0.565 ± 0.012 | 0.661 ± 0.024 | 0.712 ± 0.004 | 0.020 ± 0.013 | 0.030 ± 0.017 | 0.104 ± 0.022 |
@@ -171,8 +174,8 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 | Default | LR | 0.810 ± 0.004 | 0.722 ± 0.007 | 0.888 ± 0.003 | 0.015 ± 0.005 | 0.015 ± 0.010 | — |
 | Default | LightGBM | 0.819 ± 0.004 | 0.773 ± 0.007 | 0.891 ± 0.003 | 0.023 ± 0.010 | 0.023 ± 0.012 | — |
 | Default | Reweighing | 0.819 ± 0.004 | 0.772 ± 0.007 | 0.891 ± 0.003 | 0.021 ± 0.010 | 0.025 ± 0.015 | 0.160 ± 0.017 |
-| Default | Exp. Gradient | 0.810 ± 0.004 | 0.607 ± 0.004 | 0.888 ± 0.003 | 0.014 ± 0.005 | 0.014 ± 0.010 | 0.131 ± 0.020 |
-| Default | Threshold Opt. | 0.817 ± 0.003 | 0.665 ± 0.009 | 0.890 ± 0.002 | 0.010 ± 0.010 | 0.049 ± 0.027 | 0.165 ± 0.019 |
+| Default | Exp. Gradient | 0.810 ± 0.004 | 0.606 ± 0.006 | 0.888 ± 0.003 | 0.015 ± 0.005 | 0.014 ± 0.010 | 0.131 ± 0.019 |
+| Default | Threshold Opt. | 0.818 ± 0.004 | 0.665 ± 0.009 | 0.890 ± 0.003 | 0.009 ± 0.007 | 0.044 ± 0.025 | 0.168 ± 0.020 |
 | Default | Adv. debiasing | 0.818 ± 0.005 | 0.772 ± 0.007 | 0.890 ± 0.003 | 0.024 ± 0.010 | 0.027 ± 0.014 | 0.161 ± 0.022 |
 | Default | DNN+FDP | 0.818 ± 0.005 | 0.772 ± 0.008 | 0.890 ± 0.003 | 0.022 ± 0.010 | 0.027 ± 0.013 | 0.173 ± 0.022 |
 | Default | FairTSK | 0.819 ± 0.004 | 0.772 ± 0.008 | 0.891 ± 0.002 | 0.018 ± 0.007 | 0.024 ± 0.013 | 0.179 ± 0.022 |
@@ -180,8 +183,8 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 | Bank | LR | 0.892 ± 0.001 | 0.767 ± 0.008 | 0.286 ± 0.013 | 0.021 ± 0.005 | 0.082 ± 0.044 | — |
 | Bank | LightGBM | 0.894 ± 0.003 | 0.797 ± 0.008 | 0.364 ± 0.020 | 0.022 ± 0.009 | 0.068 ± 0.053 | — |
 | Bank | Reweighing | 0.894 ± 0.002 | 0.796 ± 0.007 | 0.359 ± 0.016 | 0.017 ± 0.006 | 0.057 ± 0.034 | 0.083 ± 0.014 |
-| Bank | Exp. Gradient | 0.892 ± 0.001 | 0.584 ± 0.007 | 0.274 ± 0.014 | 0.009 ± 0.005 | 0.038 ± 0.027 | 0.078 ± 0.012 |
-| Bank | Threshold Opt. | 0.894 ± 0.002 | 0.619 ± 0.022 | 0.325 ± 0.050 | 0.007 ± 0.005 | 0.117 ± 0.051 | 0.088 ± 0.019 |
+| Bank | Exp. Gradient | 0.892 ± 0.001 | 0.583 ± 0.005 | 0.275 ± 0.013 | 0.010 ± 0.005 | 0.034 ± 0.022 | 0.079 ± 0.013 |
+| Bank | Threshold Opt. | 0.894 ± 0.002 | 0.619 ± 0.022 | 0.328 ± 0.045 | 0.008 ± 0.005 | 0.116 ± 0.031 | 0.086 ± 0.019 |
 | Bank | Adv. debiasing | 0.893 ± 0.001 | 0.785 ± 0.008 | 0.354 ± 0.024 | 0.017 ± 0.005 | 0.039 ± 0.022 | 0.088 ± 0.012 |
 | Bank | DNN+FDP | 0.893 ± 0.002 | 0.787 ± 0.009 | 0.347 ± 0.037 | 0.014 ± 0.006 | 0.064 ± 0.046 | 0.095 ± 0.009 |
 | Bank | FairTSK | 0.893 ± 0.002 | 0.787 ± 0.008 | 0.315 ± 0.013 | 0.014 ± 0.011 | 0.067 ± 0.051 | 0.095 ± 0.011 |
@@ -189,8 +192,8 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 | Adult | LR | 0.848 ± 0.003 | 0.903 ± 0.003 | 0.663 ± 0.008 | 0.183 ± 0.008 | 0.095 ± 0.021 | — |
 | Adult | LightGBM | 0.868 ± 0.004 | 0.925 ± 0.003 | 0.712 ± 0.008 | 0.184 ± 0.006 | 0.082 ± 0.014 | — |
 | Adult | Reweighing | 0.865 ± 0.004 | 0.922 ± 0.003 | 0.696 ± 0.010 | 0.114 ± 0.007 | 0.101 ± 0.027 | 0.195 ± 0.017 |
-| Adult | Exp. Gradient | 0.833 ± 0.003 | 0.728 ± 0.011 | 0.597 ± 0.010 | 0.031 ± 0.012 | 0.249 ± 0.032 | 0.303 ± 0.025 |
-| Adult | Threshold Opt. | 0.845 ± 0.004 | 0.759 ± 0.007 | 0.639 ± 0.018 | 0.010 ± 0.006 | 0.319 ± 0.023 | 0.357 ± 0.022 |
+| Adult | Exp. Gradient | 0.832 ± 0.003 | 0.730 ± 0.011 | 0.595 ± 0.008 | 0.029 ± 0.009 | 0.252 ± 0.027 | 0.325 ± 0.016 |
+| Adult | Threshold Opt. | 0.846 ± 0.003 | 0.759 ± 0.007 | 0.640 ± 0.014 | 0.007 ± 0.005 | 0.316 ± 0.015 | 0.364 ± 0.020 |
 | Adult | Adv. debiasing | 0.845 ± 0.003 | 0.898 ± 0.006 | 0.647 ± 0.013 | 0.106 ± 0.031 | 0.113 ± 0.061 | 0.182 ± 0.061 |
 | Adult | DNN+FDP | 0.838 ± 0.004 | 0.891 ± 0.008 | 0.614 ± 0.015 | 0.043 ± 0.022 | 0.239 ± 0.054 | 0.354 ± 0.011 |
 | Adult | FairTSK | 0.840 ± 0.004 | 0.893 ± 0.007 | 0.618 ± 0.014 | 0.049 ± 0.018 | 0.222 ± 0.037 | 0.354 ± 0.009 |
@@ -198,8 +201,8 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 | Diabetes | LR | 0.889 ± 0.002 | 0.672 ± 0.008 | 0.941 ± 0.001 | 0.001 ± 0.000 | 0.004 ± 0.002 | — |
 | Diabetes | LightGBM | 0.890 ± 0.003 | 0.672 ± 0.008 | 0.942 ± 0.001 | 0.001 ± 0.001 | 0.008 ± 0.005 | — |
 | Diabetes | Reweighing | 0.890 ± 0.003 | 0.672 ± 0.007 | 0.942 ± 0.001 | 0.001 ± 0.001 | 0.006 ± 0.003 | 0.013 ± 0.022 |
-| Diabetes | Exp. Gradient | 0.889 ± 0.002 | 0.505 ± 0.002 | 0.941 ± 0.001 | 0.001 ± 0.000 | 0.003 ± 0.001 | 0.010 ± 0.021 |
-| Diabetes | Threshold Opt. | 0.890 ± 0.003 | 0.510 ± 0.004 | 0.942 ± 0.002 | 0.002 ± 0.001 | 0.011 ± 0.007 | 0.013 ± 0.024 |
+| Diabetes | Exp. Gradient | 0.889 ± 0.002 | 0.505 ± 0.002 | 0.941 ± 0.001 | 0.001 ± 0.000 | 0.004 ± 0.002 | 0.010 ± 0.021 |
+| Diabetes | Threshold Opt. | 0.890 ± 0.003 | 0.510 ± 0.004 | 0.942 ± 0.002 | 0.001 ± 0.001 | 0.008 ± 0.003 | 0.012 ± 0.024 |
 | Diabetes | Adv. debiasing | 0.890 ± 0.003 | 0.675 ± 0.009 | 0.942 ± 0.001 | 0.000 ± 0.001 | 0.004 ± 0.004 | 0.012 ± 0.022 |
 | Diabetes | DNN+FDP | 0.890 ± 0.003 | 0.676 ± 0.008 | 0.942 ± 0.001 | 0.001 ± 0.001 | 0.002 ± 0.003 | 0.012 ± 0.022 |
 | Diabetes | FairTSK | 0.889 ± 0.003 | 0.677 ± 0.008 | 0.941 ± 0.001 | 0.000 ± 0.000 | 0.002 ± 0.002 | 0.012 ± 0.022 |
@@ -207,8 +210,8 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 | Census-KDD | LR | 0.952 ± 0.002 | 0.940 ± 0.003 | 0.500 ± 0.014 | 0.049 ± 0.002 | 0.176 ± 0.010 | — |
 | Census-KDD | LightGBM | 0.955 ± 0.001 | 0.946 ± 0.002 | 0.546 ± 0.010 | 0.052 ± 0.003 | 0.154 ± 0.019 | — |
 | Census-KDD | Reweighing | 0.953 ± 0.002 | 0.942 ± 0.004 | 0.510 ± 0.012 | 0.036 ± 0.004 | 0.055 ± 0.036 | 0.202 ± 0.024 |
-| Census-KDD | Exp. Gradient | 0.952 ± 0.002 | 0.685 ± 0.006 | 0.481 ± 0.026 | 0.042 ± 0.007 | 0.139 ± 0.029 | 0.199 ± 0.028 |
-| Census-KDD | Threshold Opt. | 0.947 ± 0.002 | 0.647 ± 0.016 | 0.383 ± 0.021 | 0.003 ± 0.001 | 0.206 ± 0.031 | 0.145 ± 0.026 |
+| Census-KDD | Exp. Gradient | 0.952 ± 0.002 | 0.688 ± 0.008 | 0.498 ± 0.014 | 0.048 ± 0.002 | 0.170 ± 0.010 | 0.199 ± 0.025 |
+| Census-KDD | Threshold Opt. | 0.947 ± 0.002 | 0.647 ± 0.016 | 0.386 ± 0.016 | 0.003 ± 0.002 | 0.215 ± 0.037 | 0.137 ± 0.026 |
 | Census-KDD | Adv. debiasing | 0.952 ± 0.002 | 0.940 ± 0.003 | 0.504 ± 0.011 | 0.045 ± 0.003 | 0.136 ± 0.036 | 0.190 ± 0.027 |
 | Census-KDD | DNN+FDP | 0.952 ± 0.002 | 0.940 ± 0.003 | 0.506 ± 0.029 | 0.045 ± 0.007 | 0.146 ± 0.027 | 0.216 ± 0.030 |
 | Census-KDD | FairTSK | 0.953 ± 0.002 | 0.942 ± 0.003 | 0.492 ± 0.020 | 0.044 ± 0.005 | 0.156 ± 0.015 | 0.219 ± 0.028 |
@@ -221,8 +224,8 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 | LR | 0.143 | 0.210 | 0.247 | 0.015 | 0.082 | 0.095 | 0.004 | 0.176 |
 | LightGBM | 0.099 | 0.191 | 0.193 | 0.023 | 0.068 | 0.082 | 0.008 | 0.154 |
 | Reweighing | 0.136 | 0.178 | 0.183 | 0.025 | 0.057 | 0.101 | 0.006 | 0.055 |
-| Exp. Gradient | 0.177 | 0.245 | 0.107 | 0.014 | 0.038 | 0.249 | 0.003 | 0.139 |
-| Threshold Opt. | 0.193 | 0.125 | 0.101 | 0.049 | 0.117 | 0.319 | 0.011 | 0.206 |
+| Exp. Gradient | 0.152 | 0.245 | 0.079 | 0.014 | 0.034 | 0.252 | 0.004 | 0.170 |
+| Threshold Opt. | 0.161 | 0.107 | 0.083 | 0.044 | 0.116 | 0.316 | 0.008 | 0.215 |
 | Adv. debiasing | 0.205 | 0.115 | 0.235 | 0.027 | 0.039 | 0.113 | 0.004 | 0.136 |
 | DNN+FDP | 0.137 | 0.130 | 0.037 | 0.027 | 0.064 | 0.239 | 0.002 | 0.146 |
 | FairTSK | 0.107 | 0.082 | 0.030 | 0.024 | 0.067 | 0.222 | 0.002 | 0.156 |
@@ -232,66 +235,54 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 
 | **Reference FDP** | **Datasets** | **Friedman** $p$ | **vs DNN+FDP** | **vs FairTSK-0** | **vs Threshold Opt.** | **vs Exp. Gradient** | **vs Adv. debiasing** | **vs Reweighing** |
 |---|---|---|---|---|---|---|---|---|
-| 0.1 | 8 | 0.011 | 0.0000 (0.641) | +0.0077 (0.234) | +0.0176 (0.500) | +0.0334 (0.117) | +0.0553 (0.219) | +0.0666 (0.094) |
-| 0.1 | 7 (without Diabetes) | 0.004 | +0.0001 (0.813) | +0.0088 (0.234) | +0.0202 (0.438) | +0.0379 (0.156) | +0.0632 (0.188) | +0.0763 (0.094) |
-| 0.2 | 8 | 0.017 | +0.0005 (0.844) | +0.0093 (0.328) | +0.0226 (0.391) | +0.0303 (0.047) | +0.0429 (0.219) | +0.0472 (0.078) |
-| 0.2 | 7 (without Diabetes) | 0.009 | +0.0006 (1.000) | +0.0106 (0.328) | +0.0260 (0.328) | +0.0344 (0.094) | +0.0491 (0.188) | +0.0541 (0.094) |
-| 0.3 | 8 | 0.009 | +0.0008 (0.547) | +0.0089 (0.313) | +0.0298 (0.313) | +0.0295 (0.047) | +0.0318 (0.313) | +0.0341 (0.078) |
-| 0.3 | 7 (without Diabetes) | 0.003 | +0.0010 (0.375) | +0.0102 (0.313) | +0.0341 (0.313) | +0.0334 (0.094) | +0.0364 (0.313) | +0.0392 (0.094) |
+| 0.1 | 8 | 0.050 | 0.0000 (1.000) | +0.0077 (0.273) | +0.0127 (1.000) | +0.0235 (0.273) | +0.0553 (0.273) | +0.0666 (0.094) |
+| 0.1 | 7 (without Diabetes) | 0.022 | +0.0001 (1.000) | +0.0088 (0.313) | +0.0145 (1.000) | +0.0266 (0.313) | +0.0632 (0.234) | +0.0763 (0.094) |
+| 0.2 | 8 | 0.016 | +0.0005 (0.844) | +0.0093 (0.328) | +0.0208 (0.625) | +0.0236 (0.047) | +0.0429 (0.219) | +0.0472 (0.078) |
+| 0.2 | 7 (without Diabetes) | 0.012 | +0.0006 (1.000) | +0.0106 (0.328) | +0.0238 (0.594) | +0.0267 (0.094) | +0.0491 (0.188) | +0.0541 (0.094) |
+| 0.3 | 8 | 0.007 | +0.0008 (0.547) | +0.0089 (0.328) | +0.0290 (0.328) | +0.0248 (0.047) | +0.0318 (0.313) | +0.0341 (0.078) |
+| 0.3 | 7 (without Diabetes) | 0.004 | +0.0010 (0.375) | +0.0102 (0.328) | +0.0332 (0.328) | +0.0281 (0.094) | +0.0364 (0.313) | +0.0392 (0.094) |
 
 **Table S9** Dataset-level comparison with split 0, which was also used in the pilot runs, removed (Wilcoxon over datasets, Holm-adjusted; confidence intervals unadjusted).
 
 | **FairTSK vs.** | **Δ HV, test front [90% CI]** | **wins/8** | $p_{Holm}$ | **Δ acc@0.05 [90% CI]** | $p_{Holm}$ |
 |---|---|---|---|---|---|
 | DNN+FDP | +0.0034 [−0.0016, +0.0085] | 4 | 0.586 | +0.0004 [−0.0010, +0.0017] | 1.000 |
-| FairTSK-0 | +0.0088 [−0.0025, +0.0202] | 6 | 0.586 | +0.0019 [+0.0000, +0.0038] | 0.438 |
-| Threshold Opt. | +0.0241 [−0.0066, +0.0547] | 5 | 0.586 | −0.0083 [−0.0288, +0.0122] | 1.000 |
-| Exp. Gradient | +0.0322 [+0.0178, +0.0467] | 8 | 0.047 | +0.0036 [+0.0014, +0.0057] | 0.047 |
+| FairTSK-0 | +0.0088 [−0.0025, +0.0202] | 6 | 0.586 | +0.0019 [+0.0000, +0.0038] | 0.547 |
+| Threshold Opt. | +0.0217 [−0.0155, +0.0590] | 5 | 0.586 | −0.0081 [−0.0284, +0.0123] | 1.000 |
+| Exp. Gradient | +0.0255 [+0.0115, +0.0395] | 8 | 0.047 | +0.0023 [−0.0010, +0.0055] | 0.547 |
 | Adv. debiasing | +0.0461 [+0.0074, +0.0849] | 7 | 0.078 | −0.0143 [−0.0389, +0.0103] | 0.586 |
-| Reweighing | +0.0502 [+0.0135, +0.0869] | 7 | 0.078 | −0.0160 [−0.0386, +0.0067] | 0.234 |
+| Reweighing | +0.0502 [+0.0135, +0.0869] | 7 | 0.078 | −0.0160 [−0.0386, +0.0067] | 0.281 |
 
-**Evaluation against the crisp core group.** On German and Bank the fuzzy-group methods are trained against *young*, whereas the crisp baselines are trained against its core (age ≤ 25). To check that this does not favour the fuzzy-group methods, Table S10 evaluates every family against the crisp core: the HV of the front of accuracy against the crisp gap, and the operating point selected on the validation crisp gap ($\epsilon = 0.05$). The fuzzy-penalty families keep the largest HV on both datasets (German: FairTSK-0 0.174, FairTSK 0.161, DNN+FDP 0.158 against at most 0.110 for the crisp baselines; Bank: DNN+FDP and FairTSK 0.093 against at most 0.086).
+**Evaluation against the crisp core group.** On German and Bank the fuzzy-group methods are trained against *young*, whereas the crisp baselines are trained against its core (age ≤ 25). To check that this does not favour the fuzzy-group methods, Table S10 evaluates every family against the crisp core: the HV of the front of accuracy against the crisp gap, and the operating point selected on the validation crisp gap ($\epsilon = 0.05$). Against the classical crisp baselines, the fuzzy-penalty families keep the larger HV on both datasets (German: FairTSK-0 0.174, FairTSK 0.161, DNN+FDP 0.158 against at most 0.110; Bank: DNN+FDP and FairTSK 0.093 against at most 0.087). The gap penalty DiffDP, trained on the crisp group itself, does as well on German (0.160) and almost as well on Bank (0.090), as does GDP on age on Bank (0.090; German 0.131): evaluated against the crisp core, the fuzzy specification is not a disadvantage, and not an advantage over a penalty on the crisp group.
 
 **Table S10** German and Bank evaluated against the crisp group age ≤ 25 (means over 10 splits).
 
 | **Method** | **German: HV (crisp)** | **German: acc / crisp gap** | **Bank: HV (crisp)** | **Bank: acc / crisp gap** |
 |---|---|---|---|---|
 | Reweighing | 0.100 | 0.749 / 0.085 | 0.072 | 0.894 / 0.043 |
-| Exp. Gradient | 0.098 | 0.741 / 0.054 | 0.075 | 0.892 / 0.017 |
-| Threshold Opt. | 0.089 | 0.737 / 0.076 | 0.086 | 0.894 / 0.012 |
+| Exp. Gradient | 0.101 | 0.741 / 0.056 | 0.077 | 0.892 / 0.018 |
+| Threshold Opt. | 0.081 | 0.737 / 0.077 | 0.087 | 0.894 / 0.007 |
 | Adv. debiasing | 0.110 | 0.748 / 0.095 | 0.080 | 0.894 / 0.039 |
+| DiffDP (crisp group) | 0.160 | 0.732 / 0.033 | 0.090 | 0.893 / 0.025 |
+| GDP (age) | 0.131 | 0.730 / 0.036 | 0.090 | 0.893 / 0.035 |
 | DNN+FDP | 0.158 | 0.736 / 0.043 | 0.093 | 0.893 / 0.019 |
 | FairTSK | 0.161 | 0.745 / 0.060 | 0.093 | 0.894 / 0.024 |
 | FairTSK-0 | 0.174 | 0.736 / 0.029 | 0.080 | 0.892 / 0.022 |
 
-**Table S11** Exponentiated Gradient with a LightGBM base learner (100 trees, learning rate 0.1, 31 leaves; same grid $\epsilon \in \{0.01,0.02,0.05,0.1\}$) compared with the LR base learner of the main comparison and with FairTSK: test-front HV and operating point at $\epsilon = 0.05$ (means over splits). On COMPAS no configuration met $\epsilon = 0.05$ on validation data in any split, and the least unfair one is reported. Dataset-level difference FairTSK minus Exponentiated Gradient (LightGBM): +0.011, Wilcoxon $p = 0.38$.
+**Table S11** Exponentiated Gradient with a LightGBM base learner (100 trees, learning rate 0.1, 31 leaves; same grid $\epsilon \in \{0.01,0.02,0.05,0.1\}$) compared with the LR base learner of the main comparison and with FairTSK: test-front HV and operating point at $\epsilon = 0.05$ (means over splits). On COMPAS no configuration met $\epsilon = 0.05$ on validation data in any split (on German in 2 of 10), and the least unfair one is reported. Both base learners are evaluated as randomized classifiers (Section 5). Dataset-level difference FairTSK minus Exponentiated Gradient (LightGBM): +0.007, Wilcoxon $p = 0.46$.
 
 | **Dataset** | **Exp. Gradient (LR): HV** | **Exp. Gradient (LightGBM): HV** | **acc / FDP at** $\epsilon = 0.05$ | **FairTSK: HV** |
 |---|---|---|---|---|
-| German | 0.113 | 0.104 | 0.742 / 0.050 | 0.172 |
-| Student | 0.071 | 0.058 | 0.854 / 0.036 | 0.080 |
-| COMPAS | 0.067 | 0.093 | 0.616 / 0.108 | 0.104 |
-| Default | 0.131 | 0.168 | 0.819 / 0.021 | 0.179 |
-| Bank | 0.078 | 0.095 | 0.893 / 0.011 | 0.095 |
-| Adult | 0.303 | 0.359 | 0.853 / 0.040 | 0.354 |
+| German | 0.114 | 0.117 | 0.736 / 0.034 | 0.172 |
+| Student | 0.068 | 0.062 | 0.851 / 0.031 | 0.080 |
+| COMPAS | 0.100 | 0.085 | 0.622 / 0.125 | 0.104 |
+| Default | 0.131 | 0.167 | 0.819 / 0.021 | 0.179 |
+| Bank | 0.079 | 0.094 | 0.894 / 0.013 | 0.095 |
+| Adult | 0.325 | 0.386 | 0.851 / 0.033 | 0.354 |
 | Diabetes | 0.010 | 0.012 | 0.890 / 0.001 | 0.012 |
-| Census-KDD | 0.199 | 0.238 | 0.955 / 0.048 | 0.219 |
+| Census-KDD | 0.199 | 0.235 | 0.954 / 0.048 | 0.219 |
 
-**Table S12** Adult with the fuzzy group *young* as protected group (age and sex are not inputs; 10 splits; means, HV with s.d.). Operating point: no in-processing family reached validation FDP $\leq 0.05$ with the penalty grid of the main comparison, so the least unfair configuration is reported; Threshold Optimizer met it in 4 of 10 splits. Crisp gap: decision-rate difference for the core age $\leq 25$. Δ HV: FairTSK minus competitor, Nadeau–Bengio test, Holm-adjusted over six comparisons.
-
-| **Method** | **HV (FDP, young)** | **acc / FDP at** $\epsilon = 0.05$ | **crisp gap (age ≤ 25)** | **HV (crisp gap)** | **Δ HV vs FairTSK** ($p_{Holm}$) |
-|---|---|---|---|---|---|
-| LR | — | 0.847 / 0.191 | 0.222 | — | — |
-| LightGBM | — | 0.864 / 0.197 | 0.225 | — | — |
-| Reweighing | 0.036 ± 0.010 | 0.862 / 0.183 | 0.210 | 0.000 | +0.152 (< 0.001) |
-| Exp. Gradient | 0.081 ± 0.005 | 0.845 / 0.157 | 0.179 | 0.039 | +0.107 (0.003) |
-| Threshold Opt. | 0.226 ± 0.018 | 0.830 / 0.054 | 0.027 | 0.272 | −0.038 (0.274) |
-| Adv. debiasing | 0.060 ± 0.028 | 0.845 / 0.169 | 0.196 | 0.018 | +0.129 (0.003) |
-| DNN+FDP | 0.150 ± 0.017 | 0.835 / 0.118 | 0.134 | 0.122 | +0.038 (0.274) |
-| FairTSK | 0.188 ± 0.031 | 0.820 / 0.087 | 0.098 | 0.165 | — |
-| FairTSK-0 | 0.146 ± 0.021 | 0.835 / 0.121 | 0.138 | 0.110 | +0.042 (0.274) |
-
-**Table S13** Recent in-processing penalties: test accuracy / FDP at the operating point selected on validation data for $\epsilon = 0.05$ (mean over splits). In parentheses: number of splits in which some configuration met $\epsilon$ on validation data, where not all did; otherwise the least unfair configuration is used.
+**Table S12** Recent in-processing penalties: test accuracy / FDP at the operating point selected on validation data for $\epsilon = 0.05$ (mean over splits). Where only some splits had a configuration that met $\epsilon$ on validation data, their number is given in parentheses; in the other splits the least unfair configuration is used.
 
 | **Method** | **German** | **Student** | **COMPAS** | **Default** | **Bank** | **Adult** | **Diabetes** | **Census-KDD** | **Adult, *young*** |
 |---|---|---|---|---|---|---|---|---|---|
@@ -303,24 +294,56 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 | DiffDP | 0.744 / 0.041 | 0.850 / 0.032 | 0.545 / 0.000 | 0.818 / 0.024 | 0.893 / 0.015 | 0.829 / 0.007 | 0.890 / 0.001 | 0.952 / 0.047 | 0.770 / 0.021 |
 | HSIC | 0.743 / 0.036 | 0.849 / 0.034 | 0.609 / 0.092 (0/10) | 0.818 / 0.025 | 0.894 / 0.018 | 0.836 / 0.033 | 0.889 / 0.001 | 0.952 / 0.049 | 0.807 / 0.030 |
 
-**Table S14** Sensitivity to a symmetric extension of the trade-off grids. Rule, fixed before the extension runs and applied with validation data only: if for some split no configuration of a family reaches validation FDP $\leq 0.05$ on a dataset, that family's grid is extended on all splits of the dataset by three stronger values ($\lambda_{\max} \times \{3, 10, 30\}$; Exponentiated Gradient: bound $\epsilon_{\min}/\{3,10,30\}$; adversarial debiasing: $\alpha_{\max} \times \{3,10,30\}$). Reweighing and Threshold Optimizer have no trade-off parameter. HV of the test front; mean rank among the ten families of this table over the eight datasets; Δ HV = FairTSK minus method, Wilcoxon over the eight datasets and Nadeau–Bengio over the 10 splits of Adult with *young*, each Holm-adjusted over the nine comparisons.
+**Table S13** Recent in-processing penalties: normalised hypervolume (9) of the *validation-selected* front (configurations non-dominated on validation data, evaluated on test data; mean over splits; best per dataset in bold). Mean rank, Δ HV (FairTSK minus method), wins and $p_{Holm}$ as in Table 4 of the main article.
+
+| **Dataset** | **FairTSK** | **DNN+FDP** | **fairret (ℓ1)** | **fairret (KL)** | **GDP** | **DiffDP** | **HSIC** |
+|---|---|---|---|---|---|---|---|
+| **German** | 0.149 | **0.156** | 0.139 | 0.124 | 0.142 | 0.137 | 0.146 |
+| **Student** | 0.047 | 0.064 | 0.059 | 0.054 | 0.059 | 0.046 | **0.068** |
+| **COMPAS** | 0.104 | **0.106** | 0.033 | 0.046 | 0.062 | 0.043 | 0.098 |
+| **Default** | **0.174** | 0.170 | 0.171 | 0.169 | 0.172 | 0.172 | 0.173 |
+| **Bank** | 0.091 | 0.091 | 0.089 | 0.091 | 0.089 | 0.089 | **0.094** |
+| **Adult** | 0.345 | **0.351** | 0.338 | 0.223 | 0.340 | 0.343 | 0.347 |
+| **Diabetes** | 0.011 | 0.011 | **0.012** | 0.011 | **0.012** | **0.012** | 0.011 |
+| **Census-KDD** | **0.218** | 0.213 | 0.212 | 0.212 | 0.213 | 0.212 | 0.211 |
+| **Mean rank** | 3.25 | 2.63 | 5.00 | 5.25 | 3.75 | 5.00 | 3.13 |
+| **Δ HV** (FairTSK minus method) | — | −0.003 | +0.011 | +0.026 | +0.006 | +0.011 | −0.001 |
+| wins/8 ($p_{Holm}$) | — | 2/8 (0.977) | 6/8 (0.977) | 5/8 (0.977) | 6/8 (0.977) | 7/8 (0.141) | 4/8 (0.977) |
+| **Adult, *young*:** HV | 0.188 | 0.149 | 0.188 | 0.193 | 0.203 | 0.206 | **0.256** |
+| Δ HV ($p_{Holm}$) | — | +0.039 (0.503) | +0.001 (1.000) | −0.005 (1.000) | −0.015 (1.000) | −0.017 (1.000) | −0.067 (0.025) |
+
+**Table S14** Adult with the fuzzy group *young* as protected group (age and sex are not inputs; 10 splits; means, HV with s.d.). Operating point: Exponentiated Gradient met validation FDP $\leq 0.05$ in all 10 splits and Threshold Optimizer in 5; no other family met it with the grid of the main comparison, and for these the least unfair configuration is reported. Crisp gap: decision-rate difference for the core age $\leq 25$. Δ HV: FairTSK minus competitor, Nadeau–Bengio test, Holm-adjusted over six comparisons.
+
+| **Method** | **HV (FDP, young)** | **acc / FDP at** $\epsilon = 0.05$ | **crisp gap (age ≤ 25)** | **HV (crisp gap)** | **Δ HV vs FairTSK** ($p_{Holm}$) |
+|---|---|---|---|---|---|
+| LR | — | 0.847 / 0.191 | 0.222 | — | — |
+| LightGBM | — | 0.864 / 0.197 | 0.225 | — | — |
+| Reweighing | 0.036 ± 0.010 | 0.862 / 0.183 | 0.210 | 0.000 | +0.152 (< 0.001) |
+| Exp. Gradient | 0.220 ± 0.010 | 0.799 / 0.040 | 0.022 | 0.239 | −0.032 (0.278) |
+| Threshold Opt. | 0.232 ± 0.011 | 0.828 / 0.048 | 0.009 | 0.293 | −0.044 (0.212) |
+| Adv. debiasing | 0.060 ± 0.028 | 0.845 / 0.169 | 0.196 | 0.018 | +0.129 (0.003) |
+| DNN+FDP | 0.150 ± 0.017 | 0.835 / 0.118 | 0.134 | 0.122 | +0.038 (0.278) |
+| FairTSK | 0.188 ± 0.031 | 0.820 / 0.087 | 0.098 | 0.165 | — |
+| FairTSK-0 | 0.146 ± 0.021 | 0.835 / 0.121 | 0.138 | 0.110 | +0.042 (0.278) |
+
+**Table S15** Sensitivity to a symmetric extension of the trade-off grids. Rule, fixed before the extension runs and applied with validation data only: if for some split no configuration of a family reaches validation FDP $\leq 0.05$ on a dataset, that family's grid is extended on all splits of the dataset by three stronger values ($\lambda_{\max} \times \{3, 10, 30\}$; Exponentiated Gradient: bound $\epsilon_{\min}/\{3,10,30\}$; adversarial debiasing: $\alpha_{\max} \times \{3,10,30\}$). Reweighing and Threshold Optimizer have no trade-off parameter. HV of the test front; mean rank among the ten families of this table over the eight datasets; Δ HV = FairTSK minus method, Wilcoxon over the eight datasets and Nadeau–Bengio over the 10 splits of Adult with *young*, each Holm-adjusted over the nine comparisons.
 
 | **Method** | **Extended on** | **Mean HV, 8 datasets: fixed → extended** | **Mean rank: fixed → extended** | **Δ HV vs FairTSK, wins** ($p_{Holm}$), **extended** | **Adult, *young*: HV fixed → extended** | **Δ HV** ($p_{Holm}$), **extended** |
 |---|---|---|---|---|---|---|
 | FairTSK | Adult (*young*) | 0.152 → 0.152 | 3.38 → 3.50 | — | 0.188 → 0.230 | — |
-| FairTSK-0 | Adult (*young*) | 0.143 → 0.143 | 5.38 → 5.38 | +0.009, 6/8 (0.547) | 0.146 → 0.200 | +0.030 (0.035) |
-| DNN+FDP | Adult (*young*) | 0.151 → 0.151 | 3.62 → 3.62 | +0.000, 3/8 (0.844) | 0.150 → 0.207 | +0.023 (0.052) |
-| Exp. Gradient | German, Student, COMPAS, Adult, Adult (*young*) | 0.122 → 0.123 | 8.88 → 9.00 | +0.029, 8/8 (0.070) | 0.081 → 0.082 | +0.148 (< 0.001) |
-| Adv. debiasing | German, Student, COMPAS, Adult, Adult (*young*) | 0.109 → 0.119 | 8.00 → 7.88 | +0.033, 6/8 (0.547) | 0.060 → 0.110 | +0.121 (0.035) |
-| fairret (ℓ1) | — | 0.139 → 0.139 | 4.88 → 4.88 | +0.013, 5/8 (0.586) | 0.188 → 0.188 | +0.043 (0.139) |
-| fairret (KL) | COMPAS, Adult, Adult (*young*) | 0.126 → 0.131 | 6.25 → 6.00 | +0.021, 7/8 (0.125) | 0.194 → 0.206 | +0.025 (0.204) |
-| GDP | Adult (*young*) | 0.142 → 0.142 | 5.00 → 5.25 | +0.010, 6/8 (0.469) | 0.203 → 0.203 | +0.027 (0.035) |
-| DiffDP | — | 0.141 → 0.141 | 5.25 → 5.25 | +0.011, 7/8 (0.164) | 0.206 → 0.206 | +0.024 (0.204) |
-| HSIC | COMPAS | 0.148 → 0.149 | 4.38 → 4.25 | +0.003, 4/8 (0.625) | 0.256 → 0.256 | −0.025 (0.057) |
+| FairTSK-0 | Adult (*young*) | 0.143 → 0.143 | 5.50 → 5.50 | +0.009, 6/8 (0.547) | 0.146 → 0.200 | +0.030 (0.040) |
+| DNN+FDP | Adult (*young*) | 0.151 → 0.151 | 3.63 → 3.63 | +0.000, 3/8 (0.844) | 0.150 → 0.207 | +0.023 (0.062) |
+| Exp. Gradient | German, Student | 0.128 → 0.129 | 8.63 → 8.75 | +0.023, 8/8 (0.070) | 0.220 → 0.220 | +0.010 (0.343) |
+| Adv. debiasing | German, Student, COMPAS, Adult, Adult (*young*) | 0.109 → 0.119 | 8.00 → 7.88 | +0.033, 6/8 (0.547) | 0.060 → 0.110 | +0.121 (0.041) |
+| fairret (ℓ1) | — | 0.139 → 0.139 | 4.88 → 4.88 | +0.013, 5/8 (0.586) | 0.188 → 0.188 | +0.043 (0.186) |
+| fairret (KL) | COMPAS, Adult, Adult (*young*) | 0.126 → 0.131 | 6.25 → 6.13 | +0.021, 7/8 (0.125) | 0.194 → 0.206 | +0.025 (0.305) |
+| GDP | Adult (*young*) | 0.142 → 0.142 | 5.00 → 5.25 | +0.010, 6/8 (0.469) | 0.203 → 0.203 | +0.027 (0.040) |
+| DiffDP | — | 0.141 → 0.141 | 5.25 → 5.25 | +0.011, 7/8 (0.164) | 0.206 → 0.206 | +0.024 (0.343) |
+| HSIC | COMPAS | 0.148 → 0.149 | 4.50 → 4.25 | +0.003, 4/8 (0.625) | 0.256 → 0.256 | −0.025 (0.072) |
 
 ![**Fig. S2** Mean ranks of the fairness-aware methods by dataset-level hypervolume (test fronts, lower is better), with the Nemenyi critical difference at α = 0.05](figures/fig_cd.png)
 
-**Table S15** FairTSK versus interpretable fairness-aware models: test accuracy / FDP at the operating point ($\epsilon = 0.05$), HV of the test front and of the validation-selected front, and model size at the operating point (leaves; rules of the list including the default rule). Means over splits. Dataset-level differences FairTSK minus fair tree / FairCORELS: test-front HV +0.047 (90% CI [+0.006, +0.088]) / +0.063 ([+0.006, +0.119]), Holm-adjusted $p = 0.11$ for both; validation-selected fronts $p = 0.30$.
+**Table S16** FairTSK versus interpretable fairness-aware models: test accuracy / FDP at the operating point ($\epsilon = 0.05$), HV of the test front and of the validation-selected front, and model size at the operating point (leaves; rules of the list including the default rule). Means over splits. Dataset-level differences FairTSK minus fair tree / FairCORELS: test-front HV +0.047 (90% CI [+0.006, +0.088]) / +0.063 ([+0.006, +0.119]), Holm-adjusted $p = 0.11$ for both; validation-selected fronts $p = 0.30$.
 
 | **Dataset** | **FairTSK: acc / FDP** | **HV test / val.** | **Fair tree: acc / FDP** | **HV test / val.** | **Leaves** | **FairCORELS: acc / FDP** | **HV test / val.** | **Rules** |
 |---|---|---|---|---|---|---|---|---|
@@ -332,33 +355,6 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 | Adult | 0.840 / 0.049 | 0.354/0.345 | 0.804 / 0.047 | 0.225/0.224 | 33.2 | 0.791 / 0.035 | 0.180/0.178 | 5.0 |
 | Diabetes | 0.889 / 0.000 | 0.012/0.011 | 0.890 / 0.001 | 0.013/0.011 | 24.2 | 0.890 / 0.000 | 0.011/0.011 | 1.0 |
 | Census-KDD | 0.953 / 0.044 | 0.219/0.218 | 0.943 / 0.014 | 0.081/0.072 | 60.6 | 0.940 / 0.006 | 0.033/0.033 | 2.8 |
-
-**Calibration.** Without a penalty, FairTSK and the DNN are equally well calibrated (ECE 0.010–0.012 on Adult, 0.035–0.038 on COMPAS). The parity penalty worsens calibration within groups for both, as expected when parity is enforced against unequal base rates: on Adult the within-group ECE rises from 0.016–0.019 to 0.066–0.106 at $\lambda_f = 10$, while the overall ECE stays below 0.02 (Table S16).
-
-**Table S16** Calibration and bootstrap variability of the decomposition (test data, means over 10 splits). ECE: expected calibration error (15 bins), overall and within the crisp group and its complement; bootstrap s.d.: over 1,000 test-set resamples for the fixed trained model.
-
-| **Dataset** | **Model** | **Acc.** | **FDP** | **ECE** | **ECE group / rest** | **Brier** | **Bootstrap s.d.: gap / $\mathcal R$ / $\mathcal W$** |
-|---|---|---|---|---|---|---|---|
-| German (10 splits) | DNN | 0.748 | 0.069 | 0.084 | 0.204 / 0.088 | 0.168 | — |
-| German (10 splits) | DNN+FDP, λ=10 | 0.750 | 0.028 | 0.073 | 0.210 / 0.079 | 0.170 | — |
-| German (10 splits) | FairTSK, λ=0 | 0.751 | 0.060 | 0.077 | 0.206 / 0.090 | 0.168 | 0.028 / 0.002 / 0.026 |
-| German (10 splits) | FairTSK, λ=10 | 0.748 | 0.032 | 0.081 | 0.233 / 0.077 | 0.170 | 0.024 / 0.001 / 0.024 |
-| German (10 splits) | FairTSK-rule, λ=100 | 0.734 | 0.036 | 0.086 | 0.207 / 0.088 | 0.176 | 0.019 / 0.014 / 0.006 |
-| COMPAS (10 splits) | DNN | 0.683 | 0.235 | 0.038 | 0.048 / 0.053 | 0.206 | — |
-| COMPAS (10 splits) | DNN+FDP, λ=10 | 0.658 | 0.171 | 0.086 | 0.097 / 0.082 | 0.223 | — |
-| COMPAS (10 splits) | FairTSK, λ=0 | 0.681 | 0.227 | 0.035 | 0.052 / 0.051 | 0.206 | 0.011 / 0.006 / 0.006 |
-| COMPAS (10 splits) | FairTSK, λ=10 | 0.660 | 0.177 | 0.089 | 0.097 / 0.090 | 0.224 | 0.005 / 0.002 / 0.004 |
-| COMPAS (10 splits) | FairTSK-rule, λ=100 | 0.683 | 0.237 | 0.033 | 0.049 / 0.054 | 0.206 | 0.011 / 0.011 / 0.000 |
-| Bank (10 splits) | DNN | 0.893 | 0.024 | 0.010 | 0.074 / 0.010 | 0.083 | — |
-| Bank (10 splits) | DNN+FDP, λ=10 | 0.893 | 0.006 | 0.010 | 0.102 / 0.010 | 0.083 | — |
-| Bank (10 splits) | FairTSK, λ=0 | 0.894 | 0.022 | 0.012 | 0.073 / 0.012 | 0.083 | 0.004 / 0.001 / 0.003 |
-| Bank (10 splits) | FairTSK, λ=10 | 0.893 | 0.004 | 0.011 | 0.101 / 0.012 | 0.084 | 0.003 / 0.001 / 0.003 |
-| Bank (10 splits) | FairTSK-rule, λ=100 | 0.893 | 0.024 | 0.010 | 0.080 / 0.010 | 0.083 | 0.004 / 0.004 / 0.001 |
-| Adult (10 splits) | DNN | 0.851 | 0.184 | 0.012 | 0.016 / 0.019 | 0.102 | — |
-| Adult (10 splits) | DNN+FDP, λ=10 | 0.833 | 0.015 | 0.017 | 0.106 / 0.066 | 0.116 | — |
-| Adult (10 splits) | FairTSK, λ=0 | 0.852 | 0.189 | 0.010 | 0.017 / 0.016 | 0.102 | 0.006 / 0.003 / 0.004 |
-| Adult (10 splits) | FairTSK, λ=10 | 0.833 | 0.015 | 0.019 | 0.106 / 0.066 | 0.116 | 0.006 / 0.002 / 0.004 |
-| Adult (10 splits) | FairTSK-rule, λ=100 | 0.853 | 0.187 | 0.012 | 0.017 / 0.017 | 0.101 | 0.006 / 0.005 / 0.000 |
 
 # S4. Where FDP moves disparity along the age axis
 
@@ -395,29 +391,53 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 | Student | 150 | 0.71 |
 | All | 1050 | 0.82 |
 
-**Table S19** Mixture of experts with a linear softmax gate instead of fuzzy antecedents (16 experts, same consequents, load balancing, sparsity and training protocol; test data, mean ± s.d. over splits; $\mathcal R$ and $\mathcal W$ at score level).
+**Table S19** Displacement across splits: change from the unconstrained FairTSK to FairTSK-rule (rule-local penalty (5)) on the same split, mean over splits (10; 5 for Diabetes and Census-KDD), with the paired Nadeau–Bengio corrected resampled $t$-test. Retained score gap: score-level gap of FairTSK-rule divided by that of the unconstrained model (not given where the unconstrained gap is below 0.005). Δ abs. score-level gap: change of the absolute score-level gap (negative = smaller gap). No adjustment for multiplicity.
 
-| **Dataset** | **Penalty** | **Accuracy** | **FDP** | $\mathcal R$ | $\mathcal W$ |
+| **Dataset** | **λ** | **retained score gap** | **Δ$\mathcal R$** ($p$) | **Δ abs. score-level gap** ($p$) | **Δ FDP** ($p$) |
 |---|---|---|---|---|---|
-| COMPAS (10 splits) | none | 0.682 ± 0.010 | 0.228 ± 0.027 | −0.081 | −0.037 |
-| COMPAS (10 splits) | rule-local, λ=100 | 0.682 ± 0.011 | 0.231 ± 0.028 | −0.118 | 0.000 |
-| COMPAS (10 splits) | total, λ=10 | 0.659 ± 0.011 | 0.168 ± 0.028 | −0.022 | −0.017 |
-| COMPAS (10 splits) | total, λ=100 | 0.568 ± 0.011 | 0.027 ± 0.015 | −0.001 | −0.005 |
-| Adult (10 splits) | none | 0.852 ± 0.003 | 0.185 ± 0.012 | −0.152 | −0.033 |
-| Adult (10 splits) | rule-local, λ=100 | 0.851 ± 0.003 | 0.185 ± 0.012 | −0.187 | 0.000 |
-| Adult (10 splits) | total, λ=10 | 0.835 ± 0.004 | 0.027 ± 0.012 | −0.040 | +0.012 |
-| Adult (10 splits) | total, λ=100 | 0.826 ± 0.005 | 0.011 ± 0.006 | −0.009 | +0.003 |
+| German | 30 | 1.00 | −0.049 (0.014) | 0.000 (0.986) | +0.011 (0.740) |
+| German | 100 | 0.48 | −0.025 (0.204) | −0.021 (0.245) | −0.024 (0.458) |
+| Student | 30 | 0.50 | −0.004 (0.376) | −0.012 (0.190) | −0.010 (0.575) |
+| Student | 100 | 0.19 | 0.000 (0.918) | −0.016 (0.115) | −0.033 (0.238) |
+| COMPAS | 30 | 1.01 | −0.064 (< 0.001) | +0.002 (0.203) | +0.005 (0.414) |
+| COMPAS | 100 | 1.01 | −0.064 (< 0.001) | +0.001 (0.404) | +0.010 (0.011) |
+| Default | 30 | 0.99 | +0.013 (< 0.001) | 0.000 (0.783) | +0.001 (0.823) |
+| Default | 100 | 0.99 | +0.013 (< 0.001) | 0.000 (0.897) | +0.001 (0.702) |
+| Bank | 30 | 0.93 | +0.024 (< 0.001) | −0.002 (0.253) | −0.006 (0.220) |
+| Bank | 100 | 0.98 | +0.025 (< 0.001) | −0.001 (0.604) | +0.002 (0.605) |
+| Adult | 30 | 0.99 | −0.085 (< 0.001) | −0.001 (0.699) | +0.001 (0.856) |
+| Adult | 100 | 1.00 | −0.087 (< 0.001) | +0.001 (0.805) | −0.001 (0.605) |
+| Diabetes | 30 | — | +0.001 (0.281) | +0.001 (0.591) | 0.000 (0.727) |
+| Diabetes | 100 | — | 0.000 (0.418) | +0.001 (0.570) | 0.000 (0.789) |
+| Census-KDD | 30 | 0.93 | −0.051 (< 0.001) | −0.004 (0.077) | −0.007 (0.068) |
+| Census-KDD | 100 | 0.82 | −0.046 (0.007) | −0.011 (0.269) | −0.010 (0.238) |
 
-**Table S20** Fit and decomposition of first-order (FairTSK, $\lambda_f = 0$), rule-local (FairTSK-rule, $\lambda = 100$) and zero-order (FairTSK-0, $\lambda_f = 0$) rule bases (test data, means over 10 splits; s.d. of the log-loss at most 0.007). Cons. norm (mean ± s.d.): usage-weighted Euclidean norm of the consequent slopes per standard deviation of each input. $\mathcal R$ / $\mathcal W$ at score level with the midpoint weights of (4); reference ¬G: rates of ¬G in $\mathcal R$ and coverage of G in $\mathcal W$; reference G: the converse. All three sum to the gap.
+**Calibration.** Without a penalty, FairTSK and the DNN are equally well calibrated (ECE 0.010–0.012 on Adult, 0.035–0.038 on COMPAS). The parity penalty worsens calibration within groups for both, as expected when parity is enforced against unequal base rates: on Adult the within-group ECE rises from 0.016–0.019 to 0.066–0.106 at $\lambda_f = 10$, while the overall ECE stays below 0.02 (Table S20).
 
-| **Data** | **Model** | **Log-loss** | **Acc.** | **Cons. norm** | $\mathcal R$ / $\mathcal W$ **midpoint** | $\mathcal R$ / $\mathcal W$ **ref. ¬G** | $\mathcal R$ / $\mathcal W$ **ref. G** |
+**Table S20** Calibration and bootstrap variability of the decomposition (test data, means over 10 splits). ECE: expected calibration error (15 bins), overall and within the crisp group and its complement; bootstrap s.d.: over 1,000 test-set resamples for the fixed trained model.
+
+| **Dataset** | **Model** | **Acc.** | **FDP** | **ECE** | **ECE group / rest** | **Brier** | **Bootstrap s.d.: gap / $\mathcal R$ / $\mathcal W$** |
 |---|---|---|---|---|---|---|---|
-| Adult | first-order | 0.318 | 0.852 | 1.77 ± 0.07 | −0.101 / −0.086 | −0.112 / −0.076 | −0.090 / −0.097 |
-| Adult | rule-local | 0.316 | 0.853 | 1.60 ± 0.11 | −0.188 / 0.000 | −0.188 / 0.000 | −0.188 / 0.000 |
-| Adult | zero-order | 0.318 | 0.851 | — | −0.186 / 0.000 | −0.186 / 0.000 | −0.186 / 0.000 |
-| COMPAS | first-order | 0.601 | 0.681 | 1.15 ± 0.12 | −0.054 / −0.063 | −0.051 / −0.066 | −0.056 / −0.061 |
-| COMPAS | rule-local | 0.600 | 0.683 | 0.28 ± 0.06 | −0.118 / 0.000 | −0.118 / 0.000 | −0.118 / 0.000 |
-| COMPAS | zero-order | 0.600 | 0.684 | — | −0.117 / 0.000 | −0.117 / 0.000 | −0.117 / 0.000 |
+| German (10 splits) | DNN | 0.748 | 0.069 | 0.084 | 0.204 / 0.088 | 0.168 | — |
+| German (10 splits) | DNN+FDP, λ=10 | 0.750 | 0.028 | 0.073 | 0.210 / 0.079 | 0.170 | — |
+| German (10 splits) | FairTSK, λ=0 | 0.751 | 0.060 | 0.077 | 0.206 / 0.090 | 0.168 | 0.028 / 0.002 / 0.026 |
+| German (10 splits) | FairTSK, λ=10 | 0.748 | 0.032 | 0.081 | 0.233 / 0.077 | 0.170 | 0.024 / 0.001 / 0.024 |
+| German (10 splits) | FairTSK-rule, λ=100 | 0.734 | 0.036 | 0.086 | 0.207 / 0.088 | 0.176 | 0.019 / 0.014 / 0.006 |
+| COMPAS (10 splits) | DNN | 0.683 | 0.235 | 0.038 | 0.048 / 0.053 | 0.206 | — |
+| COMPAS (10 splits) | DNN+FDP, λ=10 | 0.658 | 0.171 | 0.086 | 0.097 / 0.082 | 0.223 | — |
+| COMPAS (10 splits) | FairTSK, λ=0 | 0.681 | 0.227 | 0.035 | 0.052 / 0.051 | 0.206 | 0.011 / 0.006 / 0.006 |
+| COMPAS (10 splits) | FairTSK, λ=10 | 0.660 | 0.177 | 0.089 | 0.097 / 0.090 | 0.224 | 0.005 / 0.002 / 0.004 |
+| COMPAS (10 splits) | FairTSK-rule, λ=100 | 0.683 | 0.237 | 0.033 | 0.049 / 0.054 | 0.206 | 0.011 / 0.011 / 0.000 |
+| Bank (10 splits) | DNN | 0.893 | 0.024 | 0.010 | 0.074 / 0.010 | 0.083 | — |
+| Bank (10 splits) | DNN+FDP, λ=10 | 0.893 | 0.006 | 0.010 | 0.102 / 0.010 | 0.083 | — |
+| Bank (10 splits) | FairTSK, λ=0 | 0.894 | 0.022 | 0.012 | 0.073 / 0.012 | 0.083 | 0.004 / 0.001 / 0.003 |
+| Bank (10 splits) | FairTSK, λ=10 | 0.893 | 0.004 | 0.011 | 0.101 / 0.012 | 0.084 | 0.003 / 0.001 / 0.003 |
+| Bank (10 splits) | FairTSK-rule, λ=100 | 0.893 | 0.024 | 0.010 | 0.080 / 0.010 | 0.083 | 0.004 / 0.004 / 0.001 |
+| Adult (10 splits) | DNN | 0.851 | 0.184 | 0.012 | 0.016 / 0.019 | 0.102 | — |
+| Adult (10 splits) | DNN+FDP, λ=10 | 0.833 | 0.015 | 0.017 | 0.106 / 0.066 | 0.116 | — |
+| Adult (10 splits) | FairTSK, λ=0 | 0.852 | 0.189 | 0.010 | 0.017 / 0.016 | 0.102 | 0.006 / 0.003 / 0.004 |
+| Adult (10 splits) | FairTSK, λ=10 | 0.833 | 0.015 | 0.019 | 0.106 / 0.066 | 0.116 | 0.006 / 0.002 / 0.004 |
+| Adult (10 splits) | FairTSK-rule, λ=100 | 0.853 | 0.187 | 0.012 | 0.017 / 0.017 | 0.101 | 0.006 / 0.005 / 0.000 |
 
 **Table S21** Theorem 1 decomposition for the fuzzy group *young* on Adult (FairTSK, test data, means over 10 splits; $\mathcal R$, $\mathcal W$ and the gap at score level).
 
@@ -428,11 +448,100 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 | rule-local, λ=100 | −0.201 | 0.000 | −0.201 | 0.189 | 0.849 |
 | total, λ=10 | −0.042 | 0.014 | −0.028 | 0.127 | 0.838 |
 
-**Sanity checks.** In both audited models of Table 8 of the main article, the rule shares sum to the directly computed score-level gap to four decimals, and the bound of Proposition 3 held in all 700 synthetic runs (largest ratio of deviation to bound 0.67). Lemma 1, Proposition 3 and Corollary 2 were also checked numerically on 2,000 random instances without violation. These checks verify the code, not the results.
+**Table S22** Plain protocol on real data: FairTSK trained with the log-loss and the rule-local penalty only, 100 epochs, last iterate, no early stopping (test data, means over 10 splits).
+
+| **Dataset** | **Penalty** | $\mathcal R$ | $\mathcal W$ | **score-level gap** | **FDP (decisions)** | **Accuracy** |
+|---|---|---|---|---|---|---|
+| COMPAS | none | −0.066 | −0.050 | −0.116 | 0.211 | 0.675 |
+| COMPAS | rule-local, λ=100 | −0.116 | 0.000 | −0.116 | 0.218 | 0.681 |
+| Adult | none | −0.087 | −0.099 | −0.186 | 0.183 | 0.851 |
+| Adult | rule-local, λ=100 | −0.183 | 0.000 | −0.183 | 0.177 | 0.853 |
+
+**Table S23** Mixtures of experts instead of fuzzy antecedents (16 experts; linear softmax gate with sigmoid-linear experts, or MLP experts with one hidden layer of 16 ReLU units and top-2 gating; load balancing, sparsity and training protocol of FairTSK; test data, means over splits). Each cell: $\mathcal R$ / $\mathcal W$ (score level) / decision-level FDP / compensation $C$ (7).
+
+| **Dataset** | **Model** | **unconstrained:** $\mathcal R$ / $\mathcal W$ / FDP / C | **rule-local, λ=100** | **total, λ=10** | **share, λ=10** |
+|---|---|---|---|---|---|
+| German | linear gate | −0.048 / −0.011 / 0.056 / 0.040 | −0.056 / 0.000 / 0.061 / 0.044 | −0.017 / −0.003 / 0.047 / 0.047 | −0.011 / −0.007 / 0.027 / 0.023 |
+| German | MLP experts, top-2 | −0.024 / −0.025 / 0.055 / 0.049 | −0.027 / −0.002 / 0.046 / 0.027 | −0.013 / −0.011 / 0.036 / 0.054 | −0.001 / −0.015 / 0.021 / 0.030 |
+| Student | linear gate | −0.028 / −0.002 / 0.039 / 0.039 | −0.024 / −0.001 / 0.025 / 0.033 | −0.018 / 0.001 / 0.031 / 0.042 | −0.013 / −0.002 / 0.014 / 0.023 |
+| Student | MLP experts, top-2 | −0.014 / −0.013 / 0.020 / 0.047 | 0.002 / 0.000 / 0.017 / 0.018 | 0.001 / −0.012 / 0.028 / 0.049 | −0.005 / −0.003 / 0.007 / 0.021 |
+| COMPAS | linear gate | −0.081 / −0.037 / 0.228 / 0.000 | −0.118 / 0.000 / 0.231 / 0.001 | −0.022 / −0.017 / 0.168 / 0.002 | −0.019 / −0.020 / 0.172 / 0.000 |
+| COMPAS | MLP experts, top-2 | −0.078 / −0.039 / 0.227 / 0.001 | −0.120 / 0.000 / 0.217 / 0.002 | −0.027 / −0.013 / 0.165 / 0.003 | −0.023 / −0.011 / 0.156 / 0.000 |
+| Default | linear gate | 0.012 / 0.006 / 0.021 / 0.009 | 0.019 / 0.000 / 0.025 / 0.012 | 0.009 / 0.002 / 0.018 / 0.012 | 0.007 / 0.005 / 0.016 / 0.002 |
+| Default | MLP experts, top-2 | 0.012 / 0.007 / 0.024 / 0.006 | 0.018 / 0.000 / 0.021 / 0.008 | 0.011 / 0.002 / 0.019 / 0.009 | 0.011 / 0.002 / 0.014 / 0.004 |
+| Bank | linear gate | 0.019 / 0.014 / 0.020 / 0.006 | 0.034 / 0.000 / 0.025 / 0.008 | 0.006 / 0.002 / 0.004 / 0.016 | 0.006 / 0.004 / 0.004 / 0.001 |
+| Bank | MLP experts, top-2 | 0.006 / 0.026 / 0.021 / 0.006 | 0.029 / 0.000 / 0.018 / 0.009 | 0.001 / 0.009 / 0.004 / 0.014 | 0.002 / 0.008 / 0.003 / 0.003 |
+| Adult | linear gate | −0.153 / −0.032 / 0.185 / 0.018 | −0.185 / 0.000 / 0.184 / 0.040 | −0.039 / 0.012 / 0.027 / 0.070 | −0.025 / −0.006 / 0.020 / 0.000 |
+| Adult | MLP experts, top-2 | −0.102 / −0.083 / 0.184 / 0.004 | −0.188 / 0.000 / 0.185 / 0.018 | −0.030 / 0.003 / 0.018 / 0.077 | −0.024 / −0.012 / 0.030 / 0.001 |
+| Diabetes | linear gate | 0.001 / −0.002 / 0.001 / 0.008 | −0.004 / 0.000 / 0.000 / 0.009 | 0.001 / −0.001 / 0.001 / 0.008 | 0.001 / 0.000 / 0.000 / 0.004 |
+| Diabetes | MLP experts, top-2 | 0.000 / −0.002 / 0.001 / 0.007 | −0.001 / 0.000 / 0.000 / 0.009 | 0.000 / −0.001 / 0.000 / 0.007 | 0.000 / 0.000 / 0.000 / 0.004 |
+| Census-KDD | linear gate | −0.039 / −0.021 / 0.052 / 0.003 | −0.060 / 0.000 / 0.054 / 0.005 | −0.010 / −0.012 / 0.022 / 0.005 | −0.012 / −0.012 / 0.021 / 0.000 |
+| Census-KDD | MLP experts, top-2 | −0.015 / −0.039 / 0.044 / 0.002 | −0.054 / −0.001 / 0.053 / 0.004 | −0.008 / −0.015 / 0.021 / 0.004 | −0.007 / −0.016 / 0.019 / 0.001 |
+| Adult, *young* | linear gate | −0.173 / −0.026 / 0.191 / 0.017 | −0.198 / −0.001 / 0.189 / 0.044 | −0.024 / −0.004 / 0.120 / 0.139 | −0.002 / −0.033 / 0.129 / 0.000 |
+| Adult, *young* | MLP experts, top-2 | −0.124 / −0.076 / 0.193 / 0.006 | −0.195 / −0.001 / 0.186 / 0.031 | −0.011 / −0.016 / 0.134 / 0.096 | −0.006 / −0.032 / 0.121 / 0.001 |
+
+**Table S24** Fit and decomposition of first-order (FairTSK, $\lambda_f = 0$), rule-local (FairTSK-rule, $\lambda = 100$) and zero-order (FairTSK-0, $\lambda_f = 0$) rule bases (test data, means over 10 splits; s.d. of the log-loss at most 0.007). Cons. norm (mean ± s.d.): usage-weighted Euclidean norm of the consequent slopes per standard deviation of each input. $\mathcal R$ / $\mathcal W$ at score level with the midpoint weights of (4); reference ¬G: rates of ¬G in $\mathcal R$ and coverage of G in $\mathcal W$; reference G: the converse. All three sum to the gap.
+
+| **Data** | **Model** | **Log-loss** | **Acc.** | **Cons. norm** | $\mathcal R$ / $\mathcal W$ **midpoint** | $\mathcal R$ / $\mathcal W$ **ref. ¬G** | $\mathcal R$ / $\mathcal W$ **ref. G** |
+|---|---|---|---|---|---|---|---|
+| Adult | first-order | 0.318 | 0.852 | 1.77 ± 0.07 | −0.101 / −0.086 | −0.112 / −0.076 | −0.090 / −0.097 |
+| Adult | rule-local | 0.316 | 0.853 | 1.60 ± 0.11 | −0.188 / 0.000 | −0.188 / 0.000 | −0.188 / 0.000 |
+| Adult | zero-order | 0.318 | 0.851 | — | −0.186 / 0.000 | −0.186 / 0.000 | −0.186 / 0.000 |
+| COMPAS | first-order | 0.601 | 0.681 | 1.15 ± 0.12 | −0.054 / −0.063 | −0.051 / −0.066 | −0.056 / −0.061 |
+| COMPAS | rule-local | 0.600 | 0.683 | 0.28 ± 0.06 | −0.118 / 0.000 | −0.118 / 0.000 | −0.118 / 0.000 |
+| COMPAS | zero-order | 0.600 | 0.684 | — | −0.117 / 0.000 | −0.117 / 0.000 | −0.117 / 0.000 |
+
+**Sanity checks.** In both audited models of Table 8 of the main article, the rule shares sum to the directly computed score-level gap to four decimals, and the bound of Proposition 3 held in all 980 synthetic runs (largest ratio of deviation to bound 0.67). Lemma 1, Proposition 3 and Corollary 2 were also checked numerically on 2,000 random instances without violation. These checks verify the code, not the results.
 
 # S6. Alignment of Theorem 2 with training
 
-**Table S22** Synthetic data ($\rho = 0.6$, trainable antecedents, rule-local penalty $\lambda = 100$, mean over 5 seeds). "Plain": log-loss and rule-local penalty only, 100 epochs, last iterate; "regularised": objective (3) with early stopping. $\Psi(f')$ and $\delta$: regulariser value of the zero-order reference and relative optimisation gap of Corollary 3 (nats), with $\Omega(f') = 0$ as Lemma 1(b) requires; certificate: the bound of Corollary 3 on $|\Delta_G(\hat f) - \Delta_G(\eta)|$. Both bounds of Corollary 3 held in all 80 runs; the largest ratio of deviation to certificate was 0.21.
+**Table S25** Synthetic configurations with zero-order excess risk between the design points of Section 6.4 ($\rho = 0.6$, mean ± s.d. over 5 seeds, rule-local penalty $\lambda = 100$). Centres frozen: Gaussian centres fixed at their k-means++ initialisation, widths, feature gates and consequents trained; frozen: centres, widths and gates fixed. $\hat\varepsilon_0$: excess risk of a zero-order rule base with the same $L$ and antecedent mode; retained gap = $\Delta_\lambda/\Delta_0$ at score level.
+
+| **Scenario** | **Antecedents** | $L$ | $\hat\varepsilon_0$ (nats) | **Retained gap** | $\mathcal W$ **after penalty** | **Accuracy: none / rule-local** |
+|---|---|---|---|---|---|---|
+| Linear | trainable | 3 | 0.001 ± 0.000 | 1.01 ± 0.01 | 0.000 | 0.787 / 0.787 |
+| Linear | centres frozen | 4 | 0.029 ± 0.026 | 0.93 ± 0.12 | 0.000 | 0.787 / 0.777 |
+| Linear | centres frozen | 16 | 0.005 ± 0.002 | 1.00 ± 0.01 | 0.000 | 0.786 / 0.784 |
+| Linear | frozen | 32 | 0.129 ± 0.013 | 0.34 ± 0.03 | −0.003 | 0.787 / 0.753 |
+| Linear | frozen | 64 | 0.132 ± 0.008 | 0.32 ± 0.02 | −0.004 | 0.787 / 0.753 |
+| Linear | frozen | 128 | 0.131 ± 0.006 | 0.32 ± 0.02 | −0.004 | 0.787 / 0.751 |
+| Nonlinear | trainable | 3 | 0.061 ± 0.001 | 0.88 ± 0.14 | −0.002 | 0.805 / 0.776 |
+| Nonlinear | centres frozen | 4 | 0.125 ± 0.030 | 0.88 ± 0.13 | −0.001 | 0.800 / 0.750 |
+| Nonlinear | centres frozen | 16 | 0.031 ± 0.008 | 0.97 ± 0.03 | 0.000 | 0.810 / 0.798 |
+| Nonlinear | frozen | 32 | 0.220 ± 0.005 | 0.54 ± 0.04 | −0.002 | 0.783 / 0.699 |
+| Nonlinear | frozen | 64 | 0.221 ± 0.003 | 0.52 ± 0.02 | −0.002 | 0.783 / 0.695 |
+| Nonlinear | frozen | 128 | 0.221 ± 0.001 | 0.51 ± 0.01 | −0.002 | 0.782 / 0.696 |
+
+**Table S26** Synthetic study, linear scenario: dependence on $\rho$, the share of group information in the inputs (mean ± s.d. over 7 seeds; $\rho = 0$ is omitted because the unconstrained gap is then near zero and the ratio is undefined).
+
+| $\rho$ | **Antecedents** | $L$ | $\Delta_0$ | **Retained, rule-local** $\lambda=100$ | **Retained, total** $\lambda=100$ | $|\mathcal W|$ **after rule-local** |
+|---|---|---|---|---|---|---|
+| 0.3 | trainable | 1 | −0.107 | 0.07 ± 0.02 | 0.07 ± 0.02 | 0.0077 |
+| 0.3 | trainable | 2 | −0.107 | 1.01 ± 0.01 | 0.08 ± 0.03 | 0.0000 |
+| 0.3 | trainable | 4 | −0.108 | 1.00 ± 0.03 | 0.09 ± 0.03 | 0.0001 |
+| 0.3 | trainable | 8 | −0.108 | 0.99 ± 0.02 | 0.08 ± 0.03 | 0.0000 |
+| 0.3 | trainable | 16 | −0.108 | 0.99 ± 0.01 | 0.07 ± 0.02 | 0.0000 |
+| 0.3 | trainable | 32 | −0.108 | 1.00 ± 0.01 | 0.08 ± 0.03 | 0.0000 |
+| 0.3 | fixed | 4 | −0.106 | 0.29 ± 0.09 | — | 0.0064 |
+| 0.3 | fixed | 16 | −0.106 | 0.34 ± 0.08 | — | 0.0055 |
+| 0.6 | trainable | 1 | −0.216 | 0.01 ± 0.01 | 0.01 ± 0.01 | 0.0029 |
+| 0.6 | trainable | 2 | −0.218 | 1.01 ± 0.01 | 0.00 ± 0.02 | 0.0000 |
+| 0.6 | trainable | 4 | −0.218 | 1.01 ± 0.01 | 0.02 ± 0.02 | 0.0000 |
+| 0.6 | trainable | 8 | −0.217 | 1.00 ± 0.02 | 0.01 ± 0.01 | 0.0000 |
+| 0.6 | trainable | 16 | −0.216 | 1.01 ± 0.01 | 0.01 ± 0.01 | 0.0000 |
+| 0.6 | trainable | 32 | −0.217 | 1.00 ± 0.01 | 0.01 ± 0.01 | 0.0000 |
+| 0.6 | fixed | 4 | −0.215 | 0.22 ± 0.05 | — | 0.0034 |
+| 0.6 | fixed | 16 | −0.214 | 0.31 ± 0.06 | — | 0.0032 |
+| 0.9 | trainable | 1 | −0.317 | 0.01 ± 0.01 | 0.01 ± 0.01 | 0.0039 |
+| 0.9 | trainable | 2 | −0.320 | 1.01 ± 0.02 | 0.01 ± 0.01 | 0.0000 |
+| 0.9 | trainable | 4 | −0.317 | 1.01 ± 0.02 | 0.01 ± 0.01 | 0.0001 |
+| 0.9 | trainable | 8 | −0.319 | 1.00 ± 0.02 | 0.01 ± 0.01 | 0.0000 |
+| 0.9 | trainable | 16 | −0.318 | 1.00 ± 0.01 | 0.01 ± 0.01 | 0.0000 |
+| 0.9 | trainable | 32 | −0.319 | 1.00 ± 0.02 | 0.01 ± 0.01 | 0.0000 |
+| 0.9 | fixed | 4 | −0.316 | 0.31 ± 0.04 | — | 0.0029 |
+| 0.9 | fixed | 16 | −0.316 | 0.33 ± 0.03 | — | 0.0022 |
+
+**Table S27** Synthetic data ($\rho = 0.6$, trainable antecedents, rule-local penalty $\lambda = 100$, mean over 5 seeds). "Plain": log-loss and rule-local penalty only, 100 epochs, last iterate; "regularised": objective (3) with early stopping. $\Psi(f')$ and $\delta$: regulariser value of the zero-order reference and optimisation gap of Corollary 3 (both in nats), with $\Omega(f') = 0$ as Lemma 1(b) requires; certificate: the bound of Corollary 3 on $|\Delta_G(\hat f) - \Delta_G(\eta)|$. The certificate is computed with $\delta$ measured after training, so it cannot fail; the table is an accounting of how much of it the regulariser and the optimisation gap use. The largest ratio of deviation to certificate was 0.21.
 
 | **Scenario** | $L$ | **Protocol** | **Retained score gap** | **Retained decision gap** | $\Psi(f')$ | $\delta$ | **Certificate** | **Deviation** |
 |---|---|---|---|---|---|---|---|---|
@@ -453,26 +562,61 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 | nonlinear | 8 | regularised | 1.01 ± 0.02 | 1.00 | 0.0072 | −0.0015 | 0.181 | 0.0033 |
 | nonlinear | 16 | regularised | 1.01 ± 0.01 | 1.00 | 0.0060 | +0.0003 | 0.176 | 0.0023 |
 
-**Table S23** Synthetic configurations with zero-order excess risk between the design points of Section 6.4 ($\rho = 0.6$, mean ± s.d. over 5 seeds, rule-local penalty $\lambda = 100$). Centres frozen: Gaussian centres fixed at their k-means++ initialisation, widths, feature gates and consequents trained; frozen: centres, widths and gates fixed. $\hat\varepsilon_0$: excess risk of a zero-order rule base with the same $L$ and antecedent mode; retained gap = $\Delta_\lambda/\Delta_0$ at score level.
+# S7. Compensation under the total and the share penalty
 
-| **Scenario** | **Antecedents** | $L$ | $\hat\varepsilon_0$ (nats) | **Retained gap** | $\mathcal W$ **after penalty** | **Accuracy: none / rule-local** |
-|---|---|---|---|---|---|---|
-| Linear | trainable | 3 | 0.001 ± 0.000 | 1.01 ± 0.01 | 0.000 | 0.787 / 0.787 |
-| Linear | centres frozen | 4 | 0.029 ± 0.026 | 0.93 ± 0.12 | 0.000 | 0.787 / 0.777 |
-| Linear | centres frozen | 16 | 0.005 ± 0.002 | 1.00 ± 0.01 | 0.000 | 0.786 / 0.784 |
-| Linear | frozen | 32 | 0.129 ± 0.013 | 0.34 ± 0.03 | −0.003 | 0.787 / 0.753 |
-| Linear | frozen | 64 | 0.132 ± 0.008 | 0.32 ± 0.02 | −0.004 | 0.787 / 0.753 |
-| Linear | frozen | 128 | 0.131 ± 0.006 | 0.32 ± 0.02 | −0.004 | 0.787 / 0.751 |
-| Nonlinear | trainable | 3 | 0.061 ± 0.001 | 0.88 ± 0.14 | −0.002 | 0.805 / 0.776 |
-| Nonlinear | centres frozen | 4 | 0.125 ± 0.030 | 0.88 ± 0.13 | −0.001 | 0.800 / 0.750 |
-| Nonlinear | centres frozen | 16 | 0.031 ± 0.008 | 0.97 ± 0.03 | 0.000 | 0.810 / 0.798 |
-| Nonlinear | frozen | 32 | 0.220 ± 0.005 | 0.54 ± 0.04 | −0.002 | 0.783 / 0.699 |
-| Nonlinear | frozen | 64 | 0.221 ± 0.003 | 0.52 ± 0.02 | −0.002 | 0.783 / 0.695 |
-| Nonlinear | frozen | 128 | 0.221 ± 0.001 | 0.51 ± 0.01 | −0.002 | 0.782 / 0.696 |
+**Table S28** FairTSK with the total penalty $\lambda\Delta_G^2$ and with the share penalty $\lambda\Omega_S$ (8) at each grid value (test data, means over splits). $p$: paired Nadeau–Bengio test over splits, total minus share; not adjusted for multiplicity.
 
-# S7. Compaction and stability of the attribution
+| **Dataset** | **λ** | **C: total / share** ($p$) | **abs. score-level gap: total / share** | **accuracy: total / share** ($p$) | **FDP: total / share** ($p$) |
+|---|---|---|---|---|---|
+| German | 1 | 0.002 / 0.002 (0.538) | 0.038 / 0.038 | 0.750 / 0.750 (1.000) | 0.053 / 0.052 (0.904) |
+| German | 3 | 0.001 / 0.000 (0.555) | 0.028 / 0.028 | 0.752 / 0.753 (0.489) | 0.034 / 0.037 (0.717) |
+| German | 10 | 0.003 / 0.001 (0.598) | 0.021 / 0.021 | 0.749 / 0.746 (0.652) | 0.032 / 0.030 (0.730) |
+| German | 30 | 0.000 / 0.000 (0.869) | 0.015 / 0.015 | 0.736 / 0.737 (0.489) | 0.036 / 0.036 (0.984) |
+| German | 100 | 0.000 / 0.000 (0.642) | 0.010 / 0.010 | 0.709 / 0.709 (1.000) | 0.014 / 0.014 (1.000) |
+| Student | 1 | 0.013 / 0.013 (0.797) | 0.022 / 0.022 | 0.855 / 0.855 (0.642) | 0.042 / 0.037 (0.543) |
+| Student | 3 | 0.016 / 0.011 (0.430) | 0.019 / 0.019 | 0.855 / 0.856 (0.642) | 0.040 / 0.042 (0.642) |
+| Student | 10 | 0.012 / 0.008 (0.462) | 0.016 / 0.016 | 0.852 / 0.851 (0.748) | 0.030 / 0.034 (0.689) |
+| Student | 30 | 0.007 / 0.003 (0.397) | 0.014 / 0.014 | 0.851 / 0.851 (1.000) | 0.024 / 0.029 (0.636) |
+| Student | 100 | 0.001 / 0.000 (0.538) | 0.011 / 0.011 | 0.846 / 0.846 (1.000) | 0.003 / 0.003 (1.000) |
+| COMPAS | 1 | 0.000 / 0.000 (0.642) | 0.099 / 0.099 | 0.678 / 0.678 (0.879) | 0.220 / 0.223 (0.627) |
+| COMPAS | 3 | 0.001 / 0.000 (0.253) | 0.075 / 0.075 | 0.675 / 0.676 (0.853) | 0.208 / 0.210 (0.699) |
+| COMPAS | 10 | 0.010 / 0.000 (0.045) | 0.038 / 0.039 | 0.660 / 0.663 (0.486) | 0.177 / 0.179 (0.798) |
+| COMPAS | 30 | 0.014 / 0.000 (0.017) | 0.017 / 0.017 | 0.633 / 0.627 (0.463) | 0.125 / 0.118 (0.760) |
+| COMPAS | 100 | 0.010 / 0.000 (0.016) | 0.006 / 0.005 | 0.565 / 0.560 (0.524) | 0.020 / 0.014 (0.484) |
+| Default | 1 | 0.006 / 0.002 (0.003) | 0.017 / 0.018 | 0.819 / 0.819 (0.827) | 0.020 / 0.019 (0.708) |
+| Default | 3 | 0.006 / 0.001 (< 0.001) | 0.016 / 0.016 | 0.819 / 0.819 (0.869) | 0.019 / 0.018 (0.758) |
+| Default | 10 | 0.010 / 0.000 (< 0.001) | 0.012 / 0.012 | 0.819 / 0.819 (0.498) | 0.018 / 0.016 (0.471) |
+| Default | 30 | 0.012 / 0.000 (0.001) | 0.008 / 0.009 | 0.819 / 0.819 (0.862) | 0.012 / 0.012 (0.910) |
+| Default | 100 | 0.015 / 0.001 (< 0.001) | 0.004 / 0.005 | 0.803 / 0.803 (0.856) | 0.005 / 0.006 (0.712) |
+| Bank | 1 | 0.003 / 0.000 (0.026) | 0.025 / 0.026 | 0.894 / 0.894 (0.880) | 0.012 / 0.011 (0.335) |
+| Bank | 3 | 0.004 / 0.000 (0.033) | 0.017 / 0.018 | 0.894 / 0.894 (0.787) | 0.005 / 0.005 (0.790) |
+| Bank | 10 | 0.008 / 0.000 (< 0.001) | 0.009 / 0.010 | 0.893 / 0.893 (0.774) | 0.004 / 0.003 (0.896) |
+| Bank | 30 | 0.009 / 0.001 (0.003) | 0.004 / 0.005 | 0.892 / 0.893 (0.287) | 0.005 / 0.005 (0.836) |
+| Bank | 100 | 0.007 / 0.001 (0.006) | 0.002 / 0.003 | 0.892 / 0.892 (0.942) | 0.006 / 0.005 (0.318) |
+| Adult | 1 | 0.001 / 0.000 (0.358) | 0.120 / 0.121 | 0.848 / 0.848 (0.415) | 0.106 / 0.107 (0.379) |
+| Adult | 3 | 0.015 / 0.000 (0.049) | 0.067 / 0.070 | 0.841 / 0.841 (0.549) | 0.052 / 0.054 (0.501) |
+| Adult | 10 | 0.043 / 0.000 (0.004) | 0.027 / 0.029 | 0.833 / 0.833 (0.806) | 0.015 / 0.014 (0.917) |
+| Adult | 30 | 0.019 / 0.000 (0.008) | 0.012 / 0.012 | 0.826 / 0.827 (0.569) | 0.011 / 0.010 (0.688) |
+| Adult | 100 | 0.008 / 0.000 (0.056) | 0.007 / 0.008 | 0.824 / 0.823 (0.602) | 0.013 / 0.012 (0.847) |
+| Diabetes | 1 | 0.004 / 0.003 (0.272) | 0.001 / 0.001 | 0.889 / 0.889 (0.410) | 0.001 / 0.001 (0.723) |
+| Diabetes | 3 | 0.005 / 0.002 (0.204) | 0.001 / 0.001 | 0.889 / 0.889 (0.656) | 0.001 / 0.001 (0.485) |
+| Diabetes | 10 | 0.004 / 0.002 (0.137) | 0.001 / 0.001 | 0.889 / 0.889 (0.409) | 0.001 / 0.001 (0.445) |
+| Diabetes | 30 | 0.004 / 0.001 (0.040) | 0.001 / 0.002 | 0.889 / 0.889 (0.290) | 0.001 / 0.000 (0.443) |
+| Diabetes | 100 | 0.003 / 0.001 (0.119) | 0.002 / 0.002 | 0.890 / 0.890 (0.694) | 0.000 / 0.000 (0.478) |
+| Census-KDD | 1 | 0.000 / 0.000 (1.000) | 0.051 / 0.051 | 0.953 / 0.953 (0.573) | 0.042 / 0.042 (0.573) |
+| Census-KDD | 3 | 0.000 / 0.000 (1.000) | 0.040 / 0.040 | 0.952 / 0.952 (0.621) | 0.034 / 0.034 (0.679) |
+| Census-KDD | 10 | 0.000 / 0.000 (0.500) | 0.023 / 0.023 | 0.950 / 0.950 (0.480) | 0.022 / 0.022 (0.866) |
+| Census-KDD | 30 | 0.002 / 0.000 (0.140) | 0.009 / 0.009 | 0.949 / 0.949 (0.937) | 0.015 / 0.016 (0.689) |
+| Census-KDD | 100 | 0.002 / 0.000 (0.012) | 0.004 / 0.004 | 0.947 / 0.947 (0.708) | 0.011 / 0.012 (0.259) |
+| Adult, *young* | 1 | 0.000 / 0.000 (1.000) | 0.170 / 0.170 | 0.848 / 0.848 (1.000) | 0.164 / 0.164 (1.000) |
+| Adult, *young* | 3 | 0.074 / 0.000 (< 0.001) | 0.082 / 0.088 | 0.845 / 0.844 (0.132) | 0.149 / 0.145 (0.015) |
+| Adult, *young* | 10 | 0.116 / 0.000 (< 0.001) | 0.028 / 0.030 | 0.838 / 0.840 (0.232) | 0.127 / 0.131 (0.497) |
+| Adult, *young* | 30 | 0.125 / 0.000 (< 0.001) | 0.010 / 0.011 | 0.835 / 0.833 (0.628) | 0.116 / 0.113 (0.785) |
+| Adult, *young* | 100 | 0.063 / 0.000 (0.122) | 0.005 / 0.005 | 0.819 / 0.806 (0.151) | 0.087 / 0.059 (0.157) |
 
-**Table S24** Compact rule bases with $k = 3$ antecedents per rule, ranked by $\varrho_{lj}$ (unconstrained and $\lambda_f = 10$ models, 3 splits). Fidelity: agreement of test decisions with the full model; abs. Δgap: absolute change of the score-level gap; contribution corr.: correlation of the 16 centred rule shares before and after compaction; top-4 overlap: share of the four largest-share rules that remain among the four largest. Active rules and consequent weights: selected first-order models.
+# S8. Compaction and stability of the attribution
+
+**Table S29** Compact rule bases with $k = 3$ antecedents per rule, ranked by $\varrho_{lj}$ (unconstrained and $\lambda_f = 10$ models, 3 splits). Fidelity: agreement of test decisions with the full model; abs. Δgap: absolute change of the score-level gap; contribution corr.: correlation of the 16 centred rule shares before and after compaction; top-4 overlap: share of the four largest-share rules that remain among the four largest. Active rules and consequent weights: selected first-order models.
 
 | **Dataset** | $d$ | **FairTSK: active rules / non-zero consequent weights** | **FairTSK, k=3: fidelity / abs. Δgap / contribution corr. / top-4 overlap** | **FairTSK-0, k=3: fidelity / abs. Δgap / contribution corr. / top-4 overlap** |
 |---|---|---|---|---|
@@ -488,7 +632,7 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 
 Compact rule bases keep the decisions of first-order models (mean fidelity 0.983) and the total gap (mean absolute change 0.004), but not the rule-level attribution: the shares correlate at 0.86 (first-order) and 0.53 (zero-order), the four largest-share rules are preserved in 82% and 52% of cases, and for zero-order models on Bank and Adult the correlation is −0.01 and 0.12. Ranking antecedents by $\varrho_{lj}$ instead of the non-identifiable gate leaves first-order fidelity unchanged (0.983 versus 0.984) and raises zero-order fidelity from 0.859 to 0.880. Compacting the consequents instead (the five terms with the largest $|a_{lj}|\,\mathrm{sd}(x_j)$ per rule) is less faithful (fidelity 0.84, share correlation 0.69, top-4 overlap 0.61) than compacting the antecedents (0.98, 0.87, 0.78), and compacting both is worse still (0.83, 0.58, 0.53). Audits should therefore be computed on the full model.
 
-**Table S25** Stability of the feature-level attribution. Each rule's centred share is distributed over its features in proportion to the normalised $\varrho_{lj}$, giving a profile $\phi_j$ that sums to the gap and does not depend on the numbering of the rules; for the fair tree, each leaf's share is distributed equally over the features on its path. Spearman: mean pairwise rank correlation of $|\phi_j|$; top-5: mean pairwise overlap of the five features with the largest $|\phi_j|$, across 5 splits ($L = 16$) and across $L \in \{8,16,32\}$; chance top-5 $= 5/d$. $\lambda = 10$ for FairTSK corresponds to $\theta = 0.3$ for the tree (depth 4).
+**Table S30** Stability of the feature-level attribution. Each rule's centred share is distributed over its features in proportion to the normalised $\varrho_{lj}$, giving a profile $\phi_j$ that sums to the gap and does not depend on the numbering of the rules; for the fair tree, each leaf's share is distributed equally over the features on its path. Spearman: mean pairwise rank correlation of $|\phi_j|$; top-5: mean pairwise overlap of the five features with the largest $|\phi_j|$, across 5 splits ($L = 16$) and across $L \in \{8,16,32\}$; chance top-5 $= 5/d$. $\lambda = 10$ for FairTSK corresponds to $\theta = 0.3$ for the tree (depth 4).
 
 | **Dataset** | $d$ | **λ** | **FairTSK: across splits (Spearman / top-5)** | **FairTSK: across L (Spearman / top-5)** | **Fair tree: across splits (Spearman / top-5)** | **Chance top-5** | **Most important features (FairTSK, L = 16)** |
 |---|---|---|---|---|---|---|---|
@@ -511,11 +655,11 @@ Compact rule bases keep the decisions of first-order models (mean fidelity 0.983
 
 The five features that carry most of the gap agree across splits in 50–100% of cases without a penalty (32–82% with $\lambda_f = 10$), against 1–56% by chance, and across rule-base sizes in 68–97% (59–89%). Without a penalty the fair tree's attributions are less stable on six of eight datasets, equally stable on Adult and more stable on Diabetes; with the penalty the comparison is mixed.
 
-# S8. Ablation and computational cost
+# S9. Ablation and computational cost
 
 Each epoch of FairTSK costs $O(nLd)$ time and $O(BL + Ld)$ memory per mini-batch of size $B$, with $L(4d + 1)$ parameters: (2) evaluates $L \times d$ standardised distances per sample, the consequents are $L$ inner products of length $d$, and the softmax and the regularisers of (3) add $O(L)$ and $O(Ld)$.
 
-**Table S26** Ablation (mean over 3 splits): accuracy at $\lambda_{f} = 0$, FDP at $\lambda_{f} = 10$, and normalised entropy of mean rule usage (1 = uniform) at $\lambda_{f} = 0$.
+**Table S31** Ablation (mean over 3 splits): accuracy at $\lambda_{f} = 0$, FDP at $\lambda_{f} = 10$, and normalised entropy of mean rule usage (1 = uniform) at $\lambda_{f} = 0$.
 
 | **Variant**         | **COMPAS: acc (λ=0) / FDP (λ=10) / usage entropy** | **Bank: acc (λ=0) / FDP (λ=10) / usage entropy** | **Adult: acc (λ=0) / FDP (λ=10) / usage entropy** |
 |---|---|---|---|
@@ -531,7 +675,7 @@ Each epoch of FairTSK costs $O(nLd)$ time and $O(BL + Ld)$ memory per mini-batch
 
 Accuracy without a penalty changes by at most 0.4 points when the number of rules varies from 4 to 64 or the temperature or the gates change; FDP under $\lambda_f = 10$ varies by up to 0.009 on Adult. Without load balancing the normalised entropy of rule usage falls from 1.00 to 0.56 on Adult and 0.75 on Bank, i.e. a few rules absorb most samples, which makes an audit less informative.
 
-**Table S27** Seconds per epoch (mean of 3 epochs, one CPU thread, batch size 1024) on Census-KDD.
+**Table S32** Seconds per epoch (mean of 3 epochs, one CPU thread, batch size 1024) on Census-KDD.
 
 | $n$ | **DNN** | **FairTSK L=16** | **FairTSK L=64** |
 |---|---|---|---|

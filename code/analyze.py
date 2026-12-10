@@ -4,6 +4,7 @@ from scipy import stats
 R = os.path.join(os.path.dirname(__file__), '..', 'results'); T = f'{R}/tables'; os.makedirs(T, exist_ok=True)
 DATASETS = ['German', 'Student', 'COMPAS', 'Default', 'Bank', 'Adult', 'Diabetes', 'CensusKDD']
 df = pd.concat([pd.read_csv(f) for f in glob.glob(f'{R}/main_*.csv')], ignore_index=True)
+df = df[df.dataset.isin(DATASETS)].reset_index(drop=True)   # AdultAge (main_AdultAge_*.csv) is analysed separately (round7.py)
 df['lam'] = df.cfg.apply(lambda c: json.loads(c).get('lam', np.nan))
 # families: a fairness-aware family includes its own unconstrained (lambda=0) member
 FAM = {'LR': ['LR'], 'LightGBM': ['LightGBM'], 'Reweighing': ['Reweighing'], 'ExpGrad': ['ExpGrad'], 'ThreshOpt': ['ThreshOpt'],

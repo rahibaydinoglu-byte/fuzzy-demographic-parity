@@ -25,7 +25,7 @@ REFS = {
 'konishi': 'Konishi T, Masuyama N, Casillas J, Nojima Y (2026) Fairness via fuzzy systems: analysis of accuracy-fairness trade-off by multi-objective fuzzy genetics-based machine learning. IEEE Transactions on Fuzzy Systems 34(2):650–664. https://doi.org/10.1109/TFUZZ.2025.3646867',
 'zemel': 'Zemel R, Wu Y, Swersky K, Pitassi T, Dwork C (2013) Learning fair representations. In: Proceedings of the 30th International Conference on Machine Learning, PMLR 28(3), pp 325–333',
 'bickel': 'Bickel PJ, Hammel EA, O\'Connell JW (1975) Sex bias in graduate admissions: data from Berkeley. Science 187(4175):398–404. https://doi.org/10.1126/science.187.4175.398',
-'barata': 'Barata AP, Takes FW, van den Herik HJ, Veenman CJ (2024) Fair tree classifier using strong demographic parity. Machine Learning 113:3305–3324',
+'barata': 'Barata AP, Takes FW, van den Herik HJ, Veenman CJ (2024) Fair tree classifier using strong demographic parity. Machine Learning 113:3305–3324. https://doi.org/10.1007/s10994-023-06376-z',
 'fairmoe': 'Germino J, Moniz N, Chawla NV (2024) FairMOE: counterfactually-fair mixture of experts with levels of interpretability. Machine Learning 113:6539–6559. https://doi.org/10.1007/s10994-024-06583-2',
 'anfis': 'Jang J-SR (1993) ANFIS: adaptive-network-based fuzzy inference system. IEEE Transactions on Systems, Man, and Cybernetics 23(3):665–685',
 'mbgd': 'Wu D, Yuan Y, Huang J, Tan Y (2020) Optimize TSK fuzzy systems for regression problems: minibatch gradient descent with regularization, DropRule, and AdaBound (MBGD-RDA). IEEE Transactions on Fuzzy Systems 28(5):1003–1015. https://doi.org/10.1109/TFUZZ.2019.2958559',
@@ -83,4 +83,5 @@ REFS = {
 'feamoe': 'Sharma S, Henderson J, Ghosh J (2023) FEAMOE: fair, explainable and adaptive mixture of experts. In: Proceedings of the 32nd International Joint Conference on Artificial Intelligence (IJCAI), pp 492–500. https://doi.org/10.24963/ijcai.2023/55',
 'hwang': 'Hwang S (2026) Fairness-aware mixture-of-experts via subgroup reweighting and gate regularization. arXiv:2608.22820',
 'clttsk': 'Zhang Y, Wang G, Chung F-L, Wang S (2022) A fuzzy system with common linear-term consequents equivalent to FLNN and GMM. International Journal of Machine Learning and Cybernetics 13(5):1475–1492. https://doi.org/10.1007/s13042-021-01460-z',
+'kamiran2010': 'Kamiran F, Calders T, Pechenizkiy M (2010) Discrimination aware decision tree learning. In: Proceedings of the 10th IEEE International Conference on Data Mining (ICDM 2010). IEEE, pp 869–874. https://doi.org/10.1109/ICDM.2010.50',
 }

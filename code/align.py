@@ -1,9 +1,9 @@
 """Theory-implementation alignment for Theorem 2 (review round 4, Critical 1).
   synth SCEN SEED...  : synthetic data (rho = 0.6, trainable antecedents, L in {2,4,8,16}). For two training protocols,
-                        'regularised' (the objective (11) with early stopping, as in all experiments) and 'plain'
+                        'regularised' (objective (3) of the article with early stopping, as in all experiments) and 'plain'
                         (log-loss + rule-local penalty only, fixed 100 epochs, last iterate), train the rule-local model
                         f (lambda = 100), the unconstrained model, and a zero-order reference f' (Omega(f') = 0).
-                        On the test inputs, with eta known, compute the a-posteriori certificate of Corollary 5:
+                        On the test inputs, with eta known, compute the a-posteriori certificate of Corollary 3:
                             eps(f) <= eps(f') + R(f') + delta_opt,  delta_opt = J(f) - J(f'),
                         where J = expected log-loss + lambda * Omega + R, R = the extra regularisers of (11).
   real DATASET SEED...: rule-local lambda = 100 with the plain protocol on real data.

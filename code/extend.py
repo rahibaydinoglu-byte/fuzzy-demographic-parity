@@ -45,7 +45,7 @@ def run(ds, methods, seeds):
                     eg.fit(Xtr, ytr, sensitive_features=str_)
                     pva, pte = eg._pmf_predict(Xva)[:, 1], eg._pmf_predict(Xte)[:, 1]
                     r = dict(dataset=ds, seed=seed, method=meth, cfg=json.dumps({'eps': eps}), extended=True)
-                    r.update(metrics(pva, yva, sva, muva, 'va_')); r.update(metrics(pte, yte, ste, mute, 'te_'))
+                    r.update(metrics(pva, yva, sva, muva, 'va_', True)); r.update(metrics(pte, yte, ste, mute, 'te_', True))   # randomized
                     r['train_time'] = time.time() - t0; rows.append(r); continue
                 if meth == 'AdvDebias':
                     m = AdvMLP(d, alpha=lam, seed=seed); info = train_torch(m, Xtr, ytr, mutr, Xva, yva, muva, lr=1e-3, batch=batch, seed=seed)

@@ -1,4 +1,4 @@
-"""Recent (2020-2024) in-processing fairness baselines on the same MLP backbone and protocol as DNN+FDP.
+"""Recent (2021-2024) in-processing fairness baselines on the same MLP backbone and protocol as DNN+FDP.
 Usage: python recent.py DATASET SEED [SEED ...] -> results/recent_DATASET_SEED.csv
 
 Methods (all add lam * penalty to the cross-entropy; Adam lr 1e-3, <=100 epochs, early stopping on the validation
@@ -8,8 +8,8 @@ objective with patience 10, exactly as train_torch in models.py):
   fairret-kl    same, KLProjectionLoss(PositiveRate).
   GDP           Jiang et al. (ICLR 2022), generalized demographic parity with soft-group (kernel) estimation on the
                 underlying continuous attribute (age) when the group is fuzzy, otherwise on the crisp group s.
-  DiffDP        gap regularisation |E[p|s=1]-E[p|s=0]| on the crisp group (Chuang & Mroueh 2020; FFB, ICLR 2024).
-  HSIC          HSIC(p, mu) with Gaussian kernels (Li et al. 2019; FFB implementation, MIT licence), on the
+  DiffDP        gap regularisation |E[p|s=1]-E[p|s=0]| on the crisp group (a baseline in Chuang & Mroueh, ICLR 2021; FFB, ICLR 2024).
+  HSIC          HSIC(p, mu) with Gaussian kernels (Li et al., Pattern Recognit. 2022; FFB implementation, MIT licence), on the
                 fuzzy membership mu.
 The unconstrained DNN (lam = 0) is shared with run.py (method 'DNN' in results/main_*.csv)."""
 import sys, os, json, time, warnings, numpy as np, pandas as pd, torch

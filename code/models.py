@@ -7,6 +7,13 @@ def fdp_cov(mu, p):
     pi = mu.mean().clamp(1e-4, 1 - 1e-4)
     return ((mu - pi) * (p - p.mean())).mean() / (pi * (1 - pi))
 
+def share_penalty(mu, W, G, p):
+    """Share penalty (Proposition 4): (sum_l |s_l|)^2 with the centred rule shares
+    s_l = (m_l^G - m_l^N)(rbar_l - c) + mbar_l (r_l^G - r_l^N), c = mean score; sum_l s_l = Delta_G(score)."""
+    _, _, mG, mN, rG, rN = rule_terms(mu, W, G)
+    s = (mG - mN) * ((rG + rN) / 2 - p.mean()) + (mG + mN) / 2 * (rG - rN)
+    return s.abs().sum() ** 2
+
 def rule_terms(mu, W, G):
     """Theorem 1 quantities on a sample. W: (n,L) normalised firing, G: (n,L) rule outputs. Returns
     routing (L,), within (L,), m_G, m_N, r_G, r_N."""
@@ -96,8 +103,8 @@ class AdvMLP(nn.Module):
 # ---------------------------------------------------------------- training
 def train_torch(model, Xtr, ytr, mutr, Xva, yva, muva, lam_f=0.0, fair='total', lam_b=0.1, lam_a=1e-3, lam_g=1e-3,
                 lr=1e-2, epochs=100, batch=512, patience=10, seed=0, wd=0.0, verbose=False, early_stop=True):
-    """fair in {'total','rule'}: total penalises Delta^2 (Prop. 2); rule penalises sum_l mbar_l (r_l^G - r_l^N)^2,
-    an upper bound on the squared within-rule term of Theorem 1 (Jensen)."""
+    """fair in {'total','rule','share'}: total penalises Delta^2 (Prop. 2); rule penalises sum_l mbar_l (r_l^G - r_l^N)^2,
+    an upper bound on the squared within-rule term of Theorem 1 (Jensen); share penalises (sum_l |s_l|)^2 (Prop. 4)."""
     torch.manual_seed(seed); np.random.seed(seed)
     Xtr, ytr, mutr = map(lambda a: torch.as_tensor(a, dtype=torch.float32), (Xtr, ytr, mutr))
     Xva, yva, muva = map(lambda a: torch.as_tensor(a, dtype=torch.float32), (Xva, yva, muva))
@@ -113,6 +120,8 @@ def train_torch(model, Xtr, ytr, mutr, Xva, yva, muva, lam_f=0.0, fair='total', 
         if lam_f > 0 and 0 < mu.sum() < len(mu):
             if fair == 'total' or not is_tsk:
                 loss = loss + lam_f * fdp_cov(mu, p) ** 2
+            elif fair == 'share':
+                loss = loss + lam_f * share_penalty(mu, W, G, p)
             else:
                 _, _, mG, mN, rG, rN = rule_terms(mu, W, G)
                 loss = loss + lam_f * (((mG + mN) / 2) * (rG - rN) ** 2).sum()

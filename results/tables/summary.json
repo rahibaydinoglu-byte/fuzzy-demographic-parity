@@ -3,30 +3,30 @@
   "metric": "hv",
   "N": 8,
   "k": 7,
-  "chi2": 15.428571428571416,
-  "p": 0.017172896678375644,
+  "chi2": 15.535714285714278,
+  "p": 0.016475262729109697,
   "CD": 3.1852840532674636,
   "ranks": {
    "Reweighing": 4.75,
-   "ExpGrad": 5.75,
-   "ThreshOpt": 4.125,
+   "ExpGrad": 5.625,
+   "ThreshOpt": 4.25,
    "AdvDebias": 4.625,
-   "DNN+FDP": 2.25,
+   "DNN+FDP": 2.125,
    "ZadehNet": 2.625,
-   "ZadehNet0": 3.875
+   "ZadehNet0": 4.0
   }
  },
  "friedman_acc@0.05": {
   "metric": "te_acc@0.05",
   "N": 8,
   "k": 7,
-  "chi2": 21.121076233183835,
-  "p": 0.001744938658912484,
+  "chi2": 21.704697986577184,
+  "p": 0.0013694436764185162,
   "CD": 3.1852840532674636,
   "ranks": {
-   "Reweighing": 1.5625,
+   "Reweighing": 1.5,
    "ExpGrad": 6.0,
-   "ThreshOpt": 4.4375,
+   "ThreshOpt": 4.5,
    "AdvDebias": 2.875,
    "DNN+FDP": 4.3125,
    "ZadehNet": 3.9375,
@@ -37,17 +37,17 @@
   "metric": "te_fdp@0.05",
   "N": 8,
   "k": 7,
-  "chi2": 18.160714285714278,
-  "p": 0.005842866026186639,
+  "chi2": 18.428571428571416,
+  "p": 0.005245844100542149,
   "CD": 3.1852840532674636,
   "ranks": {
-   "Reweighing": 5.25,
-   "ExpGrad": 3.75,
-   "ThreshOpt": 2.625,
+   "Reweighing": 5.375,
+   "ExpGrad": 4.125,
+   "ThreshOpt": 2.75,
    "AdvDebias": 5.75,
-   "DNN+FDP": 5.0,
+   "DNN+FDP": 4.625,
    "ZadehNet": 3.125,
-   "ZadehNet0": 2.5
+   "ZadehNet0": 2.25
   }
  },
  "threshold_fuzzy_vs_crisp": {

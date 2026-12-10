@@ -37,9 +37,9 @@ d = pd.concat([f, c]);
 def select(g, eps=0.05):
     ok = g[g.va_fdp <= eps]; return ok.loc[ok.va_acc.idxmax()] if len(ok) else g.loc[g.va_fdp.idxmin()]
 FAM = {'DNN+FDP (fuzzy *young*)': ['DNN', 'DNN+FDP'], 'DNN+Cov(age)': ['DNN', 'DNN+Cov(age)'], 'DNN+HGR(age)': ['DNN', 'DNN+HGR(age)'],
-       'LR+Cov(s) (Zafar et al.)': ['LR-torch', 'LR+Cov(s)'], 'LR+Cov(age)': ['LR-torch', 'LR+Cov(age)']}
+       'LR+Cov(s) (Zafar et al. 2017)': ['LR-torch', 'LR+Cov(s)'], 'LR+Cov(age)': ['LR-torch', 'LR+Cov(age)']}
 SELN = {'DNN+FDP (fuzzy *young*)': 'DNN+FDP (fuzzy young)', 'DNN+Cov(age)': 'DNN+Cov(age)', 'DNN+HGR(age)': 'DNN+HGR(age)',
-        'LR+Cov(s) (Zafar et al.)': 'LR+Cov(s) [Zafar]', 'LR+Cov(age)': 'LR+Cov(age)'}
+        'LR+Cov(s) (Zafar et al. 2017)': 'LR+Cov(s) [Zafar]', 'LR+Cov(age)': 'LR+Cov(age)'}
 op = []
 for (ds, seed), g in d.groupby(['dataset', 'seed']):
     for fam, mem in FAM.items():
@@ -73,12 +73,12 @@ rows.append('| Unconstrained DNN | — | ' + f'{u.te_acc.mean()["Bank"]:.3f} / {
 w('continuous', '\n'.join(rows))
 
 # ---------------- synthetic study (R1.2, R3.5)
-t = pd.read_csv(f'{T}/rev_synth_retained_vs_eps.csv')
+t = pd.read_csv(f'{T}/rev_synth_retained_vs_eps.csv'); t = t[t.antecedents.isin(['train', 'fixed']) & (t.L != 3)]   # centres-frozen and L = 3 rows: Table synthgap
 y = pd.concat([pd.read_csv(x).assign(scenario='linear') for x in glob.glob(f'{R}/synth_[0-9]*.csv')] +
               [pd.read_csv(x).assign(scenario='nonlinear') for x in glob.glob(f'{R}/synth2_*.csv')])
 y = y[y.rho == 0.6]
-rows = ['| **Scenario** | **Antecedents** | $L$ | $\\hat\\varepsilon_0$ **(nats)** | $\\Delta_0$ | **Retained score gap, rule-local** $\\lambda=100$ | **Retained score gap, total** $\\lambda=100$ | **Retained decision gap, rule-local / total** | $|\\mathcal W|$ **after rule-local** |',
-        '|---|---|---|---|---|---|---|---|---|']
+rows = ['| **Scenario** | **Antecedents** | $L$ | $\\hat\\varepsilon_0$ **(nats)** | $\\Delta_0$ | **Retained score gap, rule-local** $\\lambda=100$ | **Retained score gap, total** $\\lambda=100$ | **Retained decision gap, rule-local / total** | $|\\mathcal W|$ **after rule-local** | $|\\Delta_G(\\eta)|$ | **bound of Theorem 2** |',
+        '|---|---|---|---|---|---|---|---|---|---|---|']
 for _, r in t.iterrows():
     mode = 'train' if r.antecedents == 'train' else 'fixed'
     base = y[(y.scenario == r.scenario) & (y['mode'] == mode) & (y.L == r.L) & (y.fair == 'rule') & (y.lam == 0)].set_index('seed')
@@ -87,7 +87,8 @@ for _, r in t.iterrows():
     tr = (tot.delta / base.delta).dropna()
     rows.append(f'| {r.scenario} | {"trainable" if mode == "train" else "fixed"} | {int(r.L)} | {r.eps0:.4f} | {base.delta.mean():+.3f} | '
                 f'{r.retained:.2f} ± {r.sd:.2f} | {"—" if tr.empty else f"{tr.mean():.2f} ± {tr.std():.2f}"} | '
-                f'{(rl.dp_dec / base.dp_dec).mean():.2f} / {"—" if tr.empty else f"{(tot.dp_dec / base.dp_dec).dropna().mean():.2f}"} | {rl.within.abs().mean():.4f} |')
+                f'{(rl.dp_dec / base.dp_dec).mean():.2f} / {"—" if tr.empty else f"{(tot.dp_dec / base.dp_dec).dropna().mean():.2f}"} | {rl.within.abs().mean():.4f} | '
+                f'{rl.delta_bayes.abs().mean():.3f} | {(np.sqrt(r.eps0) * (rl.bound_kl / np.sqrt(rl.kl)).mean()):.3f} |')   # kappa*sqrt(eps0/(2 pi (1-pi))), A3
 w('synthetic', '\n'.join(rows))
 yy = pd.concat([pd.read_csv(x) for x in glob.glob(f'{R}/synth_[0-9]*.csv')] + [pd.read_csv(x) for x in glob.glob(f'{R}/synth2_*.csv')])
 json.dump(dict(runs=len(yy), bound_ok=int(((yy.delta - yy.delta_bayes).abs() <= yy.bound_kl).sum()),
@@ -180,7 +181,7 @@ for ds in ['COMPAS', 'Adult']:
 w('moe', '\n'.join(rows))
 
 
-# ---------------- round 4: theory-implementation alignment (Corollary 5)
+# ---------------- round 4: theory-implementation alignment (Corollary 3)
 al = pd.read_csv(f'{T}/r4_align.csv')
 rows = ['| **Scenario** | $L$ | **Protocol** | **Retained score gap** | **Retained decision gap** | $\\Psi(f\')$ | $\\delta$ | **Certificate** | **Deviation** |', '|---|---|---|---|---|---|---|---|---|']
 for _, r in al.iterrows():

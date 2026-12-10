@@ -13,12 +13,17 @@ LAMS = [0, 1, 3, 10, 30, 100]
 def fdp(mu, yhat):
     pi = mu.mean(); return float(np.mean((mu - pi) * (yhat - yhat.mean())) / (pi * (1 - pi)))
 
-def metrics(p, y, s, mu, prefix):
-    yh = (p >= 0.5).astype(float)
+def metrics(p, y, s, mu, prefix, randomized=False):
+    """Decision metrics. Deterministic classifiers: decisions 1[p >= 0.5]. Randomized classifiers (Exponentiated
+    Gradient, Threshold Optimizer): p is the probability of a positive decision, and every metric is its expectation
+    over the classifier's randomization (accuracy, rates and gaps are linear in the decisions; F1 and balanced accuracy
+    use expected confusion counts)."""
+    yh = np.asarray(p, float) if randomized else (p >= 0.5).astype(float)
     eo = max(abs(yh[(s == 1) & (y == 1)].mean() - yh[(s == 0) & (y == 1)].mean()),
              abs(yh[(s == 1) & (y == 0)].mean() - yh[(s == 0) & (y == 0)].mean()))
-    return {f'{prefix}acc': accuracy_score(y, yh), f'{prefix}bacc': balanced_accuracy_score(y, yh),
-            f'{prefix}auc': roc_auc_score(y, p), f'{prefix}f1': f1_score(y, yh),
+    tp = float((yh * y).sum()); fp = float((yh * (1 - y)).sum()); fn = float(((1 - yh) * y).sum()); tn = float(((1 - yh) * (1 - y)).sum())
+    return {f'{prefix}acc': (tp + tn) / len(y), f'{prefix}bacc': 0.5 * (tp / (tp + fn) + tn / (tn + fp)),
+            f'{prefix}auc': roc_auc_score(y, p), f'{prefix}f1': 2 * tp / (2 * tp + fp + fn) if tp > 0 else 0.0,
             f'{prefix}fdp': abs(fdp(mu, yh)),          # parity gap w.r.t. the paper's (fuzzy or crisp) group
             f'{prefix}dp_crisp': abs(yh[s == 1].mean() - yh[s == 0].mean()),
             f'{prefix}eo': eo}
@@ -33,8 +38,9 @@ def main(name, seeds):
         (Xtr, ytr, str_, mutr, _), (Xva, yva, sva, muva, _), (Xte, yte, ste, mute, _) = sp['tr'], sp['va'], sp['te']
         d = Xtr.shape[1]; rows = []
         def rec(method, cfg, pva, pte, extra=None):
+            rnd = method in ('ExpGrad', 'ThreshOpt')       # randomized classifiers: expected metrics
             r = dict(dataset=name, seed=seed, method=method, cfg=json.dumps(cfg))
-            r.update(metrics(pva, yva, sva, muva, 'va_')); r.update(metrics(pte, yte, ste, mute, 'te_'))
+            r.update(metrics(pva, yva, sva, muva, 'va_', rnd)); r.update(metrics(pte, yte, ste, mute, 'te_', rnd))
             if extra: r.update(extra)
             rows.append(r)
         batch = 64 if len(ytr) < 5000 else (256 if len(ytr) < 20000 else 1024)

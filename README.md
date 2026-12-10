@@ -55,7 +55,7 @@ python code/check_theory.py
 
 Seeds 0–9 fix splits, initialisation and mini-batch order. Runs used one CPU thread each (`torch.set_num_threads(1)`). Small floating-point differences across platforms and library versions are possible.
 
-## Experiments of the revised article (v1.1, v1.2)
+## Experiments of the revised article (v1.1–v1.3)
 
 All tables of the article and of Online Resource 1 are generated from result files by `code/tables_v3.py` and then `code/tables_v4.py` (no number is typed by hand); figures by `code/figs_v4.py`. The manuscript is assembled from `paper_v4/q*.md` and `paper_v4/s_supp.md` by `paper_v4/assemble_v4.py` and typeset with the Springer Nature LaTeX template by `paper_v4/build_latex.py TEMPLATE_DIR`.
 
@@ -76,7 +76,20 @@ code/check_theory2.py    numerical check of Lemma 1, Proposition 3 and Corollary
 code/recent.py           five recent in-processing penalties on the DNN backbone: fairret l1 / KL (soft group mu), GDP, DiffDP, HSIC (Section 6.1, Table 4)
 code/extend.py           pre-declared symmetric grid extension (validation only) for every family with a trade-off parameter; --old for Exp. Gradient and adversarial debiasing (Table S14)
 code/recent_tables.py    tables recent.md, recent_op.md and gridext.md (Table 4, Tables S13-S14)
+code/rand_fix.py         v1.3: re-evaluates Exponentiated Gradient and Threshold Optimizer as randomized classifiers
+                         (expected decisions) and patches main_all.csv, main_AdultAge_*.csv, egb_*.csv (--patch);
+                         the earlier derandomized rows are kept in results/derand_backup/
+code/ext2_fix.py         v1.3: re-applies the pre-declared grid-extension rule to Exp. Gradient after that correction
+code/round8.py           v1.3: share penalty (Section 4.4) vs total penalty on FairTSK; two mixtures of experts
+                         (linear gate; MLP experts with top-2 gating) on all datasets -> results/r8_*.csv
+code/r8_tables.py        v1.3: Table 10, Fig. 4, mixture-of-experts table, compensation by lambda
+code/egb_table.py        per-split summary of Exp. Gradient with LightGBM (results/tables/r6_egb_perseed.csv)
+code/shift_test.py       paired Nadeau-Bengio tests of the displacement across splits
+code/synth_rho.py, plain_table.py   synthetic rho table; plain protocol on real data
+code/layout_v5.py        rearranges the wide tables (stats, recent, recent_val, share) to fit the page; run last
 ```
+
+Order for v1.3 (after the per-split runs): `python code/rand_fix.py --patch`, `python code/ext2_fix.py`, `python code/analyze.py`, `python code/stats_revision.py`, `python code/stats_round3.py`, `python code/round5.py stats`, `python code/analyze_revision.py`, `python code/fig_synth.py`, `python code/egb_table.py`, `python code/tables_v3.py` (copy `paper_v3/tables/{stats,synthetic}.md` to `paper_v4/tables/`), `python code/tables_v4.py`, `python code/recent_tables.py`, `python code/round7.py`, `python code/figs_v4.py`, `python code/r8_tables.py`, `python code/shift_test.py`, `python code/synth_rho.py`, `python code/plain_table.py`, `python code/layout_v5.py`. Synthetic seeds: 0-6 (`python code/synth.py 0 1 2 3 4 5 6`, likewise `extra` and `nonlinear`).
 
 Example: `python code/recent.py Adult 0 1 2 3 4 5 6 7 8 9`, then `python code/extend.py` and `python code/extend.py --old`, then `python code/recent_tables.py`; `python code/round6.py COMPAS 0 1 2 3 4 5 6 7 8 9`, `python code/egb.py Adult 0 1 2 3 4 5 6 7 8 9`, `python code/synth_gap.py nonlinear 0 1 2 3 4`.
 

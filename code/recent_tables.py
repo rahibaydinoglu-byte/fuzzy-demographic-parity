@@ -1,6 +1,6 @@
 """Tables for the recent in-processing baselines (recent.py) and the grid-extension sensitivity analysis (extend.py).
 Writes paper_v4/tables/recent.md (main text), recent_op.md and gridext.md (supplement), results/tables/recent_*.csv.
-Protocol as in the main comparison: HV (7) of the test accuracy-FDP front; operating point = highest validation accuracy
+Protocol as in the main comparison: HV (eq. 9 of the article) of the test accuracy-FDP front; operating point = highest validation accuracy
 with validation FDP <= 0.05 (else smallest validation FDP); dataset-level Wilcoxon + Holm over the N = 8 main datasets;
 AdultAge (fuzzy group young on Adult) reported separately with the Nadeau-Bengio test over its 10 splits, Holm-adjusted."""
 import os, glob, json, re, numpy as np, pandas as pd
@@ -29,7 +29,15 @@ def holm(p):
     order = sorted(p, key=p.get); out = {}; run = 0
     for i, k in enumerate(order): run = max(run, min(1, (len(order) - i) * p[k])); out[k] = run
     return out
+def r2(x): return str(Decimal(str(round(float(x), 6))).quantize(Decimal('0.01'), ROUND_HALF_UP))
 def pfmt(p): return '< 0.001' if p < 0.0005 else r3(p)
+
+def valfront(g):
+    """configurations non-dominated on validation data (accuracy up, FDP down), as in stats_round3.py"""
+    pts = g[['va_acc', 'va_fdp']].values; keep = []
+    for i, (a, f) in enumerate(pts):
+        if not ((pts[:, 0] >= a) & (pts[:, 1] <= f) & ((pts[:, 0] > a) | (pts[:, 1] < f))).any(): keep.append(i)
+    return g.iloc[keep]
 
 MALL = pd.read_csv(f'{R}/main_all.csv')
 def load(ds, ext):
@@ -53,16 +61,16 @@ def families(ext):
             for f, gf in fam.items():
                 gf = gf.reset_index(drop=True); ok = gf[gf.va_fdp <= 0.05]
                 s_ = ok.loc[ok.va_acc.idxmax()] if len(ok) else gf.loc[gf.va_fdp.idxmin()]
-                rows.append(dict(ds=ds, seed=seed, family=f, npts=len(gf), hv=hypervolume(list(zip(gf.te_acc, gf.te_fdp)), maj),
+                vf = valfront(gf); rows.append(dict(ds=ds, seed=seed, family=f, npts=len(gf), hv=hypervolume(list(zip(gf.te_acc, gf.te_fdp)), maj), hvv=hypervolume(list(zip(vf.te_acc, vf.te_fdp)), maj),
                                  acc=s_.te_acc, fdp=s_.te_fdp, eo=s_.te_eo, feasible=len(ok) > 0))
     return pd.DataFrame(rows)
 
-def compare(F, fams):
+def compare(F, fams, metric='hv'):
     """dataset-level Wilcoxon (N = 8) and AdultAge Nadeau-Bengio, FairTSK minus each family, Holm-adjusted."""
-    D = F[F.ds.isin(DS)].groupby(['ds', 'family']).hv.mean().unstack()
+    D = F[F.ds.isin(DS)].groupby(['ds', 'family'])[metric].mean().unstack()
     comp = [f for f in fams if f != 'ZadehNet']
     pw = holm({f: stats.wilcoxon(D['ZadehNet'] - D[f]).pvalue for f in comp})
-    A = F[F.ds == 'AdultAge'].pivot(index='seed', columns='family', values='hv')
+    A = F[F.ds == 'AdultAge'].pivot(index='seed', columns='family', values=metric)
     pa = holm({f: nb(A['ZadehNet'] - A[f]) for f in comp})
     fr = stats.friedmanchisquare(*[D[f] for f in fams]).pvalue
     rk = D[fams].rank(axis=1, ascending=False).mean()
@@ -84,7 +92,7 @@ if __name__ == '__main__':
         else:
             dd = D['ZadehNet'] - D[f]; dl = f"{dd.mean():+.3f}, {int((dd > 0).sum())}/8 ({pfmt(pw[f])})"
             da = f"{(A['ZadehNet'] - A[f]).mean():+.3f} ({pfmt(pa[f])})"
-        out.append(f"| {NAME[f]} | " + ' | '.join(cell(d, f) for d in DS) + f" | {rk[f]:.2f} | {dl} | {cell('AdultAge', f)} | {da} |")
+        out.append(f"| {NAME[f]} | " + ' | '.join(cell(d, f) for d in DS) + f" | {r2(rk[f])} | {dl} | {cell('AdultAge', f)} | {da} |")
     w('recent', '\n'.join(out))
     # supplement: operating points at eps = 0.05 (acc / FDP), feasibility share
     OP = F0.groupby(['ds', 'family'])[['acc', 'fdp', 'feasible']].mean()
@@ -96,6 +104,20 @@ if __name__ == '__main__':
             a, p, fe = OP.loc[(d, f)]; cells.append(f"{r3(a)} / {r3(p)}" + ('' if fe == 1 else f" ({int(round(fe * 10 if d not in ('Diabetes', 'CensusKDD') else fe * 5))}/{10 if d not in ('Diabetes', 'CensusKDD') else 5})"))
         out.append(f"| {NAME[f]} | " + ' | '.join(cells) + ' |')
     w('recent_op', '\n'.join(out))
+    # supplement: HV of the validation-selected front (review item A10)
+    Dv, Av, pwv, pav, frv, rkv = compare(F0, fams, 'hvv'); Sv = F0.groupby(['ds', 'family']).hvv.mean()
+    out = [hdr.replace('**Adult, *young***', '**Adult, *young***'), '|---|' + '---|' * (len(DS) + 4)]
+    bestv = {d: max(float(r3(Sv.loc[(d, f)])) for f in fams) for d in DS + ['AdultAge']}
+    def cellv(d, f):
+        c = r3(Sv.loc[(d, f)]); return f'**{c}**' if float(c) == bestv[d] else c
+    for f in fams:
+        if f == 'ZadehNet': dl, da = '—', '—'
+        else:
+            dd = Dv['ZadehNet'] - Dv[f]; dl = f"{dd.mean():+.3f}, {int((dd > 0).sum())}/8 ({pfmt(pwv[f])})"
+            da = f"{(Av['ZadehNet'] - Av[f]).mean():+.3f} ({pfmt(pav[f])})"
+        out.append(f"| {NAME[f]} | " + ' | '.join(cellv(d, f) for d in DS) + f" | {r2(rkv[f])} | {dl} | {cellv('AdultAge', f)} | {da} |")
+    w('recent_val', '\n'.join(out))
+    print('VALFRONT Friedman p', round(frv, 3), 'ranks', rkv.round(3).to_dict(), 'Holm', {k: round(v, 3) for k, v in pwv.items()}, 'AdultAge', {k: round(v, 3) for k, v in pav.items()})
     print('BASE  Friedman p', round(fr, 3)); print('ranks', rk.round(2).to_dict())
     print('Wilcoxon Holm', {k: round(v, 3) for k, v in pw.items()}); print('AdultAge NB Holm', {k: round(v, 3) for k, v in pa.items()})
     print(S['mean'].unstack()[fams].round(3).to_string())
@@ -114,7 +136,7 @@ if __name__ == '__main__':
             else:
                 dd = r1[0]['ZadehNet'] - r1[0][f]; dl = f"{dd.mean():+.3f}, {int((dd > 0).sum())}/8 ({pfmt(r1[2][f])})"
                 da = f"{(r1[1]['ZadehNet'] - r1[1][f]).mean():+.3f} ({pfmt(r1[3][f])})"
-            out.append(f"| {NAME[f]} | {on} | {r3(r0[0][f].mean())} → {r3(r1[0][f].mean())} | {r0[5][f]:.2f} → {r1[5][f]:.2f} | {dl} | {r3(r0[1][f].mean())} → {r3(r1[1][f].mean())} | {da} |")
+            out.append(f"| {NAME[f]} | {on} | {r3(r0[0][f].mean())} → {r3(r1[0][f].mean())} | {r2(r0[5][f])} → {r2(r1[5][f])} | {dl} | {r3(r0[1][f].mean())} → {r3(r1[1][f].mean())} | {da} |")
         w('gridext', '\n'.join(out))
         print('EXT  Friedman p fixed', round(r0[4], 3), 'extended', round(r1[4], 3))
         print('ranks ext', r1[5].round(2).to_dict()); print('Wilcoxon Holm ext', {k: round(v, 3) for k, v in r1[2].items()})

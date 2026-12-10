@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the article below."
 title: "Code and results for: Disparity displacement: when within-component fairness constraints fail in Takagi–Sugeno–Kang and mixture-of-experts classifiers"
-version: "1.2"
+version: "1.3"
 authors:
   - family-names: Imamguluyev
     given-names: Rahib

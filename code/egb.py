@@ -20,6 +20,6 @@ for seed in [int(a) for a in sys.argv[2:]]:
         eg = ExponentiatedGradient(base, DemographicParity(difference_bound=eps), eps=0.01, max_iter=50)
         eg.fit(Xtr, ytr, sensitive_features=str_)
         r = dict(dataset=name, seed=seed, method='ExpGrad-GBM', cfg=json.dumps({'eps': eps}))
-        r.update(metrics(eg._pmf_predict(Xva)[:, 1], yva, sva, muva, 'va_')); r.update(metrics(eg._pmf_predict(Xte)[:, 1], yte, ste, mute, 'te_'))
+        r.update(metrics(eg._pmf_predict(Xva)[:, 1], yva, sva, muva, 'va_', True)); r.update(metrics(eg._pmf_predict(Xte)[:, 1], yte, ste, mute, 'te_', True))   # randomized classifier
         r['train_time'] = time.time() - t; rows.append(r)
     pd.DataFrame(rows).to_csv(fn, index=False); print('egb', name, seed, round(time.time() - t, 1), flush=True)
