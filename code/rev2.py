@@ -150,7 +150,7 @@ def ramp(name, seeds):
 if __name__ == '__main__' and sys.argv[1] == 'ramp':
     ramp(sys.argv[2], [int(a) for a in sys.argv[3:]])
 
-def audit2(name='Adult', seed=0, lams=(0, 10)):
+def audit2(name='Adult', seed=0, lams=(0, 10), fair='total', tag=''):
     """R3.3-consistent rule audit: antecedents ranked by variance-scaled effective precision P_lj*Var(x_j)
     (identifiable), not by the gate. Zero-order model as in the paper (pure routing, Corollary 3)."""
     X, y, s, mu, z, groups, meta = LOADERS[name]()
@@ -160,7 +160,7 @@ def audit2(name='Adult', seed=0, lams=(0, 10)):
     raw = X.iloc[itr]; var = Xtr.var(0); out = []
     for lam in lams:
         m = ZadehNet(Xtr.shape[1], L=16, Xinit=init, seed=seed, zero_order=True)
-        train_torch(m, Xtr, ytr, mutr, Xva, yva, muva, lam_f=lam, lam_g=0.01, lam_a=1e-2, lr=1e-2, batch=1024, seed=seed)
+        train_torch(m, Xtr, ytr, mutr, Xva, yva, muva, lam_f=lam, fair=fair, lam_g=0.01, lam_a=1e-2, lr=1e-2, batch=1024, seed=seed)
         with torch.no_grad():
             P, W, G = m(torch.as_tensor(Xte), return_parts=True)
             ro, wi, mG, mN, rG, rN = rule_terms(torch.as_tensor(mute, dtype=torch.float32), W, G)
@@ -184,10 +184,12 @@ def audit2(name='Adult', seed=0, lams=(0, 10)):
                             consequent=float(torch.sigmoid(m.b[l]).detach()), cov_G=float(mG[l]), cov_N=float(mN[l]),
                             share=float(ro[l] + wi[l]), total=float(ro.sum() + wi.sum()), direct=direct,
                             test_acc=float(((p >= .5) == yte).mean())))
-    pd.DataFrame(out).to_csv(f'{OUT}/audit3_{name}_seed{seed}.csv', index=False)
+    pd.DataFrame(out).to_csv(f'{OUT}/audit3{tag}_{name}_seed{seed}.csv', index=False)
 
 if __name__ == '__main__' and sys.argv[1] == 'audit2':
     audit2(sys.argv[2], int(sys.argv[3]))
+if __name__ == '__main__' and sys.argv[1] == 'audit2share':   # share penalty (Section 4.4), same model and seed
+    audit2(sys.argv[2], int(sys.argv[3]), lams=(10,), fair='share', tag='share')
 
 def zmf(a, lo, hi):
     """Z-shaped (smooth spline) membership: 1 below lo, 0 above hi, C1-smooth in between."""

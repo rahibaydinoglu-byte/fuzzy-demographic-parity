@@ -105,11 +105,14 @@ def pretty(a):
         a = re.sub(k, v, a)
     return a.replace(' [absent]', ' (absent)')
 rows = ['| **λ** | **Rule** | **Antecedents (six most relevant)** | $g_l$ | **Coverage women / men** | **Centred share** |', '|---|---|---|---|---|---|']
-for lam, g in au.groupby('lam'):
-    g = g.reindex(g.share.abs().sort_values(ascending=False).index)
+au['pen'] = 'total'
+if os.path.exists(f'{R}/audit3share_Adult_seed0.csv'):                 # share penalty (Section 4.4), same model, seed and lambda
+    _s = pd.read_csv(f'{R}/audit3share_Adult_seed0.csv'); _s['pen'] = 'share'; au = pd.concat([au, _s])
+for (pen, lam), g in sorted(au.groupby(['pen', 'lam']), key=lambda t: (t[0][0] == 'share', t[0][1])):
+    g = g.reindex(g.share.abs().sort_values(ascending=False).index); lab = f'{int(lam)}' + (' (share)' if pen == 'share' else '')
     for _, r in g.head(5).iterrows():
-        rows.append(f'| {int(lam)} | R{int(r.rule)} | {pretty(r.antecedents)} | {r.consequent:.2f} | {r.cov_G:.3f} / {r.cov_N:.3f} | {r.share:+.3f} |')
-    rows.append(f'| {int(lam)} | Σ all 16 rules | | | | {g.total.iloc[0]:+.4f} (direct: {g.direct.iloc[0]:+.4f}) |')
+        rows.append(f'| {lab} | R{int(r.rule)} | {pretty(r.antecedents)} | {r.consequent:.2f} | {r.cov_G:.3f} / {r.cov_N:.3f} | {r.share:+.3f} |')
+    rows.append(f'| {lab} | Σ all 16 rules (Σ abs. shares) | | | | {g.total.iloc[0]:+.4f} ({g.share.abs().sum():.3f}; direct: {g.direct.iloc[0]:+.4f}) |')
 w('audit', '\n'.join(rows))
 
 # ---------------- proxy removal (R1.3)
