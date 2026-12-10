@@ -25,7 +25,7 @@ The parity gap of a classifier that routes inputs through learned components spl
 
 **Ethics approval and consent.** Not applicable: the study uses only publicly available, de-identified benchmark datasets.
 
-**Author contributions.** R. Imamguluyev: conceptualization, methodology, formal analysis, software, investigation, validation, data curation, visualization, writing – original draft, writing – review and editing. N. Abbasov: writing – review and editing. M. Abbasova: writing – review and editing. All authors read and approved the final manuscript.
+**Author contributions.** R. Imamguluyev: conceptualization, methodology, formal analysis, software, investigation, validation, data curation, visualization, writing – original draft, writing – review and editing. N. Abbasov: conceptualization, data curation, validation, writing – review and editing. M. Abbasova: conceptualization, data curation, validation, writing – review and editing. All authors read and approved the final manuscript.
 
 **Data availability.** All datasets are publicly available: Adult, Statlog (German Credit), Bank Marketing, Default of Credit Card Clients, Student Performance, Diabetes 130-US Hospitals and Census-Income (KDD) from the UCI Machine Learning Repository, and COMPAS from the ProPublica repository [@compas].
 
