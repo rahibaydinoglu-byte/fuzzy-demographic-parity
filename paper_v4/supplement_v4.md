@@ -6,7 +6,7 @@ Online Resource 1 to the article submitted to the *International Journal of Mach
 
 Rahib Imamguluyev (Department of Information Technologies), Nail Abbasov and Maleyka Abbasova (Department of Humanities), Baku Business University, 88A H. Zardabi Str., Baku AZ1122, Azerbaijan; corresponding author: rahib.aydinoglu@gmail.com
 
-Section, equation, proposition and table numbers without the prefix S refer to the main article. All numbers below were computed by the released code (Imamguluyev 2026).
+Section, equation, proposition and table numbers without the prefix S refer to the main article. All numbers below were computed by the released code (Imamguluyev et al. 2026).
 
 # S1. Hyperparameters and protocol details
 
@@ -708,4 +708,4 @@ On Census-KDD ($d = 469$), the epoch time with 16 rules grows from 0.043 s at $n
 
 # References
 
-Imamguluyev R (2026) Code and results for: Fuzzy demographic parity, rule-level disparity decomposition and the failure of rule-local fairness constraints in Takagi–Sugeno–Kang classifiers, v1.1 [software]. Zenodo. https://doi.org/10.5281/zenodo.24454925
+Imamguluyev R, Abbasov N, Abbasova M (2026) Code and results for: Disparity displacement: when within-component fairness constraints fail in Takagi–Sugeno–Kang and mixture-of-experts classifiers, v1.3 [software]. Zenodo. https://doi.org/10.5281/zenodo.25053854

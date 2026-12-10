@@ -14,7 +14,7 @@ On behalf of all authors, I submit the manuscript "Disparity displacement: when 
 
 Protected groups may be crisp or given by membership functions (fuzzy demographic parity), which connects the work to the cybernetics and fuzzy-systems readership of the journal; the fuzzy rule base is the measurement device, not a claimed improvement in accuracy. The paper reports this explicitly: the rule base is not distinguishable from a neural network with the same penalty and is not better than five recent in-processing fairness losses, under dataset-level statistics with validation-selected fronts.
 
-The main text (about 11,500 words excluding tables and references; ten tables, four figures) is accompanied by Online Resource 1 with auxiliary proofs, additional tables and robustness analyses. Code, per-split results and the scripts that regenerate every table and figure are publicly available (GitHub and Zenodo, [DOI]).
+The main text (about 11,500 words excluding tables and references; ten tables, four figures) is accompanied by Online Resource 1 with auxiliary proofs, additional tables and robustness analyses. Code, per-split results and the scripts that regenerate every table and figure are publicly available (GitHub and Zenodo, https://doi.org/10.5281/zenodo.25053854).
 
 The manuscript is original, has not been published previously and is not under consideration elsewhere. All authors have approved the manuscript and agree with its submission. There are no competing interests and no specific funding. The use of a large language model is documented in Section 5, as required by Springer Nature's policy.
 

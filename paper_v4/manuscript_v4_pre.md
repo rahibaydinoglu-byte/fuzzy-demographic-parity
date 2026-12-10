@@ -429,6 +429,6 @@ The parity gap of a classifier that routes inputs through learned components spl
 
 **Data availability.** All datasets are publicly available: Adult, Statlog (German Credit), Bank Marketing, Default of Credit Card Clients, Student Performance, Diabetes 130-US Hospitals and Census-Income (KDD) from the UCI Machine Learning Repository, and COMPAS from the ProPublica repository [@compas].
 
-**Code availability.** The model and preprocessing code, per-split results, the synthetic-study code and the scripts that generate every table and figure are archived on Zenodo [@software], https://doi.org/10.5281/zenodo.24454925 and developed at https://github.com/rahibaydinoglu-byte/fuzzy-demographic-parity; in the code, FairTSK is called ZadehNet.
+**Code availability.** The model and preprocessing code, per-split results, the synthetic-study code and the scripts that generate every table and figure are archived on Zenodo [@software], https://doi.org/10.5281/zenodo.25053854 and developed at https://github.com/rahibaydinoglu-byte/fuzzy-demographic-parity; in the code, FairTSK is called ZadehNet.
 
 **Use of generative AI.** The use of a large language model is described in Section 5 (Implementation and use of AI tools).
