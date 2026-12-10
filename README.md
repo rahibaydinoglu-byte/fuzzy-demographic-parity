@@ -86,6 +86,7 @@ code/r8_tables.py        v1.3: Table 10, Fig. 4, mixture-of-experts table, compe
 code/egb_table.py        per-split summary of Exp. Gradient with LightGBM (results/tables/r6_egb_perseed.csv)
 code/shift_test.py       paired Nadeau-Bengio tests of the displacement across splits
 code/synth_rho.py, plain_table.py   synthetic rho table; plain protocol on real data
+code/r8_cmin.py          centring-free compensation C_min (Adult, Adult-young; `python code/r8_cmin.py table`)
 code/layout_v5.py        rearranges the wide tables (stats, recent, recent_val, share) to fit the page; run last
 ```
 

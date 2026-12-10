@@ -88,7 +88,9 @@ def convert(md, supp=False):
     # table captions: "**Table N** text" paragraph followed by a pipe table -> pandoc caption after the table
     def tcap(m):
         cap, table = m.group(2).strip(), m.group(3).rstrip('\n')
-        return f'{table}\n\n: {cap}\n'
+        nrows = table.count('\n') + 1
+        keep = f'\\needspace{{{min(nrows + 8, 30)}\\baselineskip}}\n\n' if nrows <= 18 else ''   # keep short tables on one page
+        return f'{keep}{table}\n\n: {cap}\n'
     md = re.sub(r'\*\*Table (S?\d+)\*\* ([^\n]*)\n\n((?:\|[^\n]*\n)+)', tcap, md)
     # figures
     md = re.sub(r'!\[\*\*Fig\. S?\d+\*\* (.*?)\]\(figures/(\w+)\.png\)', r'![\1](figures/\2.pdf){width=100%}', md)
@@ -126,7 +128,7 @@ def bib(keys):
     return '\\begin{thebibliography}{99}\n' + '\n'.join(f'\\bibitem[{{{lab(k)}}}]{{{k}}} {esc(cite_ay.ref_text(k, suf))}' for k in keys) + '\n\\end{thebibliography}\n'
 
 PRE = r"""\documentclass[pdflatex,sn-basic,NameDate,lineno]{sn-jnl}
-\usepackage{graphicx}\usepackage{amsmath,amssymb,amsfonts}\usepackage{booktabs}\usepackage{longtable}\usepackage{array}\usepackage{calc}
+\usepackage{graphicx}\usepackage{amsmath,amssymb,amsfonts}\usepackage{booktabs}\usepackage{longtable}\usepackage{needspace}\usepackage{array}\usepackage{calc}
 \usepackage{xcolor}\usepackage{textcomp}\usepackage{url}\usepackage{amsthm}
 \setcitestyle{aysep={}}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
