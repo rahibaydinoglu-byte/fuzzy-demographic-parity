@@ -1,0 +1,21 @@
+{('Adult', 'AdvDebias'): np.float64(3.0), ('Adult', 'ExpGrad'): np.float64(100.0), ('AdultAge', 'AdvDebias'): np.float64(3.0), ('AdultAge', 'ExpGrad'): np.float64(100.0), ('COMPAS', 'AdvDebias'): np.float64(3.0), ('COMPAS', 'ExpGrad'): np.float64(100.0), ('German', 'AdvDebias'): np.float64(3.0), ('German', 'ExpGrad'): np.float64(100.0), ('Student', 'AdvDebias'): np.float64(3.0), ('Student', 'ExpGrad'): np.float64(100.0)}
+Adult 0 done
+Adult 1 done
+Adult 2 done
+Adult 3 done
+Adult 4 done
+Adult 5 done
+Adult 6 done
+Adult 7 done
+Adult 8 done
+Adult 9 done
+AdultAge 0 done
+AdultAge 1 done
+AdultAge 2 done
+AdultAge 3 done
+AdultAge 4 done
+AdultAge 5 done
+AdultAge 6 done
+AdultAge 7 done
+AdultAge 8 done
+AdultAge 9 done

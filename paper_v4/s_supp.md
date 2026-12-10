@@ -1,16 +1,16 @@
 ---
-title: "Online Resource 1 — Supplementary Material for: Fuzzy demographic parity, rule-level disparity decomposition and the failure of rule-local fairness constraints in Takagi–Sugeno–Kang classifiers"
+title: "Online Resource 1 — Supplementary Material for: Disparity displacement: when within-component fairness constraints fail in Takagi–Sugeno–Kang and mixture-of-experts classifiers"
 ---
 
-Online Resource 1 to the article submitted to *Knowledge and Information Systems*.
+Online Resource 1 to the article submitted to the *International Journal of Machine Learning and Cybernetics*.
 
-Rahib Imamguluyev, Department of Information Technologies, Baku Business University, 88a H. Zardabi St., Baku AZ1122, Azerbaijan; e-mail: rahib.aydinoglu@gmail.com (corresponding author)
+Rahib Imamguluyev (Department of Information Technologies), Nail Abbasov and Maleyka Abbasova (Department of Humanities), Baku Business University, 88A H. Zardabi Str., Baku AZ1122, Azerbaijan; corresponding author: rahib.aydinoglu@gmail.com
 
 Section, equation, proposition and table numbers without the prefix S refer to the main article. All numbers below were computed by the released code [@software].
 
 # S1. Hyperparameters and protocol details
 
-**Table {#tbl:hyper}.** Hyperparameters and their origin. "A priori": fixed before any experiment. "Pilot": chosen in pilot runs on split 0 of Adult and German for rule sparsity and training stability. "Validation": selected per split on validation data. Grids: Exponentiated Gradient $\epsilon \in \{0.01,0.02,0.05,0.1\}$; adversarial debiasing $\alpha \in \{0.3,1,3\}$; DNN+FDP, FairTSK and FairTSK-0 $\lambda_f \in \{0,1,3,10,30,100\}$; FairTSK-rule $\lambda \in \{3,30,100\}$; covariance and HGR penalties $\lambda \in \{1,3,10,30,100,300\}$ ($\{0.3,\dots,100\}$ for HGR); fair tree $\theta \in \{0,0.1,0.2,0.3,0.5,0.7,0.9\}$, depth 4 or 6; FairCORELS maximum training unfairness $\{0.01,0.02,0.05,0.1\}$ and unconstrained, rules of one condition, minimum support 0.01, $c = 10^{-3}$, search budget $2 \times 10^5$ nodes, numeric inputs binarised at training quintiles.
+**Table {#tbl:hyper}.** Hyperparameters and their origin. "A priori": fixed before any experiment. "Pilot": chosen in pilot runs on split 0 of Adult and German for rule sparsity and training stability. "Validation": selected per split on validation data. Grids: Exponentiated Gradient $\epsilon \in \{0.01,0.02,0.05,0.1\}$; adversarial debiasing $\alpha \in \{0.3,1,3\}$; DNN+FDP, FairTSK and FairTSK-0 $\lambda_f \in \{0,1,3,10,30,100\}$; FairTSK-rule $\lambda \in \{3,30,100\}$; covariance and HGR penalties $\lambda \in \{1,3,10,30,100,300\}$ ($\{0.3,\dots,100\}$ for HGR); fair tree $\theta \in \{0,0.1,0.2,0.3,0.5,0.7,0.9\}$, depth 4 or 6; FairCORELS maximum training unfairness $\{0.01,0.02,0.05,0.1\}$ and unconstrained, rules of one condition, minimum support 0.01, $c = 10^{-3}$, search budget $2 \times 10^5$ nodes, numeric inputs binarised at training quintiles. Recent penalties on the DNN (pilot: set on the validation data of split 0 to span unconstrained to constant predictions; seven values in half-decade steps, 1, 3, 10, …): fairret ℓ1 $\lambda \in \{0.003,0.01,0.03,0.1,0.3,1,3\}$, fairret KL $\{0.03,\dots,30\}$, GDP and DiffDP $\{0.01,\dots,10\}$, HSIC $\{0.3,\dots,300\}$ (Gaussian kernels of unit width on the score and on $\mu$); GDP kernel bandwidth 0.5 s.d. of the standardised age (or group label).
 
 {{TABLE:hyper}}
 
@@ -79,6 +79,14 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 **Table {#tbl:adultage}.** Adult with the fuzzy group *young* as protected group (age and sex are not inputs; 10 splits; means, HV with s.d.). Operating point: no in-processing family reached validation FDP $\leq 0.05$ with the penalty grid of the main comparison, so the least unfair configuration is reported; Threshold Optimizer met it in 4 of 10 splits. Crisp gap: decision-rate difference for the core age $\leq 25$. Δ HV: FairTSK minus competitor, Nadeau–Bengio test, Holm-adjusted over six comparisons.
 
 {{TABLE:adultage}}
+
+**Table {#tbl:recentop}.** Recent in-processing penalties: test accuracy / FDP at the operating point selected on validation data for $\epsilon = 0.05$ (mean over splits). In parentheses: number of splits in which some configuration met $\epsilon$ on validation data, where not all did; otherwise the least unfair configuration is used.
+
+{{TABLE:recent_op}}
+
+**Table {#tbl:gridext}.** Sensitivity to a symmetric extension of the trade-off grids. Rule, fixed before the extension runs and applied with validation data only: if for some split no configuration of a family reaches validation FDP $\leq 0.05$ on a dataset, that family's grid is extended on all splits of the dataset by three stronger values ($\lambda_{\max} \times \{3, 10, 30\}$; Exponentiated Gradient: bound $\epsilon_{\min}/\{3,10,30\}$; adversarial debiasing: $\alpha_{\max} \times \{3,10,30\}$). Reweighing and Threshold Optimizer have no trade-off parameter. HV of the test front; mean rank among the ten families of this table over the eight datasets; Δ HV = FairTSK minus method, Wilcoxon over the eight datasets and Nadeau–Bengio over the 10 splits of Adult with *young*, each Holm-adjusted over the nine comparisons.
+
+{{TABLE:gridext}}
 
 ![Mean ranks of the fairness-aware methods by dataset-level hypervolume (test fronts, lower is better), with the Nemenyi critical difference at α = 0.05.](figures/fig_cd.png){#fig:cd}
 

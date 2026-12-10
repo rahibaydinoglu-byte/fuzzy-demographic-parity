@@ -1,0 +1,11 @@
+{('Adult', 'fairret-kl'): np.float64(30.0), ('AdultAge', 'DNN+FDP'): np.float64(100.0), ('AdultAge', 'GDP'): np.float64(10.0), ('AdultAge', 'ZadehNet'): np.float64(100.0), ('AdultAge', 'ZadehNet0'): np.float64(100.0), ('AdultAge', 'fairret-kl'): np.float64(30.0), ('COMPAS', 'HSIC'): np.float64(300.0), ('COMPAS', 'fairret-kl'): np.float64(30.0)}
+AdultAge 0 done
+AdultAge 1 done
+AdultAge 2 done
+AdultAge 3 done
+AdultAge 4 done
+AdultAge 5 done
+AdultAge 6 done
+AdultAge 7 done
+AdultAge 8 done
+AdultAge 9 done

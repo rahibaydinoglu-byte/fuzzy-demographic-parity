@@ -1,4 +1,4 @@
-Section, equation, proposition and table numbers without the prefix S refer to the main article. All numbers below were computed by the released code \cite{software}.
+Section, equation, proposition and table numbers without the prefix S refer to the main article. All numbers below were computed by the released code \citep{software}.
 
 # Hyperparameters and protocol details
 
@@ -16,7 +16,7 @@ Section, equation, proposition and table numbers without the prefix S refer to t
 | DNN architecture | 2 hidden layers × 64 ReLU units | A priori |
 | LightGBM | 300 trees, learning rate 0.05, 31 leaves | A priori |
 
-: Hyperparameters and their origin. "A priori": fixed before any experiment. "Pilot": chosen in pilot runs on split 0 of Adult and German for rule sparsity and training stability. "Validation": selected per split on validation data. Grids: Exponentiated Gradient $\epsilon \in \{0.01,0.02,0.05,0.1\}$; adversarial debiasing $\alpha \in \{0.3,1,3\}$; DNN+FDP, FairTSK and FairTSK-0 $\lambda_f \in \{0,1,3,10,30,100\}$; FairTSK-rule $\lambda \in \{3,30,100\}$; covariance and HGR penalties $\lambda \in \{1,3,10,30,100,300\}$ ($\{0.3,\dots,100\}$ for HGR); fair tree $\theta \in \{0,0.1,0.2,0.3,0.5,0.7,0.9\}$, depth 4 or 6; FairCORELS maximum training unfairness $\{0.01,0.02,0.05,0.1\}$ and unconstrained, rules of one condition, minimum support 0.01, $c = 10^{-3}$, search budget $2 \times 10^5$ nodes, numeric inputs binarised at training quintiles.
+: Hyperparameters and their origin. "A priori": fixed before any experiment. "Pilot": chosen in pilot runs on split 0 of Adult and German for rule sparsity and training stability. "Validation": selected per split on validation data. Grids: Exponentiated Gradient $\epsilon \in \{0.01,0.02,0.05,0.1\}$; adversarial debiasing $\alpha \in \{0.3,1,3\}$; DNN+FDP, FairTSK and FairTSK-0 $\lambda_f \in \{0,1,3,10,30,100\}$; FairTSK-rule $\lambda \in \{3,30,100\}$; covariance and HGR penalties $\lambda \in \{1,3,10,30,100,300\}$ ($\{0.3,\dots,100\}$ for HGR); fair tree $\theta \in \{0,0.1,0.2,0.3,0.5,0.7,0.9\}$, depth 4 or 6; FairCORELS maximum training unfairness $\{0.01,0.02,0.05,0.1\}$ and unconstrained, rules of one condition, minimum support 0.01, $c = 10^{-3}$, search budget $2 \times 10^5$ nodes, numeric inputs binarised at training quintiles. Recent penalties on the DNN (pilot: set on the validation data of split 0 to span unconstrained to constant predictions; seven values in half-decade steps, 1, 3, 10, …): fairret ℓ1 $\lambda \in \{0.003,0.01,0.03,0.1,0.3,1,3\}$, fairret KL $\{0.03,\dots,30\}$, GDP and DiffDP $\{0.01,\dots,10\}$, HSIC $\{0.3,\dots,300\}$ (Gaussian kernels of unit width on the score and on $\mu$); GDP kernel bandwidth 0.5 s.d. of the standardised age (or group label).
 
 **Pilot choices.** On Adult, gate penalties $\lambda_{\gamma} \in \{10^{-3},10^{-2},3\cdot10^{-2},10^{-1}\}$ gave accuracies of 0.8458–0.8464; $10^{-2}$ was chosen because larger values made the zero-order model on the small datasets nearly constant. $\lambda_{a} = 10^{-2}$ was chosen among $\{10^{-3},10^{-2},3\cdot10^{-2}\}$, which did not affect accuracy. The mini-batch size was made dependent on the training-set size after the zero-order model failed to leave its initial constant prediction on German with batches of 256. Split 0 is also an evaluation split; repeating all dataset-level tests without it leaves the conclusions unchanged (FairTSK minus DNN+FDP HV difference +0.0034, 90% CI [−0.0016, +0.0085]; Friedman $p = 0.018$).
 
@@ -283,6 +283,33 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 
 : Adult with the fuzzy group *young* as protected group (age and sex are not inputs; 10 splits; means, HV with s.d.). Operating point: no in-processing family reached validation FDP $\leq 0.05$ with the penalty grid of the main comparison, so the least unfair configuration is reported; Threshold Optimizer met it in 4 of 10 splits. Crisp gap: decision-rate difference for the core age $\leq 25$. Δ HV: FairTSK minus competitor, Nadeau–Bengio test, Holm-adjusted over six comparisons.
 
+| **Method** | **German** | **Student** | **COMPAS** | **Default** | **Bank** | **Adult** | **Diabetes** | **Census-KDD** | **Adult, *young*** |
+|---|---|---|---|---|---|---|---|---|---|
+| FairTSK | 0.742 / 0.032 | 0.852 / 0.026 | 0.565 / 0.020 | 0.819 / 0.018 | 0.893 / 0.014 | 0.840 / 0.049 | 0.889 / 0.000 | 0.953 / 0.044 | 0.820 / 0.087 (0/10) |
+| DNN+FDP | 0.744 / 0.044 | 0.852 / 0.043 | 0.565 / 0.024 | 0.818 / 0.022 | 0.893 / 0.014 | 0.838 / 0.043 | 0.890 / 0.001 | 0.952 / 0.045 | 0.835 / 0.118 (0/10) |
+| fairret (ℓ1) | 0.745 / 0.042 | 0.848 / 0.030 | 0.557 / 0.012 | 0.818 / 0.023 | 0.894 / 0.010 | 0.835 / 0.036 | 0.890 / 0.001 | 0.952 / 0.046 | 0.767 / 0.017 |
+| fairret (KL) | 0.733 / 0.044 | 0.852 / 0.041 | 0.643 / 0.156 (0/10) | 0.818 / 0.024 | 0.894 / 0.020 | 0.802 / 0.058 (4/10) | 0.890 / 0.001 | 0.953 / 0.047 | 0.791 / 0.057 (4/10) |
+| GDP | 0.743 / 0.042 | 0.848 / 0.031 | 0.546 / 0.001 | 0.818 / 0.024 | 0.893 / 0.019 | 0.838 / 0.036 | 0.890 / 0.001 | 0.953 / 0.046 | 0.794 / 0.048 (2/10) |
+| DiffDP | 0.744 / 0.041 | 0.850 / 0.032 | 0.545 / 0.000 | 0.818 / 0.024 | 0.893 / 0.015 | 0.829 / 0.007 | 0.890 / 0.001 | 0.952 / 0.047 | 0.770 / 0.021 |
+| HSIC | 0.743 / 0.036 | 0.849 / 0.034 | 0.609 / 0.092 (0/10) | 0.818 / 0.025 | 0.894 / 0.018 | 0.836 / 0.033 | 0.889 / 0.001 | 0.952 / 0.049 | 0.807 / 0.030 |
+
+: Recent in-processing penalties: test accuracy / FDP at the operating point selected on validation data for $\epsilon = 0.05$ (mean over splits). In parentheses: number of splits in which some configuration met $\epsilon$ on validation data, where not all did; otherwise the least unfair configuration is used.
+
+| **Method** | **Extended on** | **Mean HV, 8 datasets: fixed → extended** | **Mean rank: fixed → extended** | **Δ HV vs FairTSK, wins** ($p_{Holm}$), **extended** | **Adult, *young*: HV fixed → extended** | **Δ HV** ($p_{Holm}$), **extended** |
+|---|---|---|---|---|---|---|
+| FairTSK | Adult (*young*) | 0.152 → 0.152 | 3.38 → 3.50 | — | 0.188 → 0.230 | — |
+| FairTSK-0 | Adult (*young*) | 0.143 → 0.143 | 5.38 → 5.38 | +0.009, 6/8 (0.547) | 0.146 → 0.200 | +0.030 (0.035) |
+| DNN+FDP | Adult (*young*) | 0.151 → 0.151 | 3.62 → 3.62 | +0.000, 3/8 (0.844) | 0.150 → 0.207 | +0.023 (0.052) |
+| Exp. Gradient | German, Student, COMPAS, Adult, Adult (*young*) | 0.122 → 0.123 | 8.88 → 9.00 | +0.029, 8/8 (0.070) | 0.081 → 0.082 | +0.148 (< 0.001) |
+| Adv. debiasing | German, Student, COMPAS, Adult, Adult (*young*) | 0.109 → 0.119 | 8.00 → 7.88 | +0.033, 6/8 (0.547) | 0.060 → 0.110 | +0.121 (0.035) |
+| fairret (ℓ1) | — | 0.139 → 0.139 | 4.88 → 4.88 | +0.013, 5/8 (0.586) | 0.188 → 0.188 | +0.043 (0.139) |
+| fairret (KL) | COMPAS, Adult, Adult (*young*) | 0.126 → 0.131 | 6.25 → 6.00 | +0.021, 7/8 (0.125) | 0.194 → 0.206 | +0.025 (0.204) |
+| GDP | Adult (*young*) | 0.142 → 0.142 | 5.00 → 5.25 | +0.010, 6/8 (0.469) | 0.203 → 0.203 | +0.027 (0.035) |
+| DiffDP | — | 0.141 → 0.141 | 5.25 → 5.25 | +0.011, 7/8 (0.164) | 0.206 → 0.206 | +0.024 (0.204) |
+| HSIC | COMPAS | 0.148 → 0.149 | 4.38 → 4.25 | +0.003, 4/8 (0.625) | 0.256 → 0.256 | −0.025 (0.057) |
+
+: Sensitivity to a symmetric extension of the trade-off grids. Rule, fixed before the extension runs and applied with validation data only: if for some split no configuration of a family reaches validation FDP $\leq 0.05$ on a dataset, that family's grid is extended on all splits of the dataset by three stronger values ($\lambda_{\max} \times \{3, 10, 30\}$; Exponentiated Gradient: bound $\epsilon_{\min}/\{3,10,30\}$; adversarial debiasing: $\alpha_{\max} \times \{3,10,30\}$). Reweighing and Threshold Optimizer have no trade-off parameter. HV of the test front; mean rank among the ten families of this table over the eight datasets; Δ HV = FairTSK minus method, Wilcoxon over the eight datasets and Nadeau–Bengio over the 10 splits of Adult with *young*, each Holm-adjusted over the nine comparisons.
+
 ![Mean ranks of the fairness-aware methods by dataset-level hypervolume (test fronts, lower is better), with the Nemenyi critical difference at α = 0.05](figures/fig_cd.pdf){width=100%}
 
 | **Dataset** | **FairTSK: acc / FDP** | **HV test / val.** | **Fair tree: acc / FDP** | **HV test / val.** | **Leaves** | **FairCORELS: acc / FDP** | **HV test / val.** | **Rules** |
@@ -298,7 +325,7 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 
 : FairTSK versus interpretable fairness-aware models: test accuracy / FDP at the operating point ($\epsilon = 0.05$), HV of the test front and of the validation-selected front, and model size at the operating point (leaves; rules of the list including the default rule). Means over splits. Dataset-level differences FairTSK minus fair tree / FairCORELS: test-front HV +0.047 (90% CI [+0.006, +0.088]) / +0.063 ([+0.006, +0.119]), Holm-adjusted $p = 0.11$ for both; validation-selected fronts $p = 0.30$.
 
-**Calibration.** Without a penalty, FairTSK and the DNN are equally well calibrated (ECE 0.010–0.012 on Adult, 0.035–0.038 on COMPAS). The parity penalty worsens calibration within groups for both, as expected when parity is enforced against unequal base rates: on Adult the within-group ECE rises from 0.016–0.019 to 0.066–0.106 at $\lambda_f = 10$, while the overall ECE stays below 0.02 (Table S14).
+**Calibration.** Without a penalty, FairTSK and the DNN are equally well calibrated (ECE 0.010–0.012 on Adult, 0.035–0.038 on COMPAS). The parity penalty worsens calibration within groups for both, as expected when parity is enforced against unequal base rates: on Adult the within-group ECE rises from 0.016–0.019 to 0.066–0.106 at $\lambda_f = 10$, while the overall ECE stays below 0.02 (Table S16).
 
 | **Dataset** | **Model** | **Acc.** | **FDP** | **ECE** | **ECE group / rest** | **Brier** | **Bootstrap s.d.: gap / $\mathcal R$ / $\mathcal W$** |
 |---|---|---|---|---|---|---|---|
@@ -393,7 +420,7 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 
 : Theorem 1 decomposition for the fuzzy group *young* on Adult (FairTSK, test data, means over 10 splits; $\mathcal R$, $\mathcal W$ and the gap at score level).
 
-**Sanity checks.** In both audited models of Table 7 of the main article, the rule shares sum to the directly computed score-level gap to four decimals, and the bound of Proposition 3 held in all 700 synthetic runs (largest ratio of deviation to bound 0.67). Lemma 1, Proposition 3 and Corollary 2 were also checked numerically on 2,000 random instances without violation. These checks verify the code, not the results.
+**Sanity checks.** In both audited models of Table 8 of the main article, the rule shares sum to the directly computed score-level gap to four decimals, and the bound of Proposition 3 held in all 700 synthetic runs (largest ratio of deviation to bound 0.67). Lemma 1, Proposition 3 and Corollary 2 were also checked numerically on 2,000 random instances without violation. These checks verify the code, not the results.
 
 # Alignment of Theorem 2 with training
 

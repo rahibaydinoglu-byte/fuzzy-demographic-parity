@@ -1,24 +1,29 @@
-\documentclass[pdflatex,sn-basic,Numbered]{sn-jnl}
+\documentclass[pdflatex,sn-basic,NameDate]{sn-jnl}
 \usepackage{graphicx}\usepackage{amsmath,amssymb,amsfonts}\usepackage{booktabs}\usepackage{longtable}\usepackage{array}\usepackage{calc}
 \usepackage{xcolor}\usepackage{textcomp}\usepackage{url}\usepackage{amsthm}
+\setcitestyle{aysep={}}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \makeatletter\def\fps@figure{htbp}\makeatother
 \makeatletter\setkeys{Gin}{keepaspectratio}\makeatother
 \raggedbottom
 \renewcommand{\thetable}{S\arabic{table}}\renewcommand{\thefigure}{S\arabic{figure}}\renewcommand{\thesection}{S\arabic{section}}
 \begin{document}
-\title{Online Resource 1 — Supplementary Material for: Fuzzy demographic parity, rule-level disparity decomposition and the failure of rule-local fairness constraints in Takagi--Sugeno--Kang classifiers}
-\author*{\fnm{Rahib} \sur{Imamguluyev}}\email{rahib.aydinoglu@gmail.com}
-\affil*{\orgdiv{Department of Information Technologies}, \orgname{Baku Business University}, \orgaddress{\street{88a H. Zardabi St.}, \city{Baku}, \postcode{AZ1122}, \country{Azerbaijan}}}
-\abstract{Online Resource 1 to the article submitted to \emph{Knowledge and Information Systems}: proofs of auxiliary results, additional tables and robustness analyses.}
+\title{Online Resource 1 — Supplementary Material for: Disparity displacement: when within-component fairness constraints fail in Takagi--Sugeno--Kang and mixture-of-experts classifiers}
+\author*[1]{\fnm{Rahib} \sur{Imamguluyev}}\email{rahib.aydinoglu@gmail.com}
+\author[2]{\fnm{Nail} \sur{Abbasov}}
+\author[2]{\fnm{Maleyka} \sur{Abbasova}}
+\affil*[1]{\orgdiv{Department of Information Technologies}, \orgname{Baku Business University}, \orgaddress{\street{88A H. Zardabi Str.}, \city{Baku}, \postcode{AZ1122}, \country{Azerbaijan}}}
+\affil[2]{\orgdiv{Department of Humanities}, \orgname{Baku Business University}, \orgaddress{\street{88A H. Zardabi Str.}, \city{Baku}, \postcode{AZ1122}, \country{Azerbaijan}}}
+\abstract{Online Resource 1 to the article submitted to the \emph{International Journal of Machine Learning and Cybernetics}: proofs of auxiliary results, additional tables and robustness analyses.}
 \maketitle
-Section, equation, proposition and table numbers without the prefix S refer to the main article. All numbers below were computed by the released code \cite{software}.
+Section, equation, proposition and table numbers without the prefix S refer to the main article. All numbers below were computed by the released code \citep{software}.
 
 \hypertarget{hyperparameters-and-protocol-details}{%
+\clearpage
 \section{Hyperparameters and protocol details}\label{hyperparameters-and-protocol-details}}
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{81.7pt}>{\raggedright\arraybackslash}p{112.4pt}>{\raggedright\arraybackslash}p{159.9pt}@{}}
-\caption{Hyperparameters and their origin. ``A priori'': fixed before any experiment. ``Pilot'': chosen in pilot runs on split 0 of Adult and German for rule sparsity and training stability. ``Validation'': selected per split on validation data. Grids: Exponentiated Gradient \(\epsilon \in \{0.01,0.02,0.05,0.1\}\); adversarial debiasing \(\alpha \in \{0.3,1,3\}\); DNN+FDP, FairTSK and FairTSK-0 \(\lambda_f \in \{0,1,3,10,30,100\}\); FairTSK-rule \(\lambda \in \{3,30,100\}\); covariance and HGR penalties \(\lambda \in \{1,3,10,30,100,300\}\) (\(\{0.3,\dots,100\}\) for HGR); fair tree \(\theta \in \{0,0.1,0.2,0.3,0.5,0.7,0.9\}\), depth 4 or 6; FairCORELS maximum training unfairness \(\{0.01,0.02,0.05,0.1\}\) and unconstrained, rules of one condition, minimum support 0.01, \(c = 10^{-3}\), search budget \(2 \times 10^5\) nodes, numeric inputs binarised at training quintiles.}\tabularnewline
+\caption{Hyperparameters and their origin. ``A priori'': fixed before any experiment. ``Pilot'': chosen in pilot runs on split 0 of Adult and German for rule sparsity and training stability. ``Validation'': selected per split on validation data. Grids: Exponentiated Gradient \(\epsilon \in \{0.01,0.02,0.05,0.1\}\); adversarial debiasing \(\alpha \in \{0.3,1,3\}\); DNN+FDP, FairTSK and FairTSK-0 \(\lambda_f \in \{0,1,3,10,30,100\}\); FairTSK-rule \(\lambda \in \{3,30,100\}\); covariance and HGR penalties \(\lambda \in \{1,3,10,30,100,300\}\) (\(\{0.3,\dots,100\}\) for HGR); fair tree \(\theta \in \{0,0.1,0.2,0.3,0.5,0.7,0.9\}\), depth 4 or 6; FairCORELS maximum training unfairness \(\{0.01,0.02,0.05,0.1\}\) and unconstrained, rules of one condition, minimum support 0.01, \(c = 10^{-3}\), search budget \(2 \times 10^5\) nodes, numeric inputs binarised at training quintiles. Recent penalties on the DNN (pilot: set on the validation data of split 0 to span unconstrained to constant predictions; seven values in half-decade steps, 1, 3, 10, \ldots): fairret \ensuremath{\ell}1 \(\lambda \in \{0.003,0.01,0.03,0.1,0.3,1,3\}\), fairret KL \(\{0.03,\dots,30\}\), GDP and DiffDP \(\{0.01,\dots,10\}\), HSIC \(\{0.3,\dots,300\}\) (Gaussian kernels of unit width on the score and on \(\mu\)); GDP kernel bandwidth 0.5 s.d. of the standardised age (or group label).}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Hyperparameter}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Value}
@@ -582,6 +587,85 @@ FairTSK & 0.188 \ensuremath{\pm}~0.031 & 0.820 / 0.087 & 0.098 & 0.165 & --- \\
 FairTSK-0 & 0.146 \ensuremath{\pm}~0.021 & 0.835 / 0.121 & 0.138 & 0.110 & +0.042 (0.274) \\
 \end{longtable}\endgroup
 
+\begingroup\fontsize{6}{7.2}\selectfont\setlength{\tabcolsep}{2pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{35.9pt}>{\raggedright\arraybackslash}p{28.3pt}>{\raggedright\arraybackslash}p{31.9pt}>{\raggedright\arraybackslash}p{40.2pt}>{\raggedright\arraybackslash}p{31.9pt}>{\raggedright\arraybackslash}p{21.6pt}>{\raggedright\arraybackslash}p{27.5pt}>{\raggedright\arraybackslash}p{35.5pt}>{\raggedright\arraybackslash}p{48.1pt}>{\raggedright\arraybackslash}p{31.1pt}@{}}
+\caption{Recent in-processing penalties: test accuracy / FDP at the operating point selected on validation data for \(\epsilon = 0.05\) (mean over splits). In parentheses: number of splits in which some configuration met \(\epsilon\) on validation data, where not all did; otherwise the least unfair configuration is used.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Method}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{German}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Student}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{COMPAS}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Default}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Bank}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Adult}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Diabetes}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Census-KDD}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Adult, \emph{young}}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Method}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{German}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Student}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{COMPAS}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Default}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Bank}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Adult}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Diabetes}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Census-KDD}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Adult, \emph{young}}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+FairTSK & 0.742 / 0.032 & 0.852 / 0.026 & 0.565 / 0.020 & 0.819 / 0.018 & 0.893 / 0.014 & 0.840 / 0.049 & 0.889 / 0.000 & 0.953 / 0.044 & 0.820 / 0.087 (0/10) \\
+DNN+FDP & 0.744 / 0.044 & 0.852 / 0.043 & 0.565 / 0.024 & 0.818 / 0.022 & 0.893 / 0.014 & 0.838 / 0.043 & 0.890 / 0.001 & 0.952 / 0.045 & 0.835 / 0.118 (0/10) \\
+fairret (\ensuremath{\ell}1) & 0.745 / 0.042 & 0.848 / 0.030 & 0.557 / 0.012 & 0.818 / 0.023 & 0.894 / 0.010 & 0.835 / 0.036 & 0.890 / 0.001 & 0.952 / 0.046 & 0.767 / 0.017 \\
+fairret (KL) & 0.733 / 0.044 & 0.852 / 0.041 & 0.643 / 0.156 (0/10) & 0.818 / 0.024 & 0.894 / 0.020 & 0.802 / 0.058 (4/10) & 0.890 / 0.001 & 0.953 / 0.047 & 0.791 / 0.057 (4/10) \\
+GDP & 0.743 / 0.042 & 0.848 / 0.031 & 0.546 / 0.001 & 0.818 / 0.024 & 0.893 / 0.019 & 0.838 / 0.036 & 0.890 / 0.001 & 0.953 / 0.046 & 0.794 / 0.048 (2/10) \\
+DiffDP & 0.744 / 0.041 & 0.850 / 0.032 & 0.545 / 0.000 & 0.818 / 0.024 & 0.893 / 0.015 & 0.829 / 0.007 & 0.890 / 0.001 & 0.952 / 0.047 & 0.770 / 0.021 \\
+HSIC & 0.743 / 0.036 & 0.849 / 0.034 & 0.609 / 0.092 (0/10) & 0.818 / 0.025 & 0.894 / 0.018 & 0.836 / 0.033 & 0.889 / 0.001 & 0.952 / 0.049 & 0.807 / 0.030 \\
+\end{longtable}\endgroup
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{46.8pt}>{\raggedright\arraybackslash}p{61.7pt}>{\raggedright\arraybackslash}p{43.5pt}>{\raggedright\arraybackslash}p{46.4pt}>{\raggedright\arraybackslash}p{51.0pt}>{\raggedright\arraybackslash}p{39.5pt}>{\raggedright\arraybackslash}p{41.1pt}@{}}
+\caption{Sensitivity to a symmetric extension of the trade-off grids. Rule, fixed before the extension runs and applied with validation data only: if for some split no configuration of a family reaches validation FDP \(\leq 0.05\) on a dataset, that family's grid is extended on all splits of the dataset by three stronger values (\(\lambda_{\max} \times \{3, 10, 30\}\); Exponentiated Gradient: bound \(\epsilon_{\min}/\{3,10,30\}\); adversarial debiasing: \(\alpha_{\max} \times \{3,10,30\}\)). Reweighing and Threshold Optimizer have no trade-off parameter. HV of the test front; mean rank among the ten families of this table over the eight datasets; \ensuremath{\Delta} HV = FairTSK minus method, Wilcoxon over the eight datasets and Nadeau--Bengio over the 10 splits of Adult with \emph{young}, each Holm-adjusted over the nine comparisons.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Method}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Extended on}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Mean HV, 8 datasets: fixed \ensuremath{\to} extended}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Mean rank: fixed \ensuremath{\to} extended}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\Delta} HV vs FairTSK, wins} (\(p_{Holm}\)), \textbf{extended}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Adult, \emph{young}: HV fixed \ensuremath{\to} extended}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\Delta} HV} (\(p_{Holm}\)), \textbf{extended}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Method}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Extended on}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Mean HV, 8 datasets: fixed \ensuremath{\to} extended}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Mean rank: fixed \ensuremath{\to} extended}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\Delta} HV vs FairTSK, wins} (\(p_{Holm}\)), \textbf{extended}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Adult, \emph{young}: HV fixed \ensuremath{\to} extended}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\Delta} HV} (\(p_{Holm}\)), \textbf{extended}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+FairTSK & Adult (\emph{young}) & 0.152 \ensuremath{\to} 0.152 & 3.38 \ensuremath{\to} 3.50 & --- & 0.188 \ensuremath{\to} 0.230 & --- \\
+FairTSK-0 & Adult (\emph{young}) & 0.143 \ensuremath{\to} 0.143 & 5.38 \ensuremath{\to} 5.38 & +0.009, 6/8 (0.547) & 0.146 \ensuremath{\to} 0.200 & +0.030 (0.035) \\
+DNN+FDP & Adult (\emph{young}) & 0.151 \ensuremath{\to} 0.151 & 3.62 \ensuremath{\to} 3.62 & +0.000, 3/8 (0.844) & 0.150 \ensuremath{\to} 0.207 & +0.023 (0.052) \\
+Exp. Gradient & German, Student, COMPAS, Adult, Adult (\emph{young}) & 0.122 \ensuremath{\to} 0.123 & 8.88 \ensuremath{\to} 9.00 & +0.029, 8/8 (0.070) & 0.081 \ensuremath{\to} 0.082 & +0.148 (\textless{} 0.001) \\
+Adv. debiasing & German, Student, COMPAS, Adult, Adult (\emph{young}) & 0.109 \ensuremath{\to} 0.119 & 8.00 \ensuremath{\to} 7.88 & +0.033, 6/8 (0.547) & 0.060 \ensuremath{\to} 0.110 & +0.121 (0.035) \\
+fairret (\ensuremath{\ell}1) & --- & 0.139 \ensuremath{\to} 0.139 & 4.88 \ensuremath{\to} 4.88 & +0.013, 5/8 (0.586) & 0.188 \ensuremath{\to} 0.188 & +0.043 (0.139) \\
+fairret (KL) & COMPAS, Adult, Adult (\emph{young}) & 0.126 \ensuremath{\to} 0.131 & 6.25 \ensuremath{\to} 6.00 & +0.021, 7/8 (0.125) & 0.194 \ensuremath{\to} 0.206 & +0.025 (0.204) \\
+GDP & Adult (\emph{young}) & 0.142 \ensuremath{\to} 0.142 & 5.00 \ensuremath{\to} 5.25 & +0.010, 6/8 (0.469) & 0.203 \ensuremath{\to} 0.203 & +0.027 (0.035) \\
+DiffDP & --- & 0.141 \ensuremath{\to} 0.141 & 5.25 \ensuremath{\to} 5.25 & +0.011, 7/8 (0.164) & 0.206 \ensuremath{\to} 0.206 & +0.024 (0.204) \\
+HSIC & COMPAS & 0.148 \ensuremath{\to} 0.149 & 4.38 \ensuremath{\to} 4.25 & +0.003, 4/8 (0.625) & 0.256 \ensuremath{\to} 0.256 & \ensuremath{-}0.025 (0.057) \\
+\end{longtable}\endgroup
+
 \begin{figure}
 \centering
 \includegraphics[width=1\textwidth,height=\textheight]{figures/fig_cd.pdf}
@@ -628,7 +712,7 @@ Diabetes & 0.889 / 0.000 & 0.012/0.011 & 0.890 / 0.001 & 0.013/0.011 & 24.2 & 0.
 Census-KDD & 0.953 / 0.044 & 0.219/0.218 & 0.943 / 0.014 & 0.081/0.072 & 60.6 & 0.940 / 0.006 & 0.033/0.033 & 2.8 \\
 \end{longtable}\endgroup
 
-\textbf{Calibration.} Without a penalty, FairTSK and the DNN are equally well calibrated (ECE 0.010--0.012 on Adult, 0.035--0.038 on COMPAS). The parity penalty worsens calibration within groups for both, as expected when parity is enforced against unequal base rates: on Adult the within-group ECE rises from 0.016--0.019 to 0.066--0.106 at \(\lambda_f = 10\), while the overall ECE stays below 0.02 (Table S14).
+\textbf{Calibration.} Without a penalty, FairTSK and the DNN are equally well calibrated (ECE 0.010--0.012 on Adult, 0.035--0.038 on COMPAS). The parity penalty worsens calibration within groups for both, as expected when parity is enforced against unequal base rates: on Adult the within-group ECE rises from 0.016--0.019 to 0.066--0.106 at \(\lambda_f = 10\), while the overall ECE stays below 0.02 (Table S16).
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{59.1pt}>{\raggedright\arraybackslash}p{72.7pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{37.8pt}>{\raggedright\arraybackslash}p{25.6pt}>{\raggedright\arraybackslash}p{64.6pt}@{}}
 \caption{Calibration and bootstrap variability of the decomposition (test data, means over 10 splits). ECE: expected calibration error (15 bins), overall and within the crisp group and its complement; bootstrap s.d.: over 1,000 test-set resamples for the fixed trained model.}\tabularnewline
@@ -857,7 +941,7 @@ rule-local, \ensuremath{\lambda}=100 & \ensuremath{-}0.201 & 0.000 & \ensuremath
 total, \ensuremath{\lambda}=10 & \ensuremath{-}0.042 & 0.014 & \ensuremath{-}0.028 & 0.127 & 0.838 \\
 \end{longtable}\endgroup
 
-\textbf{Sanity checks.} In both audited models of Table 7 of the main article, the rule shares sum to the directly computed score-level gap to four decimals, and the bound of Proposition 3 held in all 700 synthetic runs (largest ratio of deviation to bound 0.67). Lemma 1, Proposition 3 and Corollary 2 were also checked numerically on 2,000 random instances without violation. These checks verify the code, not the results.
+\textbf{Sanity checks.} In both audited models of Table 8 of the main article, the rule shares sum to the directly computed score-level gap to four decimals, and the bound of Proposition 3 held in all 700 synthetic runs (largest ratio of deviation to bound 0.67). Lemma 1, Proposition 3 and Corollary 2 were also checked numerically on 2,000 random instances without violation. These checks verify the code, not the results.
 
 \hypertarget{alignment-of-theorem-2-with-training}{%
 \section{Alignment of Theorem 2 with training}\label{alignment-of-theorem-2-with-training}}
@@ -1109,6 +1193,6 @@ On Census-KDD (\(d = 469\)), the epoch time with 16 rules grows from 0.043 s at 
 \end{figure}
 
 \begin{thebibliography}{99}
-\bibitem{software} Imamguluyev R (2026) Code and results for: Fuzzy demographic parity, rule-level disparity decomposition and the failure of rule-local fairness constraints in Takagi–Sugeno–Kang classifiers, v1.1 [software]. Zenodo. \url{https://doi.org/[ZENODO-v1.1-DOI]}
+\bibitem[{Imamguluyev(2026)}]{software} Imamguluyev R (2026) Code and results for: Fuzzy demographic parity, rule-level disparity decomposition and the failure of rule-local fairness constraints in Takagi–Sugeno–Kang classifiers, v1.1 [software]. Zenodo. \url{https://doi.org/10.5281/zenodo.24454925}
 \end{thebibliography}
 \end{document}

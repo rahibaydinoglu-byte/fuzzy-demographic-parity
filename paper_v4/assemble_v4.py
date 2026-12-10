@@ -3,6 +3,7 @@ references to the supplement (@stbl:key, @sfig:key) resolved from the supplement
 to main tables (@mtbl:key) resolved from the main numbering. The model is called FairTSK throughout (ZadehNet in code)."""
 import re, os
 from refs_springer import REFS
+import cite_ay
 D = os.path.dirname(os.path.abspath(__file__))
 errors = []
 def ins(md):
@@ -37,21 +38,11 @@ def number(md, prefix, tag):
     md = re.sub(r'(?<![sm])@fig:(\w+)', lambda m: f'Fig. {fn.get(m.group(1), "??")}', md)
     return md, tn, fn
 def cites(md, tag):
-    rorder = []
     for grp in re.findall(r'\[(@[\w]+(?:;\s*@[\w]+)*)\]', md):
         for k in re.findall(r'@(\w+)', grp):
             if k not in REFS: errors.append(f'{tag}: unknown reference key {k}')
-            elif k not in rorder: rorder.append(k)
-    rn = {k: i + 1 for i, k in enumerate(rorder)}
-    def c(m):
-        ns = sorted(rn[k] for k in re.findall(r'@(\w+)', m.group(1)) if k in rn); out, i = [], 0
-        while i < len(ns):
-            j = i
-            while j + 1 < len(ns) and ns[j + 1] == ns[j] + 1: j += 1
-            out.append(f'{ns[i]}–{ns[j]}' if j - i >= 2 else (f'{ns[i]},{ns[j]}' if j == i + 1 else f'{ns[i]}')); i = j + 1
-        return '[' + ','.join(out) + ']'
-    md = re.sub(r'\[(@[\w]+(?:;\s*@[\w]+)*)\]', c, md)
-    return md + '\n\n# References\n\n' + '\n\n'.join(f'[{rn[k]}] {REFS[k]}' for k in rorder) + '\n', rorder
+    out, keys, suf = cite_ay.convert_md(md)
+    return out + '\n\n# References\n\n' + cite_ay.reflist_md(keys, suf) + '\n', keys
 def checks(md, tag):
     for pat in [r'@\w+:', r'\{\{', r'\?\?', r'\[@', r'@@']:
         for m in re.finditer(pat, md): errors.append(f'{tag}: leftover {m.group(0)!r} near {md[max(0, m.start()-50):m.start()+30]!r}')

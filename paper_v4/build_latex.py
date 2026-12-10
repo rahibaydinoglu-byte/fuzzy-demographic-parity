@@ -1,8 +1,9 @@
-"""Build the KAIS LaTeX version (Springer Nature sn-jnl class, sn-basic numbered references) from the assembled
+"""Build the IJMLC LaTeX version (Springer Nature sn-jnl class, sn-basic name-year references) from the assembled
 markdown (manuscript_v4_pre.md, supplement_v4_pre.md). Tables and figures keep the order checked by assemble_v4.py;
 LaTeX numbers them by appearance, which equals the order of first citation. Output: latex/{main,esm1}.tex/.pdf"""
 import re, os, subprocess, shutil, sys
 from refs_springer import REFS
+import cite_ay
 D = os.path.dirname(os.path.abspath(__file__)); L = f'{D}/latex'; os.makedirs(L, exist_ok=True)
 TPL = sys.argv[1] if len(sys.argv) > 1 else None
 for f in ['sn-jnl.cls', 'sn-basic.bst']:
@@ -16,7 +17,7 @@ UNI = {'−': '\\ensuremath{-}', '≤': '\\ensuremath{\\le}', '≥': '\\ensurema
        'Δ': '\\ensuremath{\\Delta}', 'ρ': '\\ensuremath{\\rho}', 'π': '\\ensuremath{\\pi}', 'κ': '\\ensuremath{\\kappa}', 'μ': '\\ensuremath{\\mu}',
        'γ': '\\ensuremath{\\gamma}', 'η': '\\ensuremath{\\eta}', 'ϱ': '\\ensuremath{\\varrho}', 'φ': '\\ensuremath{\\phi}', '±': '\\ensuremath{\\pm}',
        '×': '\\ensuremath{\\times}', '→': '\\ensuremath{\\to}', '√': '\\ensuremath{\\surd}', '·': '\\ensuremath{\\cdot}', '¬': '\\ensuremath{\\neg}',
-       '\u00a0': '~', '\u2009': '\\,', '\u2011': '-', 'ė': '\\.{e}', '✓': '\\ensuremath{\\checkmark}', '…': '\\ldots{}', '¹': '\\textsuperscript{1}', 'α': '\\ensuremath{\\alpha}', 'β': '\\ensuremath{\\beta}', 'δ': '\\ensuremath{\\delta}', 'τ': '\\ensuremath{\\tau}', 'Ω': '\\ensuremath{\\Omega}', 'Ψ': '\\ensuremath{\\Psi}', 'σ': '\\ensuremath{\\sigma}'}
+       '\u00a0': '~', '\u2009': '\\,', '\u2011': '-', 'ė': '\\.{e}', '✓': '\\ensuremath{\\checkmark}', '…': '\\ldots{}', '¹': '\\textsuperscript{1}', 'α': '\\ensuremath{\\alpha}', 'β': '\\ensuremath{\\beta}', 'δ': '\\ensuremath{\\delta}', 'τ': '\\ensuremath{\\tau}', 'Ω': '\\ensuremath{\\Omega}', 'Ψ': '\\ensuremath{\\Psi}', 'σ': '\\ensuremath{\\sigma}', 'ℓ': '\\ensuremath{\\ell}'}
 
 TW, CH, CB, SEP = 372.0, 4.0, 4.6, 6.0     # text width (pt) and footnotesize glyph widths measured with sn-jnl
 WIDTHS = []
@@ -72,11 +73,15 @@ def colwidths(md):
 def convert(md, supp=False):
     md = re.sub(r'^---\ntitle:.*?\n---\n', '', md, flags=re.S)
     keys = []
+    src = md
     def cite(m):
         ks = re.findall(r'@(\w+)', m.group(1))
         for k in ks:
             if k not in keys: keys.append(k)
-        return '\\cite{' + ','.join(ks) + '}'
+        before = src[max(0, m.start() - 80):m.start()].rstrip()
+        if len(ks) == 1 and before.endswith(cite_ay.label(ks[0])):
+            return '\\citeyearpar{' + ks[0] + '}'
+        return '\\citep{' + ','.join(ks) + '}'
     md = re.sub(r'\[(@[\w]+(?:;\s*@[\w]+)*)\]', cite, md)
     # headings: drop the manual numbers (the class numbers sections)
     md = re.sub(r'^(#+) (S?\d+(\.\d+)*\.?) ', r'\1 ', md, flags=re.M)
@@ -116,11 +121,14 @@ def bib(keys):
         for k, v in UNI.items(): s = s.replace(k, v)
         for u in urls: s = s.replace('@@URL@@', '\\url{' + u.rstrip('.') + '}', 1)
         return s
-    return '\\begin{thebibliography}{99}\n' + '\n'.join(f'\\bibitem{{{k}}} {esc(REFS[k])}' for k in keys) + '\n\\end{thebibliography}\n'
+    keys = sorted(keys, key=cite_ay._sortkey); suf = cite_ay.suffixes(keys)
+    lab = lambda k: esc(cite_ay.label(k)).replace('et al.', 'et~al.') + '(' + cite_ay.year(k) + suf[k] + ')'
+    return '\\begin{thebibliography}{99}\n' + '\n'.join(f'\\bibitem[{{{lab(k)}}}]{{{k}}} {esc(cite_ay.ref_text(k, suf))}' for k in keys) + '\n\\end{thebibliography}\n'
 
-PRE = r"""\documentclass[pdflatex,sn-basic,Numbered,lineno]{sn-jnl}
+PRE = r"""\documentclass[pdflatex,sn-basic,NameDate,lineno]{sn-jnl}
 \usepackage{graphicx}\usepackage{amsmath,amssymb,amsfonts}\usepackage{booktabs}\usepackage{longtable}\usepackage{array}\usepackage{calc}
 \usepackage{xcolor}\usepackage{textcomp}\usepackage{url}\usepackage{amsthm}
+\setcitestyle{aysep={}}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \makeatletter\def\fps@figure{htbp}\makeatother
 \makeatletter\setkeys{Gin}{keepaspectratio}\makeatother
@@ -141,9 +149,12 @@ body_md = main_md[main_md.index('# 1. Introduction'):]
 body_md, keys = convert(body_md)
 body = to_tex(body_md, 'main')
 tex = PRE + r"""\begin{document}
-\title[Fuzzy demographic parity and rule-local fairness constraints]{""" + title.replace('–', '--') + r"""}
-\author*{\fnm{Rahib} \sur{Imamguluyev}}\email{rahib.aydinoglu@gmail.com}
-\affil*{\orgdiv{Department of Information Technologies}, \orgname{Baku Business University}, \orgaddress{\street{88a H. Zardabi St.}, \city{Baku}, \postcode{AZ1122}, \country{Azerbaijan}}}
+\title[Disparity displacement in TSK and mixture-of-experts classifiers]{""" + title.replace('–', '--') + r"""}
+\author*[1]{\fnm{Rahib} \sur{Imamguluyev}}\email{rahib.aydinoglu@gmail.com}
+\author[2]{\fnm{Nail} \sur{Abbasov}}
+\author[2]{\fnm{Maleyka} \sur{Abbasova}}
+\affil*[1]{\orgdiv{Department of Information Technologies}, \orgname{Baku Business University}, \orgaddress{\street{88A H. Zardabi Str.}, \city{Baku}, \postcode{AZ1122}, \country{Azerbaijan}}}
+\affil[2]{\orgdiv{Department of Humanities}, \orgname{Baku Business University}, \orgaddress{\street{88A H. Zardabi Str.}, \city{Baku}, \postcode{AZ1122}, \country{Azerbaijan}}}
 \abstract{""" + abstract + r"""}
 \keywords{""" + kw + r"""}
 \maketitle
@@ -157,12 +168,16 @@ intro = s_md[s_md.index('---', 3) + 3:s_md.index('# S1.')].strip()
 intro = intro[intro.index('Section, equation'):]          # title block and abstract already carry journal, author and address
 s_body, skeys = convert(intro + '\n\n' + s_body, supp=True)
 sb = to_tex(s_body, 'esm1')
+sb = sb.replace('\\section{', '\\clearpage\n\\section{', 1)   # S1 starts on a new page with its table
 stex = PRE.replace(',lineno', '') + r"""\renewcommand{\thetable}{S\arabic{table}}\renewcommand{\thefigure}{S\arabic{figure}}\renewcommand{\thesection}{S\arabic{section}}
 \begin{document}
 \title{""" + stitle.replace('–', '--') + r"""}
-\author*{\fnm{Rahib} \sur{Imamguluyev}}\email{rahib.aydinoglu@gmail.com}
-\affil*{\orgdiv{Department of Information Technologies}, \orgname{Baku Business University}, \orgaddress{\street{88a H. Zardabi St.}, \city{Baku}, \postcode{AZ1122}, \country{Azerbaijan}}}
-\abstract{Online Resource 1 to the article submitted to \emph{Knowledge and Information Systems}: proofs of auxiliary results, additional tables and robustness analyses.}
+\author*[1]{\fnm{Rahib} \sur{Imamguluyev}}\email{rahib.aydinoglu@gmail.com}
+\author[2]{\fnm{Nail} \sur{Abbasov}}
+\author[2]{\fnm{Maleyka} \sur{Abbasova}}
+\affil*[1]{\orgdiv{Department of Information Technologies}, \orgname{Baku Business University}, \orgaddress{\street{88A H. Zardabi Str.}, \city{Baku}, \postcode{AZ1122}, \country{Azerbaijan}}}
+\affil[2]{\orgdiv{Department of Humanities}, \orgname{Baku Business University}, \orgaddress{\street{88A H. Zardabi Str.}, \city{Baku}, \postcode{AZ1122}, \country{Azerbaijan}}}
+\abstract{Online Resource 1 to the article submitted to the \emph{International Journal of Machine Learning and Cybernetics}: proofs of auxiliary results, additional tables and robustness analyses.}
 \maketitle
 """ + sb + '\n' + bib(skeys) + '\\end{document}\n'
 open(f'{L}/esm1.tex', 'w').write(stex)

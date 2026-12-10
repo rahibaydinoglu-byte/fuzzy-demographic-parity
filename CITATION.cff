@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the article below."
-title: "Code and results for: Fuzzy demographic parity, rule-level disparity decomposition and the failure of rule-local fairness constraints in Takagi–Sugeno–Kang classifiers"
-version: "1.1"
+title: "Code and results for: Disparity displacement: when within-component fairness constraints fail in Takagi–Sugeno–Kang and mixture-of-experts classifiers"
+version: "1.2"
 authors:
   - family-names: Imamguluyev
     given-names: Rahib
@@ -9,8 +9,12 @@ authors:
 license: MIT
 preferred-citation:
   type: article
-  title: "Fuzzy demographic parity, rule-level disparity decomposition and the failure of rule-local fairness constraints in Takagi–Sugeno–Kang classifiers"
+  title: "Disparity displacement: when within-component fairness constraints fail in Takagi–Sugeno–Kang and mixture-of-experts classifiers"
   authors:
     - family-names: Imamguluyev
       given-names: Rahib
+    - family-names: Abbasov
+      given-names: Nail
+    - family-names: Abbasova
+      given-names: Maleyka
   status: submitted

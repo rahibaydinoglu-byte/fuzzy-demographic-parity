@@ -1,10 +1,10 @@
-# Fuzzy demographic parity, rule-level disparity decomposition and rule-local fairness constraints (FairTSK)
+# Disparity displacement in TSK and mixture-of-experts classifiers: fuzzy demographic parity and rule-level decomposition (FairTSK)
 
 Code and complete per-split results for the article
 
-> R. Imamguluyev, *Fuzzy demographic parity, rule-level disparity decomposition and the failure of rule-local fairness constraints in Takagi–Sugeno–Kang classifiers* (submitted to *Knowledge and Information Systems*).
+> R. Imamguluyev, N. Abbasov, M. Abbasova, *Disparity displacement: when within-component fairness constraints fail in Takagi–Sugeno–Kang and mixture-of-experts classifiers* (submitted).
 
-The model called **FairTSK** in the article is the class `ZadehNet` in the code. Version 1.1 adds the experiments of the revised article (scripts listed below).
+The model called **FairTSK** in the article is the class `ZadehNet` in the code. Version 1.1 added the experiments of the revised article; version 1.2 adds five recent in-processing baselines and a grid-extension sensitivity analysis (scripts listed below).
 
 The repository contains:
 
@@ -55,7 +55,7 @@ python code/check_theory.py
 
 Seeds 0–9 fix splits, initialisation and mini-batch order. Runs used one CPU thread each (`torch.set_num_threads(1)`). Small floating-point differences across platforms and library versions are possible.
 
-## Experiments of the revised article (v1.1)
+## Experiments of the revised article (v1.1, v1.2)
 
 All tables of the article and of Online Resource 1 are generated from result files by `code/tables_v3.py` and then `code/tables_v4.py` (no number is typed by hand); figures by `code/figs_v4.py`. The manuscript is assembled from `paper_v4/q*.md` and `paper_v4/s_supp.md` by `paper_v4/assemble_v4.py` and typeset with the Springer Nature LaTeX template by `paper_v4/build_latex.py TEMPLATE_DIR`.
 
@@ -73,9 +73,12 @@ code/egb.py              Exponentiated Gradient with a LightGBM base learner
 code/round7.py           Adult with the fuzzy group young (dataset AdultAge in data.py; run first: python code/run.py AdultAge 0 ... 9)
 code/stats_revision.py, stats_round3.py, analysis_round4.py, analyze_revision.py   statistics of the revision
 code/check_theory2.py    numerical check of Lemma 1, Proposition 3 and Corollary 2
+code/recent.py           five recent in-processing penalties on the DNN backbone: fairret l1 / KL (soft group mu), GDP, DiffDP, HSIC (Section 6.1, Table 4)
+code/extend.py           pre-declared symmetric grid extension (validation only) for every family with a trade-off parameter; --old for Exp. Gradient and adversarial debiasing (Table S14)
+code/recent_tables.py    tables recent.md, recent_op.md and gridext.md (Table 4, Tables S13-S14)
 ```
 
-Example: `python code/round6.py COMPAS 0 1 2 3 4 5 6 7 8 9`, `python code/egb.py Adult 0 1 2 3 4 5 6 7 8 9`, `python code/synth_gap.py nonlinear 0 1 2 3 4`.
+Example: `python code/recent.py Adult 0 1 2 3 4 5 6 7 8 9`, then `python code/extend.py` and `python code/extend.py --old`, then `python code/recent_tables.py`; `python code/round6.py COMPAS 0 1 2 3 4 5 6 7 8 9`, `python code/egb.py Adult 0 1 2 3 4 5 6 7 8 9`, `python code/synth_gap.py nonlinear 0 1 2 3 4`.
 
 ## Using ZadehNet (FairTSK) and the decomposition on your own data
 
