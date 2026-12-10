@@ -13,5 +13,5 @@
 | DNN architecture | 2 hidden layers × 64 ReLU units | A priori |
 | LightGBM | 300 trees, learning rate 0.05, 31 leaves | A priori |
 | LightGBM base learner of Exponentiated Gradient (sensitivity analysis) | 100 trees, learning rate 0.1, 31 leaves | A priori; smaller than above because the reduction refits the base learner up to 50 times per configuration |
-| Share penalty $\Omega_S$ (8) | $\lambda \in \{1,3,10,30,100\}$, the grid of the total penalty; all other settings of FairTSK unchanged | A priori |
-| Mixtures of experts | 16 experts; linear softmax gate with sigmoid-linear experts, or MLP experts (one hidden layer of 16 ReLU units) with top-2 gating; load balancing 0.1, $\ell_1$ weight $10^{-2}$, Adam $10^{-2}$; penalties: rule-local $\lambda = 100$, total and share $\lambda = 10$ | A priori (same objective and protocol as FairTSK) |
+| Share and split-share penalties $\Omega_S$, $\Omega_{RW}$ (8) | $\lambda \in \{1,3,10,30,100\}$, the grid of the total penalty; all other settings of FairTSK unchanged | A priori |
+| Mixtures of experts | 16 experts; linear softmax gate with sigmoid-linear experts, or MLP experts (one hidden layer of 16 ReLU units) with top-2 gating; load balancing 0.1, $\ell_1$ weight $10^{-2}$, Adam $10^{-2}$; penalties: rule-local $\lambda = 100$, total, share and split-share $\lambda = 10$ | A priori (same objective and protocol as FairTSK) |

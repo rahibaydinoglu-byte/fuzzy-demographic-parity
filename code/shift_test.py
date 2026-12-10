@@ -1,4 +1,4 @@
-"""Paired test of displacement over splits (review item B7): for each dataset and lambda of the rule-local penalty,
+"""Paired test of displacement over splits: for each dataset and lambda of the rule-local penalty,
 the per-split change (FairTSK-rule minus unconstrained FairTSK, same split) of the routing term R, of the score-level
 gap |R + W| and of decision-level FDP, with the Nadeau-Bengio corrected resampled t-test (test/train = 0.2/0.6).
 Writes paper_v4/tables/shift.md."""

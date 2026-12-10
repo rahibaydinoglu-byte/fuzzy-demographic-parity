@@ -1,4 +1,4 @@
-"""Synthetic study of disparity displacement (revision, R1.2 / R3.5).
+"""Synthetic study of disparity displacement (Theorem 2).
 
 Data: x = (z1, z2, z3) ~ N(0, I); y | x ~ Bernoulli(eta(x)), eta(x) = sigmoid(b0 + b1 z1 + b2 z2 + b3 z3), so the Bayes
 score eta is known exactly. A latent age a = 40 + 10 (rho z1 + sqrt(1-rho^2) e) is NOT an input; the protected group is

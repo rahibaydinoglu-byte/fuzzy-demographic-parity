@@ -16,7 +16,7 @@ def f3(x): return str(Decimal(str(round(float(x), 6))).quantize(Decimal('0.001')
 def fp(p): return '<0.001' if p < 0.001 else f'{p:.3f}'
 def sgn(x, k=4): return f'{x:+.{k}f}'
 
-# ---------------- dataset-level statistics (R3.7, R1.4)
+# ---------------- dataset-level statistics
 NAMES = {'Reweighing': 'Reweighing', 'ExpGrad': 'Exp. Gradient', 'ThreshOpt': 'Threshold Opt.', 'AdvDebias': 'Adv. debiasing',
          'DNN+FDP': 'DNN+FDP', 'ZadehNet0': 'ZadehNet-0'}
 a = pd.read_csv(f'{T}/rev_stats_datasetlevel_all_splits.csv'); vf = pd.read_csv(f'{T}/rev3_hv_valfront_stats.csv').set_index('vs')
@@ -30,7 +30,7 @@ for vs in ['DNN+FDP', 'ZadehNet0', 'ThreshOpt', 'ExpGrad', 'AdvDebias', 'Reweigh
                 f'{sgn(c.mean_diff)} [{c.ci90_lo:+.4f}, {c.ci90_hi:+.4f}] | {fp(c.wilcoxon_p_holm)} |')
 w('stats', '\n'.join(rows))
 
-# ---------------- continuous-attribute penalties (R1.1)
+# ---------------- continuous-attribute penalties
 sel = pd.read_csv(f'{T}/rev_cov_selected.csv')
 f = pd.concat([pd.read_csv(x) for x in glob.glob(f'{R}/fdpage_*.csv')]); c = pd.concat([pd.read_csv(x) for x in glob.glob(f'{R}/cov_*_*.csv')])
 d = pd.concat([f, c]);
@@ -72,7 +72,7 @@ rows.append('| Unconstrained DNN | — | ' + f'{u.te_acc.mean()["Bank"]:.3f} / {
             ' | — | — | ' + f'{u.te_acc.mean()["German"]:.3f} / {u.te_fdp.mean()["German"]:.3f} / {u.te_cov_age.apply(lambda x: x.abs().mean())["German"]:.3f}' + ' | — |')
 w('continuous', '\n'.join(rows))
 
-# ---------------- synthetic study (R1.2, R3.5)
+# ---------------- synthetic study
 t = pd.read_csv(f'{T}/rev_synth_retained_vs_eps.csv'); t = t[t.antecedents.isin(['train', 'fixed']) & (t.L != 3)]   # centres-frozen and L = 3 rows: Table synthgap
 y = pd.concat([pd.read_csv(x).assign(scenario='linear') for x in glob.glob(f'{R}/synth_[0-9]*.csv')] +
               [pd.read_csv(x).assign(scenario='nonlinear') for x in glob.glob(f'{R}/synth2_*.csv')])
@@ -115,9 +115,9 @@ for (pen, lam), g in sorted(au.groupby(['pen', 'lam']), key=lambda t: (t[0][0] =
     rows.append(f'| {lab} | Σ all 16 rules (Σ abs. shares) | | | | {g.total.iloc[0]:+.4f} ({g.share.abs().sum():.3f}; direct: {g.direct.iloc[0]:+.4f}) |')
 w('audit', '\n'.join(rows))
 
-# ---------------- proxy removal (R1.3)
+# ---------------- proxy removal
 n = pd.read_csv(glob.glob(f'{R}/noproxy_0-*.csv')[0])
-n3 = pd.read_csv(glob.glob(f'{R}/noproxy3_*.csv')[0]); sdmax = []
+n3 = pd.read_csv(glob.glob(f'{R}/noproxy3val_*.csv')[0]); sdmax = []   # gap-carrying rules selected on validation data
 rows = ['| **Inputs** | **Model** | **Accuracy** | **FDP** | $\\mathcal R$ / $\\mathcal W$ | **Sex AUC of firing: top-4 / other rules** | **Sex AUC of features: top-4 rules / all** |', '|---|---|---|---|---|---|---|']
 def auc(v, fair, lam):
     g3 = n3[(n3.variant == v) & (n3.fair == fair) & (n3.lam == lam)]
@@ -143,7 +143,7 @@ for v in n.variant.unique():
     tally[f'{v}|retained'] = [float((x1 / x0).mean()), float(stats.wilcoxon(x0 - x1).pvalue)]
 json.dump(tally, open(f'{OUT}/proxy_tally.json', 'w'), indent=1)
 
-# ---------------- membership specification (R3.4)
+# ---------------- membership specification
 rp = pd.concat([pd.read_csv(x) for x in glob.glob(f'{R}/ramp_*.csv')])
 specs = ['crisp<=25', 'ramp25-30', 'ramp25-35', 'ramp25-45']; sn = {'crisp<=25': 'crisp ≤25', 'ramp25-30': '25–30', 'ramp25-35': '25–35', 'ramp25-45': '25–45', 'none': 'none (λ=0)'}
 rows = ['| **Dataset** | **Model** | **Trained against** | **Accuracy** | ' + ' | '.join(f'**gap: {sn[s]}**' for s in specs) + ' |', '|---|---|---|---|' + '---|' * len(specs)]
@@ -154,7 +154,7 @@ for ds in ['Bank', 'German']:
             rows.append(f'| {ds} ({g.seed.nunique()} splits) | {mdl} | {sn[ts]} | {g.acc.mean():.3f} | ' + ' | '.join(f'{g[f"gap_{s}"].mean():.3f}' for s in specs) + ' |')
 w('ramp', '\n'.join(rows))
 
-# ---------------- compactness and attribution fidelity (R3.3, R3.6)
+# ---------------- compactness and attribution fidelity
 it = pd.concat([pd.read_csv(x) for x in glob.glob(f'{R}/interp4_*.csv')]); it['dgap'] = (it.gap_compact - it.gap_full).abs(); it['crit'] = 'scaled'
 sl = pd.read_csv(f'{T}/selected_per_seed.csv')
 d_enc = {'German': 60, 'Student': 54, 'COMPAS': 9, 'Default': 31, 'Bank': 49, 'Adult': 86, 'Diabetes': 221, 'CensusKDD': 469}
@@ -240,7 +240,7 @@ if os.path.exists(f'{T}/r4_interp.csv'):
         rows.append(f'| {DSN.get(ds, ds)} | ' + ' | '.join(c) + ' |')
     w('interp', '\n'.join(rows))
 
-# ---------------- scaling (three decimals; fixes the R1.5 inconsistency)
+# ---------------- scaling (three decimals)
 sc = pd.read_csv(f'{R}/scaling.csv'); s = sc[sc.exp == 'n'].pivot(index='n', columns='model', values='epoch_time')
 rows = ['| $n$ | **DNN** | **ZadehNet L=16** | **ZadehNet L=64** |', '|---|---|---|---|']
 for nn, r in s.iterrows(): rows.append(f'| {nn:,} | {r["DNN"]:.3f} | {r["ZadehNet L=16"]:.3f} | {r["ZadehNet L=64"]:.3f} |')

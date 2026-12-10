@@ -1,4 +1,4 @@
-"""Centring-free compensation (second review, item A1). The rule shares s_l(c) = (m_l^G - m_l^N)(rbar_l - c) + mbar_l (r_l^G - r_l^N)
+"""Centring-free compensation. The rule shares s_l(c) = (m_l^G - m_l^N)(rbar_l - c) + mbar_l (r_l^G - r_l^N)
 sum to the gap for every constant c, but individually depend on c. Section 4.4 uses c = E[f]; here we also report
 C_min = min_c sum_l |s_l(c)| - |Delta|, which does not depend on any convention (the minimum of a convex piecewise-linear
 function, attained at a breakpoint). FairTSK with the total and the share penalty, lambda in {3, 10, 30}, retrained exactly as

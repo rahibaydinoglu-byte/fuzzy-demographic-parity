@@ -1,9 +1,9 @@
-"""Revision statistics (R3.7, R1.4).
-R3.7: (a) dataset-level tests (one value per dataset = mean over splits), which removes the dependence between
+"""Dataset-level statistics.
+(1) (a) dataset-level tests (one value per dataset = mean over splits), which removes the dependence between
       overlapping random splits from the across-dataset inference; (b) per-dataset Nadeau-Bengio corrected 90% CIs;
       (c) equivalence: the smallest margin delta for which a TOST at alpha=0.05 declares ZadehNet and DNN+FDP equivalent
       (= max |bound| of the 90% CI), reported instead of an arbitrary pre-chosen margin.
-R1.4: every test repeated with split 0 (the pilot split) removed."""
+(2) every test repeated with split 0 (the pilot split) removed."""
 import os, json, numpy as np, pandas as pd
 from scipy import stats
 T = os.path.join(os.path.dirname(__file__), '..', 'results', 'tables')

@@ -4,7 +4,7 @@ Code and complete per-split results for the article
 
 > R. Imamguluyev, N. Abbasov, M. Abbasova, *Disparity displacement: when within-component fairness constraints fail in Takagi–Sugeno–Kang and mixture-of-experts classifiers* (submitted).
 
-The model called **FairTSK** in the article is the class `ZadehNet` in the code. Version 1.1 added the experiments of the revised article; version 1.2 adds five recent in-processing baselines and a grid-extension sensitivity analysis (scripts listed below).
+The model called **FairTSK** in the article is the class `ZadehNet` in the code. Versions 1.1–1.3 add the experiments of the current article: recent in-processing baselines, a grid-extension sensitivity analysis, the share and split-share penalties and mixture-of-experts controls (scripts listed below).
 
 The repository contains:
 
@@ -55,7 +55,7 @@ python code/check_theory.py
 
 Seeds 0–9 fix splits, initialisation and mini-batch order. Runs used one CPU thread each (`torch.set_num_threads(1)`). Small floating-point differences across platforms and library versions are possible.
 
-## Experiments of the revised article (v1.1–v1.3)
+## Experiments of the article (v1.1–v1.3)
 
 All tables of the article and of Online Resource 1 are generated from result files by `code/tables_v3.py` and then `code/tables_v4.py` (no number is typed by hand); figures by `code/figs_v4.py`. The manuscript is assembled from `paper_v4/q*.md` and `paper_v4/s_supp.md` by `paper_v4/assemble_v4.py` and typeset with the Springer Nature LaTeX template by `paper_v4/build_latex.py TEMPLATE_DIR`.
 
@@ -71,7 +71,7 @@ code/round5.py           score/decision correlation, HV reference sensitivity, a
 code/round6.py           log-loss and consequent norms of first-order, rule-local and zero-order models; Oaxaca-Blinder reference weights
 code/egb.py              Exponentiated Gradient with a LightGBM base learner
 code/round7.py           Adult with the fuzzy group young (dataset AdultAge in data.py; run first: python code/run.py AdultAge 0 ... 9)
-code/stats_revision.py, stats_round3.py, analysis_round4.py, analyze_revision.py   statistics of the revision
+code/stats_revision.py, stats_round3.py, analysis_round4.py, analyze_revision.py   dataset-level statistics and their sensitivity analyses
 code/check_theory2.py    numerical check of Lemma 1, Proposition 3 and Corollary 2
 code/recent.py           five recent in-processing penalties on the DNN backbone: fairret l1 / KL (soft group mu), GDP, DiffDP, HSIC (Section 6.1, Table 4)
 code/extend.py           pre-declared symmetric grid extension (validation only) for every family with a trade-off parameter; --old for Exp. Gradient and adversarial debiasing (Table S14)
@@ -87,6 +87,10 @@ code/egb_table.py        per-split summary of Exp. Gradient with LightGBM (resul
 code/shift_test.py       paired Nadeau-Bengio tests of the displacement across splits
 code/synth_rho.py, plain_table.py   synthetic rho table; plain protocol on real data
 code/r8_cmin.py          centring-free compensation C_min (Adult, Adult-young; `python code/r8_cmin.py table`)
+code/round9.py           split-share penalty (routing and within-component shares penalised separately); `--split-only` trains only those models
+code/r9_tables.py        Table 9, Fig. 4 and the supplementary tables on total, share and split-share penalties
+code/fnlwgt_check.py     Adult without the sampling weight fnlwgt (robustness)
+code/rev3.py noproxy3val proxy analysis with the gap-carrying rules selected on validation data
 code/layout_v5.py        rearranges the wide tables (stats, recent, recent_val, share) to fit the page; run last
 ```
 

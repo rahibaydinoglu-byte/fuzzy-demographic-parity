@@ -1,4 +1,4 @@
-"""Analysis of review-round-4 experiments. Prints summaries and writes results/tables/r4_*.csv."""
+"""Analysis of the robustness experiments. Prints summaries and writes results/tables/r4_*.csv."""
 import os, glob, json, itertools, numpy as np, pandas as pd
 from scipy import stats
 R = os.path.join(os.path.dirname(__file__), '..', 'results'); T = f'{R}/tables'

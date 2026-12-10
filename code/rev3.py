@@ -1,4 +1,4 @@
-"""Revision round 3 (external review).
+"""Additional analyses: compaction, attribution stability, rule audit, proxy removal and a mixture-of-experts control.
   interp4 DATASET SEEDS : compact rule bases as interp3 (ranking by variance-scaled precision), but per-rule shares are
                           CENTRED: routing share (m_G - m_N)(rbar_l - c) with c = E[yhat] (pooled mean score), which is
                           invariant to adding a constant to every rule output; the total gap is unchanged.
@@ -60,6 +60,7 @@ def interp4(name, seeds):
         print('interp4', name, seed, flush=True)
     pd.DataFrame(rows).to_csv(fn, index=False)
 
+SELECT_ON_VAL = False
 def noproxy3(seeds):
     X, y, s, mu, z, groups, meta = LOADERS['Adult']()
     rows = []
@@ -75,7 +76,10 @@ def noproxy3(seeds):
                 train_torch(m, Xtr, ytr, mutr, Xva, yva, muva, lam_f=lam, fair=fair, lam_g=0.01, lam_a=1e-2, lr=1e-2, batch=1024, seed=seed)
                 with torch.no_grad(): p, W, G = m(torch.as_tensor(Xte), return_parts=True)
                 r, w, c, R, Wt = centred_shares(mt, W, G); Wn = W.numpy()
-                top = np.argsort(-np.abs(c))[:4]
+                if SELECT_ON_VAL:   # select the gap-carrying rules on validation data, evaluate their association with sex on test data
+                    with torch.no_grad(): _, Wv, Gv = m(torch.as_tensor(Xva), return_parts=True)
+                    cv = centred_shares(torch.as_tensor(muva, dtype=torch.float32), Wv, Gv)[2]; top = np.argsort(-np.abs(cv))[:4]
+                else: top = np.argsort(-np.abs(c))[:4]
                 rule_auc = [abs(roc_auc_score(ste, Wn[:, l]) - 0.5) + 0.5 for l in range(m.L)]
                 Ps = prec_scaled(m, Xtr); topf = sorted({int(j) for l in top for j in np.argsort(-Ps[l])[:3]})
                 rows.append(dict(variant=variant, seed=seed, fair=fair, lam=lam, te_fdp=metrics(p.numpy(), yte, ste, mute, 'te_')['te_fdp'],
@@ -85,7 +89,7 @@ def noproxy3(seeds):
                                  top_features=json.dumps([cols[j] for j in topf]),
                                  top_feat_aucs=json.dumps([round(float(feat_auc[j]), 3) for j in topf])))
             print('noproxy3', variant, seed, flush=True)
-    pd.DataFrame(rows).to_csv(f'{OUT}/noproxy3_' + '-'.join(map(str, seeds)) + '.csv', index=False)
+    pd.DataFrame(rows).to_csv(f'{OUT}/noproxy3' + ('val' if SELECT_ON_VAL else '') + '_' + '-'.join(map(str, seeds)) + '.csv', index=False)
 
 class MoE(nn.Module):
     """Mixture of experts with a linear softmax gate: wbar = softmax(Vx + e), g_l = sigmoid(a_l.x + b_l)."""
@@ -151,4 +155,6 @@ if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'interp4': interp4(sys.argv[2], [int(a) for a in sys.argv[3:]])
     elif cmd == 'noproxy3': noproxy3([int(a) for a in sys.argv[2:]])
+    elif cmd == 'noproxy3val':   # gap-carrying rules selected on validation data
+        SELECT_ON_VAL = True; noproxy3([int(a) for a in sys.argv[2:]])
     elif cmd == 'moe': moe(sys.argv[2], [int(a) for a in sys.argv[3:]])

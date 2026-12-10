@@ -1,4 +1,4 @@
-"""Round 6 (fifth external review). Adult and COMPAS, 10 splits; first-order FairTSK without penalty and with the
+"""Adult and COMPAS, 10 splits; first-order FairTSK without penalty and with the
 rule-local penalty (lambda = 100), and zero-order FairTSK-0 without penalty (standard protocol of run.py).
 Reports (i) test log-loss and accuracy of the zero- and first-order models (a necessary sign that eps_0 is small);
 (ii) the mean consequent norm ||a_l||_2 (weighted by rule usage) with and without the rule-local penalty;

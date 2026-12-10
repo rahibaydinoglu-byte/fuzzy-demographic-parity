@@ -1,5 +1,5 @@
 """Plain protocol on real data (log-loss and rule-local penalty only, 100 epochs, last iterate; align.py, 10 splits):
-review item B4. Writes paper_v4/tables/plainreal.md."""
+Writes paper_v4/tables/plainreal.md."""
 import os, re, pandas as pd
 R = os.path.join(os.path.dirname(__file__), '..', 'results'); OUT = os.path.join(os.path.dirname(__file__), '..', 'paper_v4', 'tables')
 rows = ['| **Dataset** | **Penalty** | $\\mathcal R$ | $\\mathcal W$ | **score-level gap** | **FDP (decisions)** | **Accuracy** |', '|---|---|---|---|---|---|---|']

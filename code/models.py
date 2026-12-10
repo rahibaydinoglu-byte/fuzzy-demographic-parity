@@ -14,6 +14,14 @@ def share_penalty(mu, W, G, p):
     s = (mG - mN) * ((rG + rN) / 2 - p.mean()) + (mG + mN) / 2 * (rG - rN)
     return s.abs().sum() ** 2
 
+def split_penalty(mu, W, G, p):
+    """Split-share penalty: (sum_l |rho_l| + sum_l |omega_l|)^2 with the routing shares rho_l = (m_l^G - m_l^N)(rbar_l - c)
+    and the within shares omega_l = mbar_l (r_l^G - r_l^N), c = mean score. Unlike the share penalty, a routing share
+    cannot be cancelled by a within share of the same rule; it bounds |R|, |W|, every rho_l, every omega_l and the gap."""
+    _, _, mG, mN, rG, rN = rule_terms(mu, W, G)
+    rho = (mG - mN) * ((rG + rN) / 2 - p.mean()); om = (mG + mN) / 2 * (rG - rN)
+    return (rho.abs().sum() + om.abs().sum()) ** 2
+
 def rule_terms(mu, W, G):
     """Theorem 1 quantities on a sample. W: (n,L) normalised firing, G: (n,L) rule outputs. Returns
     routing (L,), within (L,), m_G, m_N, r_G, r_N."""
@@ -103,7 +111,7 @@ class AdvMLP(nn.Module):
 # ---------------------------------------------------------------- training
 def train_torch(model, Xtr, ytr, mutr, Xva, yva, muva, lam_f=0.0, fair='total', lam_b=0.1, lam_a=1e-3, lam_g=1e-3,
                 lr=1e-2, epochs=100, batch=512, patience=10, seed=0, wd=0.0, verbose=False, early_stop=True):
-    """fair in {'total','rule','share'}: total penalises Delta^2 (Prop. 2); rule penalises sum_l mbar_l (r_l^G - r_l^N)^2,
+    """fair in {'total','rule','share','split'}: total penalises Delta^2 (Prop. 2); rule penalises sum_l mbar_l (r_l^G - r_l^N)^2,
     an upper bound on the squared within-rule term of Theorem 1 (Jensen); share penalises (sum_l |s_l|)^2 (Prop. 4)."""
     torch.manual_seed(seed); np.random.seed(seed)
     Xtr, ytr, mutr = map(lambda a: torch.as_tensor(a, dtype=torch.float32), (Xtr, ytr, mutr))
@@ -122,6 +130,8 @@ def train_torch(model, Xtr, ytr, mutr, Xva, yva, muva, lam_f=0.0, fair='total', 
                 loss = loss + lam_f * fdp_cov(mu, p) ** 2
             elif fair == 'share':
                 loss = loss + lam_f * share_penalty(mu, W, G, p)
+            elif fair == 'split':
+                loss = loss + lam_f * split_penalty(mu, W, G, p)
             else:
                 _, _, mG, mN, rG, rN = rule_terms(mu, W, G)
                 loss = loss + lam_f * (((mG + mN) / 2) * (rG - rN) ** 2).sum()

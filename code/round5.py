@@ -1,4 +1,4 @@
-"""Review round 5 (third external review): cheap re-analyses of existing results, plus one small experiment.
+"""Score/decision correlation, HV reference sensitivity and age-axis analysis.
   python round5.py stats   : (i) per-dataset correlation of |score-level gap| and decision-level FDP over TSK models;
                              (ii) HV reference-point sensitivity (FDP_ref in {0.1, 0.2, 0.3}) and dataset-level tests
                                   with and without Diabetes; (iii) Nadeau-Bengio corrected tests for the Adult proxy

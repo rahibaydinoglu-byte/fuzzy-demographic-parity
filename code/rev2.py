@@ -1,10 +1,10 @@
 """Revision experiments, batch 2.
-  interp2  DATASET SEEDS : R3.3 + R3.6. Compact rule bases by top-k antecedents per rule, ranked either by the gate
-                           gamma (as in the original paper; not identifiable, see R3.3) or by the identifiable effective
+  interp2  DATASET SEEDS : Compact rule bases by top-k antecedents per rule, ranked either by the gate
+                           gamma (as in the original paper; not identifiable) or by the identifiable effective
                            precision P_lj = gamma_lj / (2 s_lj^2). Reports prediction fidelity AND attribution fidelity
                            (routing/within totals and per-rule contributions of Theorem 1 before vs after pruning).
-  noproxy  SEEDS         : R1.3. Adult without marital status and relationship.
-  fdpage   DATASET SEEDS : R1.1. DNN+FDP re-run storing the residual linear age dependence of test decisions.
+  noproxy  SEEDS         : Adult without marital status and relationship.
+  fdpage   DATASET SEEDS : DNN+FDP re-run storing the residual linear age dependence of test decisions.
 """
 import sys, os, json, numpy as np, pandas as pd, torch
 from scipy.stats import spearmanr
@@ -118,7 +118,7 @@ if __name__ == '__main__':
     elif cmd == 'fdpage': fdpage(sys.argv[2], [int(a) for a in sys.argv[3:]])
 
 def ramp(name, seeds):
-    """R3.4: sensitivity to the membership specification. Train DNN+FDP and ZadehNet (lam=10) against ramps
+    """sensitivity to the membership specification. Train DNN+FDP and ZadehNet (lam=10) against ramps
     young_(25,b) with b in {30, 35, 45} (and the crisp core age<=25), then evaluate every model's decisions against
     every ramp. Diagonal = gap on the group the model was trained for; off-diagonal = gap under a different spec."""
     from data import young
@@ -151,7 +151,7 @@ if __name__ == '__main__' and sys.argv[1] == 'ramp':
     ramp(sys.argv[2], [int(a) for a in sys.argv[3:]])
 
 def audit2(name='Adult', seed=0, lams=(0, 10), fair='total', tag=''):
-    """R3.3-consistent rule audit: antecedents ranked by variance-scaled effective precision P_lj*Var(x_j)
+    """Rule audit: antecedents ranked by variance-scaled effective precision P_lj*Var(x_j)
     (identifiable), not by the gate. Zero-order model as in the paper (pure routing, Corollary 3)."""
     X, y, s, mu, z, groups, meta = LOADERS[name]()
     sp, cols = split_and_encode(X, y, s, mu, groups, seed)

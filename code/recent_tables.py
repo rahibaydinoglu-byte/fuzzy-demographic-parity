@@ -104,7 +104,7 @@ if __name__ == '__main__':
             a, p, fe = OP.loc[(d, f)]; cells.append(f"{r3(a)} / {r3(p)}" + ('' if fe == 1 else f" ({int(round(fe * 10 if d not in ('Diabetes', 'CensusKDD') else fe * 5))}/{10 if d not in ('Diabetes', 'CensusKDD') else 5})"))
         out.append(f"| {NAME[f]} | " + ' | '.join(cells) + ' |')
     w('recent_op', '\n'.join(out))
-    # supplement: HV of the validation-selected front (review item A10)
+    # supplement: HV of the validation-selected front
     Dv, Av, pwv, pav, frv, rkv = compare(F0, fams, 'hvv'); Sv = F0.groupby(['ds', 'family']).hvv.mean()
     out = [hdr.replace('**Adult, *young***', '**Adult, *young***'), '|---|' + '---|' * (len(DS) + 4)]
     bestv = {d: max(float(r3(Sv.loc[(d, f)])) for f in fams) for d in DS + ['AdultAge']}

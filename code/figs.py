@@ -16,7 +16,7 @@ def pareto_fig():
     fams = [('ZadehNet', ['ZadehNet-noFair', 'ZadehNet'], C[0], 'o'), ('ZadehNet-0', ['ZadehNet0-noFair', 'ZadehNet0'], C[2], 's'),
             ('DNN+FDP', ['DNN', 'DNN+FDP'], C[1], '^'), ('AdvDebias', ['AdvDebias'], C[6], 'v'), ('ExpGrad', ['ExpGrad'], C[3], 'D')]
     singles = [('LightGBM', C[7], 'X'), ('Reweighing', C[4], 'P'), ('ThreshOpt', C[5], '*')]
-    fig, axes = plt.subplots(2, 4, figsize=(7.2, 3.9))
+    fig, axes = plt.subplots(4, 2, figsize=(5.2, 7.6))   # drawn at the text width, so the fonts stay legible
     for ax, ds in zip(axes.ravel(), DATASETS):
         g = df[df.dataset == ds]
         for name, members, col, mk in fams:
@@ -30,13 +30,13 @@ def pareto_fig():
         for name, col, mk in singles:
             m = g[g.method == name][['te_acc', 'te_fdp']].mean()
             ax.scatter(m.te_fdp, m.te_acc, s=22, color=col, marker=mk, label=name, zorder=5, edgecolors='white', linewidths=0.5)
-        ax.set_title(LABEL.get(ds, ds), fontsize=8.5, color=INK)
-        ax.tick_params(labelsize=7)
-    for ax in axes[1]: ax.set_xlabel('Test FDP (lower is fairer)')
+        ax.set_title(LABEL.get(ds, ds), fontsize=9, color=INK)
+        ax.tick_params(labelsize=7.5)
+    for ax in axes[-1]: ax.set_xlabel('Test FDP (lower is fairer)')
     for ax in axes[:, 0]: ax.set_ylabel('Test accuracy')
     h, l = axes[0, 0].get_legend_handles_labels()
-    fig.legend(h, l, loc='lower center', ncol=8, fontsize=7, bbox_to_anchor=(0.5, -0.04), handletextpad=0.3, columnspacing=0.9)
-    fig.tight_layout(rect=(0, 0.04, 1, 1)); fig.savefig(f'{F}/fig_pareto.png'); fig.savefig(f'{F}/fig_pareto.pdf'); plt.close(fig)
+    fig.legend(h, l, loc='lower center', ncol=4, fontsize=8, bbox_to_anchor=(0.5, 0.0), handletextpad=0.3, columnspacing=0.9)
+    fig.tight_layout(rect=(0, 0.06, 1, 1)); fig.savefig(f'{F}/fig_pareto.png'); fig.savefig(f'{F}/fig_pareto.pdf'); plt.close(fig)
 
 def threshold_fig():
     files = sorted(glob.glob(f'{R}/threshold_*.csv'))

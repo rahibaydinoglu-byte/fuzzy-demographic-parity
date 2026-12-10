@@ -1,4 +1,4 @@
-"""Theory-implementation alignment for Theorem 2 (review round 4, Critical 1).
+"""Theory-implementation alignment for Theorem 2.
   synth SCEN SEED...  : synthetic data (rho = 0.6, trainable antecedents, L in {2,4,8,16}). For two training protocols,
                         'regularised' (objective (3) of the article with early stopping, as in all experiments) and 'plain'
                         (log-loss + rule-local penalty only, fixed 100 epochs, last iterate), train the rule-local model

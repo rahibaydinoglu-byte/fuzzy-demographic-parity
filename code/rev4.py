@@ -1,4 +1,4 @@
-"""Review round 4.
+"""Calibration, bootstrap variability and a mixture-of-experts control.
   calboot DATASET SEED... : ZadehNet (lam_f in {0,10}, total; and rule-local lam 100) and DNN (lam_f in {0,10}).
       (i) calibration on test data: expected calibration error (15 equal-width bins) and Brier score, overall and per group
           (crisp group s); (ii) for ZadehNet, test-set bootstrap (B = 1000) percentile intervals of the score-level gap,

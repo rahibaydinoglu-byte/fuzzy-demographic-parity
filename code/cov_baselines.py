@@ -1,4 +1,4 @@
-"""Revision (R1.1): continuous-attribute dependence penalties vs fuzzy demographic parity on the age datasets.
+"""continuous-attribute dependence penalties vs fuzzy demographic parity on the age datasets.
 
 Same DNN, optimiser, splits, early stopping and operating-point protocol as run.py; only the fairness penalty differs:
   DNN+Cov(age)   lam * Cov(age_std, p)^2                    linear dependence on raw age (continuous-attribute proxy)

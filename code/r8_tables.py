@@ -96,16 +96,17 @@ CL = pd.DataFrame(out); CL.to_csv(f'{T}/r8_comp_bylam.csv', index=False); print(
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 FIG = os.path.join(os.path.dirname(__file__), '..', 'paper_v4', 'figures')
 sel = ['Adult', 'AdultAge', 'COMPAS', 'Default']
-fig, axs = plt.subplots(1, 4, figsize=(11, 2.8), sharex=True)
-for ax, d in zip(axs, sel):
+fig, axs = plt.subplots(2, 2, figsize=(5.2, 4.6), sharex=True)   # drawn at the text width
+for ax, d in zip(axs.ravel(), sel):
     g = CL[CL.ds == d]
     ax.plot(g.lam, g.C_tot, 'o-', color='C3', label='compensation $C$, total penalty')
     ax.plot(g.lam, g.C_sh, 's-', color='C0', label='compensation $C$, share penalty')
     ax.plot(g.lam, g.gap_tot, ':', color='C3', label='|score-level gap|, total')
     ax.plot(g.lam, g.gap_sh, ':', color='C0', label='|score-level gap|, share')
     ax.set_xscale('log'); ax.set_title(DSN.get(d, d).replace('*', '')); ax.set_xlabel('λ'); ax.grid(alpha=.3)
-axs[0].set_ylabel('test, mean over splits'); axs[0].legend(fontsize=6.5, loc='upper right')
-fig.tight_layout(); fig.savefig(f'{FIG}/fig_compensation.png', dpi=200); fig.savefig(f'{FIG}/fig_compensation.pdf')
+axs[0, 0].set_ylabel('test, mean over splits'); axs[1, 0].set_ylabel('test, mean over splits')
+h_, l_ = axs[0, 0].get_legend_handles_labels(); fig.legend(h_, l_, loc='lower center', ncol=2, fontsize=8, bbox_to_anchor=(0.5, 0.0))
+fig.tight_layout(rect=(0, 0.1, 1, 1)); fig.savefig(f'{FIG}/fig_compensation.png', dpi=200); fig.savefig(f'{FIG}/fig_compensation.pdf')
 out = ['| **Dataset** | **λ** | **C: total / share** ($p$) | **abs. score-level gap: total / share** | **accuracy: total / share** ($p$) | **FDP: total / share** ($p$) |', '|---|---|---|---|---|---|']
 for _, r in CL.iterrows():
     out.append(f'| {DSN.get(r.ds, r.ds)} | {int(r.lam)} | {r3(r.C_tot)} / {r3(r.C_sh)} ({pf(r.p_C)}) | {r3(r.gap_tot)} / {r3(r.gap_sh)} | {r3(r.acc_tot)} / {r3(r.acc_sh)} ({pf(r.p_acc)}) | {r3(r.fdp_tot)} / {r3(r.fdp_sh)} ({pf(r.p_fdp)}) |')

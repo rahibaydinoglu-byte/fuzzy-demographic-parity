@@ -1,4 +1,4 @@
-"""Page layout of the wide tables (review item A9): transposes or splits generated markdown tables so that they fit the
+"""Page layout of the wide tables: transposes or splits generated markdown tables so that they fit the
 text width of the Springer template. Run after tables_v3.py, tables_v4.py, recent_tables.py and r8_tables.py.
 Reads paper_v4/tables/{stats,recent,recent_val,share}.md and writes {stats_t,recent_t,recent_val_t,share_t}.md.
 No number is changed; cells are only rearranged."""

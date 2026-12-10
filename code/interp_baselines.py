@@ -1,4 +1,4 @@
-"""Interpretable fairness-aware baselines (review round 4, Major 4).
+"""Interpretable fairness-aware baselines.
   FairTree : fair decision tree with the strong-demographic-parity splitting criterion of Barata et al. (2024),
              package fair-trees; theta in THETAS (0 = accuracy only), max_depth in DEPTHS.
   FairCORELS: fair rule lists of Aivodji et al. (2021), epsilon-constraint mode for statistical parity,

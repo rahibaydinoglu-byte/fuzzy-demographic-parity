@@ -1,4 +1,4 @@
-"""Synthetic study, linear scenario: retained score gap for rho in {0.3, 0.6, 0.9} (review item B14). rho = 0 is
+"""Synthetic study, linear scenario: retained score gap for rho in {0.3, 0.6, 0.9}. rho = 0 is
 omitted because the unconstrained gap is then about zero and the ratio undefined. Writes paper_v4/tables/synthrho.md."""
 import os, glob, numpy as np, pandas as pd
 R = os.path.join(os.path.dirname(__file__), '..', 'results'); OUT = os.path.join(os.path.dirname(__file__), '..', 'paper_v4', 'tables')
