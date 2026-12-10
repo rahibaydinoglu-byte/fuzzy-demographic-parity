@@ -60,7 +60,7 @@ def stats_main():
     print(o.pivot_table(index=['fdp_ref', 'without_diabetes'], columns='vs', values='p_holm').round(3).to_string())
     print(o.groupby(['fdp_ref', 'without_diabetes'])[['friedman_p', 'rank_zadehnet', 'rank_dnnfdp']].first().round(3).to_string())
     # (iii) NB tests for the Adult proxy experiment (n_test / n_train = 0.2 / 0.6)
-    n1 = pd.read_csv(glob.glob(f'{R}/noproxy_0-*.csv')[0]); n3 = pd.read_csv(glob.glob(f'{R}/noproxy3_*.csv')[0]); res = []
+    n1 = pd.read_csv(glob.glob(f'{R}/noproxy_0-*.csv')[0]); n3 = pd.read_csv(glob.glob(f'{R}/noproxy3val_*.csv')[0]); res = []   # rules selected on validation data
     for v in n1.variant.unique():
         x0 = n1[(n1.variant == v) & (n1.fair == 'total') & (n1.lam == 0)].set_index('seed').te_fdp
         x1 = n1[(n1.variant == v) & (n1.fair == 'rule') & (n1.lam == 100)].set_index('seed').te_fdp.reindex(x0.index)

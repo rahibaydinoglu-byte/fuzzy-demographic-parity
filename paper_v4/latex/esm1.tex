@@ -22,8 +22,6 @@ Section, equation, proposition and table numbers without the prefix S refer to t
 \clearpage
 \section{Hyperparameters and protocol details}\label{hyperparameters-and-protocol-details}}
 
-\needspace{24\baselineskip}
-
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{89.9pt}>{\raggedright\arraybackslash}p{150.7pt}>{\raggedright\arraybackslash}p{113.3pt}@{}}
 \caption{Hyperparameters and their origin. ``A priori'': fixed before any experiment. ``Pilot'': chosen in pilot runs on split 0 of Adult and German for rule sparsity and training stability. ``Validation'': selected per split on validation data. Grids: Exponentiated Gradient \(\epsilon \in \{0.01,0.02,0.05,0.1\}\); adversarial debiasing \(\alpha \in \{0.3,1,3\}\); DNN+FDP, FairTSK and FairTSK-0 \(\lambda_f \in \{0,1,3,10,30,100\}\); FairTSK-rule \(\lambda \in \{3,30,100\}\); covariance and HGR penalties \(\lambda \in \{1,3,10,30,100,300\}\) (\(\{0.3,\dots,100\}\) for HGR); fair tree \(\theta \in \{0,0.1,0.2,0.3,0.5,0.7,0.9\}\), depth 4 or 6; FairCORELS maximum training unfairness \(\{0.01,0.02,0.05,0.1\}\) and unconstrained, rules of one condition, minimum support 0.01, \(c = 10^{-3}\), search budget \(2 \times 10^5\) nodes, numeric inputs binarised at training quintiles. Recent penalties on the DNN (pilot: set on the validation data of split 0 to span unconstrained to constant predictions; seven values in half-decade steps, 1, 3, 10, \ldots): fairret \ensuremath{\ell}1 \(\lambda \in \{0.003,0.01,0.03,0.1,0.3,1,3\}\), fairret KL \(\{0.03,\dots,30\}\), GDP and DiffDP \(\{0.01,\dots,10\}\), HSIC \(\{0.3,\dots,300\}\) (Gaussian kernels \(\exp(-d^2)\) on the score and on \(\mu\), i.e.~bandwidth \(1/\sqrt 2\), as in the FFB implementation); GDP kernel bandwidth 0.5 s.d. of the standardised age (or group label).}\tabularnewline
 \toprule\noalign{}
@@ -618,8 +616,6 @@ DiffDP & 0.744 / 0.041 & 0.850 / 0.032 & 0.545 / 0.000 & 0.818 / 0.024 & 0.893 /
 HSIC & 0.743 / 0.036 & 0.849 / 0.034 & 0.609 / 0.092 (0/10) & 0.818 / 0.025 & 0.894 / 0.018 & 0.836 / 0.033 & 0.889 / 0.001 & 0.952 / 0.049 & 0.807 / 0.030 \\
 \end{longtable}\endgroup
 
-\needspace{23\baselineskip}
-
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{63.3pt}>{\raggedright\arraybackslash}p{42.0pt}>{\raggedright\arraybackslash}p{47.8pt}>{\raggedright\arraybackslash}p{34.8pt}>{\raggedright\arraybackslash}p{34.8pt}>{\raggedright\arraybackslash}p{32.1pt}>{\raggedright\arraybackslash}p{37.1pt}>{\raggedright\arraybackslash}p{32.1pt}@{}}
 \caption{Recent in-processing penalties: normalised hypervolume (9) of the \emph{validation-selected} front (configurations non-dominated on validation data, evaluated on test data; mean over splits; best per dataset in bold). Mean rank, \ensuremath{\Delta} HV (FairTSK minus method), wins and \(p_{Holm}\) as in Table 4 of the main article.}\tabularnewline
 \toprule\noalign{}
@@ -913,8 +909,6 @@ Student & 150 & 0.71 \\
 All & 1050 & 0.82 \\
 \end{longtable}\endgroup
 
-\needspace{26\baselineskip}
-
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{48.8pt}>{\raggedright\arraybackslash}p{13.0pt}>{\raggedright\arraybackslash}p{37.2pt}>{\raggedright\arraybackslash}p{67.4pt}>{\raggedright\arraybackslash}p{59.2pt}>{\raggedright\arraybackslash}p{59.2pt}@{}}
 \caption{Displacement across splits: change from the unconstrained FairTSK to FairTSK-rule (rule-local penalty (5)) on the same split, mean over splits (10; 5 for Diabetes and Census-KDD), with the paired Nadeau--Bengio corrected resampled \(t\)-test. Retained score gap: score-level gap of FairTSK-rule divided by that of the unconstrained model (not given where the unconstrained gap is below 0.005). \ensuremath{\Delta} abs. score-level gap: change of the absolute score-level gap (negative = smaller gap). No adjustment for multiplicity.}\tabularnewline
 \toprule\noalign{}
@@ -1196,8 +1190,6 @@ COMPAS & zero-order & 0.600 & 0.684 & --- & \ensuremath{-}0.117 / 0.000 & \ensur
 \hypertarget{alignment-of-theorem-2-with-training}{%
 \section{Alignment of Theorem 2 with training}\label{alignment-of-theorem-2-with-training}}
 
-\needspace{22\baselineskip}
-
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{39.5pt}>{\raggedright\arraybackslash}p{57.5pt}>{\raggedright\arraybackslash}p{13.0pt}>{\raggedright\arraybackslash}p{55.1pt}>{\raggedright\arraybackslash}p{46.4pt}>{\raggedright\arraybackslash}p{32.5pt}>{\raggedright\arraybackslash}p{55.1pt}@{}}
 \caption{Synthetic configurations with zero-order excess risk between the design points of Section 6.4 (\(\rho = 0.6\), mean \ensuremath{\pm} s.d. over 5 seeds, rule-local penalty \(\lambda = 100\)). Centres frozen: Gaussian centres fixed at their k-means++ initialisation, widths, feature gates and consequents trained; frozen: centres, widths and gates fixed. \(\hat\varepsilon_0\): excess risk of a zero-order rule base with the same \(L\) and antecedent mode; retained gap = \(\Delta_\lambda/\Delta_0\) at score level.}\tabularnewline
 \toprule\noalign{}
@@ -1290,8 +1282,6 @@ Nonlinear & frozen & 128 & 0.221 \ensuremath{\pm}~0.001 & 0.51 \ensuremath{\pm}~
 0.9 & fixed & 16 & \ensuremath{-}0.316 & 0.33 \ensuremath{\pm} 0.03 & --- & 0.0022 \\
 \end{longtable}\endgroup
 
-\needspace{26\baselineskip}
-
 \begingroup\fontsize{6}{7.2}\selectfont\setlength{\tabcolsep}{2pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{34.0pt}>{\raggedright\arraybackslash}p{8.0pt}>{\raggedright\arraybackslash}p{38.8pt}>{\raggedright\arraybackslash}p{39.9pt}>{\raggedright\arraybackslash}p{34.0pt}>{\raggedright\arraybackslash}p{22.1pt}>{\raggedright\arraybackslash}p{25.6pt}>{\raggedright\arraybackslash}p{46.0pt}>{\raggedright\arraybackslash}p{38.0pt}@{}}
 \caption{Synthetic data (\(\rho = 0.6\), trainable antecedents, rule-local penalty \(\lambda = 100\), mean over 5 seeds). ``Plain'': log-loss and rule-local penalty only, 100 epochs, last iterate; ``regularised'': objective (3) with early stopping. \(\Psi(f')\) and \(\delta\): regulariser value of the zero-order reference and optimisation gap of Corollary 3 (both in nats), with \(\Omega(f') = 0\) as Lemma 1(b) requires; certificate: the bound of Corollary 3 on \(|\Delta_G(\hat f) - \Delta_G(\eta)|\). The certificate is computed with \(\delta\) measured after training, so it cannot fail; the table is an accounting of how much of it the regulariser and the optimisation gap use. The largest ratio of deviation to certificate was 0.21.}\tabularnewline
 \toprule\noalign{}
@@ -1342,8 +1332,6 @@ nonlinear & 16 & regularised & 1.01 \ensuremath{\pm}~0.01 & 1.00 & 0.0060 & +0.0
 
 \hypertarget{compensation-under-the-total-share-and-split-share-penalties}{%
 \section{Compensation under the total, share and split-share penalties}\label{compensation-under-the-total-share-and-split-share-penalties}}
-
-\needspace{22\baselineskip}
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{51.2pt}>{\raggedright\arraybackslash}p{34.9pt}>{\raggedright\arraybackslash}p{8.6pt}>{\raggedright\arraybackslash}p{51.1pt}>{\raggedright\arraybackslash}p{32.5pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{27.9pt}>{\raggedright\arraybackslash}p{46.4pt}@{}}
 \caption{Compensation with the centring of Section 4.4 (\(c = \mathbb E[f]\)) and the convention-free \(C_{\min} = \min_c \sum_l |s_l(c)| - |\Delta_G|\), FairTSK on Adult (sex) and Adult with \emph{young}, \(\lambda \in \{3, 10, 30\}\) (test data, means over 10 splits; the models are those of Table S31, retrained with the same seeds, which reproduces their \(C\) to \(10^{-7}\)).}\tabularnewline
@@ -1513,8 +1501,6 @@ Census-KDD & 469 & 16.0 / 385.5 & 0.999 / 0.001 / 0.95 / 0.92 & 0.939 / 0.026 / 
 \end{longtable}\endgroup
 
 Compact rule bases keep the decisions of first-order models (mean fidelity 0.983) and the total gap (mean absolute change 0.004), but not the rule-level attribution: the shares correlate at 0.86 (first-order) and 0.53 (zero-order), the four largest-share rules are preserved in 82\% and 52\% of cases, and for zero-order models on Bank and Adult the correlation is \ensuremath{-}0.01 and 0.12. Ranking antecedents by \(\varrho_{lj}\) instead of the non-identifiable gate leaves first-order fidelity unchanged (0.983 versus 0.984) and raises zero-order fidelity from 0.859 to 0.880. Compacting the consequents instead (the five terms with the largest \(|a_{lj}|\,\mathrm{sd}(x_j)\) per rule) is less faithful (fidelity 0.84, share correlation 0.69, top-4 overlap 0.61) than compacting the antecedents (0.98, 0.87, 0.78 on this comparison, which uses splits 0--4 and \(\lambda_f \in \{0, 10\}\), whereas Table S32 averages over its own runs: 0.983, 0.86, 0.82), and compacting both is worse still (0.83, 0.58, 0.53). Audits should therefore be computed on the full model.
-
-\needspace{26\baselineskip}
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{48.8pt}>{\raggedright\arraybackslash}p{13.0pt}>{\raggedright\arraybackslash}p{8.6pt}>{\raggedright\arraybackslash}p{46.7pt}>{\raggedright\arraybackslash}p{46.7pt}>{\raggedright\arraybackslash}p{46.4pt}>{\raggedright\arraybackslash}p{30.2pt}>{\raggedright\arraybackslash}p{83.6pt}@{}}
 \caption{Stability of the feature-level attribution. Each rule's centred share is distributed over its features in proportion to the normalised \(\varrho_{lj}\), giving a profile \(\phi_j\) that sums to the gap and does not depend on the numbering of the rules; for the fair tree, each leaf's share is distributed equally over the features on its path. Spearman: mean pairwise rank correlation of \(|\phi_j|\); top-5: mean pairwise overlap of the five features with the largest \(|\phi_j|\), across 5 splits (\(L = 16\)) and across \(L \in \{8,16,32\}\); chance top-5 \(= 5/d\). \(\lambda = 10\) for FairTSK corresponds to \(\theta = 0.3\) for the tree (depth 4).}\tabularnewline

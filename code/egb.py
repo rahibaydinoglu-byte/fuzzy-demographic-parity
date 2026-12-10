@@ -1,4 +1,4 @@
-"""Round 6: Exponentiated Gradient with a LightGBM base learner (100 trees, learning rate 0.1, 31 leaves), same
+"""Exponentiated Gradient with a LightGBM base learner (100 trees, learning rate 0.1, 31 leaves), same
 constraint grid, splits and protocol as the LR-based ExpGrad of run.py. Usage: python egb.py DATASET SEED...
 -> results/egb_{dataset}_{seed}.csv"""
 import sys, os, json, time, warnings, numpy as np, pandas as pd, lightgbm as lgb

@@ -1,6 +1,6 @@
 """Tables and figure for Section 6.6: total, share and split-share penalties on FairTSK (and the mixtures of experts).
 Reads results/r8_*.csv (total, share, unconstrained, MoE) and the split-share rows of results/r9_*.csv / r9s_*.csv
-(round9.py; the other rows of r9_*.csv are identical to round 8). Compensation measures per model:
+(round9.py; the other rows of r9_*.csv are identical to round8.py). Compensation measures per model:
   C   = sum_l |s_l| - |Delta|                 compensation between rules (centred shares, c = E[f])
   E   = |R| + |W| - |Delta|                   compensation between the routing and the within-rule term
   K   = max(C, E)                             a lower bound on the total compensation C_RW = sum_l (|rho_l| + |omega_l|) - |Delta|

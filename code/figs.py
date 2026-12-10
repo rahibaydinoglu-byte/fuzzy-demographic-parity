@@ -112,16 +112,16 @@ def scaling_fig():
 def cd_fig():
     s = json.load(open(f'{R}/tables/summary.json'))['friedman_hv']
     ranks = sorted(s['ranks'].items(), key=lambda t: t[1]); k = len(ranks); cd = s['CD']
-    fig, ax = plt.subplots(figsize=(7.2, 1.7)); ax.set_xlim(1, k); ax.set_ylim(0, 1); ax.axis('off')
+    fig, ax = plt.subplots(figsize=(6.2, 2.0)); ax.set_xlim(1, k); ax.set_ylim(0, 1); ax.axis('off')
     ax.plot([1, k], [0.8, 0.8], color=INK, lw=0.8)
-    for r in range(1, k + 1): ax.plot([r, r], [0.8, 0.84], color=INK, lw=0.8); ax.text(r, 0.88, str(r), ha='center', fontsize=7)
+    for r in range(1, k + 1): ax.plot([r, r], [0.8, 0.84], color=INK, lw=0.8); ax.text(r, 0.88, str(r), ha='center', fontsize=9)
     for i, (n, r) in enumerate(ranks):
         yy = 0.62 - 0.11 * (i if i < (k + 1) // 2 else k - 1 - i)
         left = i < (k + 1) // 2
         ax.plot([r, r], [0.8, yy], color=INK, lw=0.6); ax.plot([r, 1 if left else k], [yy, yy], color=INK, lw=0.6)
-        ax.text(0.97 if left else k + 0.03, yy, f'{n} ({float(__import__("decimal").Decimal(str(round(r, 6))).quantize(__import__("decimal").Decimal("0.01"), __import__("decimal").ROUND_HALF_UP)):.2f})', ha='right' if left else 'left', va='center', fontsize=7)
-    ax.plot([1, 1 + cd], [0.97, 0.97], color=C[7], lw=1.6); ax.text(1 + cd / 2, 1.0, f'CD = {cd:.2f}', ha='center', fontsize=7, color=INK)
-    ax.set_title(f"Mean ranks by hypervolume over {s['N']} datasets (Friedman p = {s['p']:.3f})", fontsize=8, pad=14)
+        ax.text(0.97 if left else k + 0.03, yy, f'{n} ({float(__import__("decimal").Decimal(str(round(r, 6))).quantize(__import__("decimal").Decimal("0.01"), __import__("decimal").ROUND_HALF_UP)):.2f})', ha='right' if left else 'left', va='center', fontsize=9)
+    ax.plot([1, 1 + cd], [0.97, 0.97], color=C[7], lw=1.6); ax.text(1 + cd / 2, 1.0, f'CD = {cd:.2f}', ha='center', fontsize=9, color=INK)
+    ax.set_title(f"Mean ranks by hypervolume over {s['N']} datasets (Friedman p = {s['p']:.3f})", fontsize=9.5, pad=14)
     fig.savefig(f'{F}/fig_cd.png'); fig.savefig(f'{F}/fig_cd.pdf'); plt.close(fig)
 
 if __name__ == '__main__':

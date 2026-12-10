@@ -1,4 +1,4 @@
-"""Round 3 statistics.
+"""Statistics on validation-selected fronts and related tests.
 (a) HV computed from validation-selected fronts: for each family and split, keep the configurations that are
     non-dominated on VALIDATION (accuracy up, FDP down) and compute HV of their TEST points. This removes test-set
     selection of the front. Dataset-level Wilcoxon/Holm and Friedman as before; also restricted to families with a

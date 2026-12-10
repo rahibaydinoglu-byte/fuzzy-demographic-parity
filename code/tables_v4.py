@@ -98,7 +98,7 @@ w('interp', '\n'.join(rows))
 chk = (P[P.family == 'ZadehNet'].groupby('dataset').acc.mean() - sel[sel.family == 'ZadehNet'].groupby('dataset')['te_acc@0.05'].mean()).abs().max()
 print('max |acc difference| interp vs selected:', chk); print('tables v4 written')
 
-# ---- round 6: dataset-level tests without split 0
+# ---- dataset-level tests without split 0
 b = pd.read_csv(f'{T}/rev_stats_datasetlevel_without_split_0.csv')
 VN = {'DNN+FDP': 'DNN+FDP', 'ZadehNet0': 'FairTSK-0', 'ThreshOpt': 'Threshold Opt.', 'ExpGrad': 'Exp. Gradient', 'AdvDebias': 'Adv. debiasing', 'Reweighing': 'Reweighing'}
 rows = ['| **FairTSK vs.** | **Δ HV, test front [90% CI]** | **wins/8** | $p_{Holm}$ | **Δ acc@0.05 [90% CI]** | $p_{Holm}$ |', '|---|---|---|---|---|---|']
@@ -106,7 +106,7 @@ for v in VN:
     h = b[(b.metric == 'HV') & (b.vs == v)].iloc[0]; c = b[(b.metric == 'acc@0.05') & (b.vs == v)].iloc[0]
     rows.append(f'| {VN[v]} | {h.mean_diff:+.4f} [{h.ci90_lo:+.4f}, {h.ci90_hi:+.4f}] | {int(h.wins)} | {r3(h.wilcoxon_p_holm)} | {c.mean_diff:+.4f} [{c.ci90_lo:+.4f}, {c.ci90_hi:+.4f}] | {r3(c.wilcoxon_p_holm)} |')
 w('split0', '\n'.join(rows))
-# ---- round 6: German and Bank evaluated against the crisp core group (age <= 25)
+# ---- German and Bank evaluated against the crisp core group (age <= 25)
 rows = ['| **Method** | **German: HV (crisp)** | **German: acc / crisp gap** | **Bank: HV (crisp)** | **Bank: acc / crisp gap** |', '|---|---|---|---|---|']
 CR = []
 for (ds, seed), g in main[main.dataset.isin(['German', 'Bank'])].groupby(['dataset', 'seed']):
@@ -129,7 +129,7 @@ for f in TRADE[:4] + ['DiffDP', 'GDP'] + TRADE[4:]:
     rows.append(f'| {FN[f]} | ' + ' | '.join(f"{r3(CR.loc[(d, f), 'hv'])} | {r3(CR.loc[(d, f), 'acc'])} / {r3(CR.loc[(d, f), 'gap'])}" for d in ['German', 'Bank']) + ' |')
 w('crispeval', '\n'.join(rows)); print(CR.round(3))
 
-# ---- round 6: log-loss, consequent norms and the decomposition under the three weightings (Adult, COMPAS)
+# ---- log-loss, consequent norms and the decomposition under the three weightings (Adult, COMPAS)
 R6 = pd.concat([pd.read_csv(f'{R}/r6_{d}.csv') for d in ['Adult', 'COMPAS']])
 R6M = R6.groupby(['dataset', 'model'], sort=False).mean(numeric_only=True); R6S = R6.groupby(['dataset', 'model'], sort=False).std(numeric_only=True)
 MN = {'first-order': 'first-order', 'rule-local': 'rule-local', 'zero-order': 'zero-order'}
@@ -139,7 +139,7 @@ for (d, m), g in R6M.iterrows():
     cn = '—' if np.isnan(g.cons_norm) else f'{r2(g.cons_norm)} ± {r2(s.cons_norm)}'
     rows.append(f'| {d} | {MN[m]} | {r3(g.logloss)} | {r3(g.acc)} | {cn} | ' + ' | '.join(f'{r3(g["R_" + k])} / {r3(g["W_" + k])}' for k in ['mid', 'refN', 'refG']) + ' |')
 w('r6dec', '\n'.join(rows))
-# ---- round 6: synthetic configurations between the earlier design points
+# ---- synthetic configurations between the earlier design points
 SG = pd.read_csv(f'{T}/r6_synthgap.csv'); SGM = SG.groupby(['scen', 'mode', 'L'], sort=False).agg(['mean', 'std'])
 MO = {'train': 'trainable', 'fixedc': 'centres frozen', 'fixed': 'frozen'}
 rows = ['| **Scenario** | **Antecedents** | $L$ | $\\hat\\varepsilon_0$ (nats) | **Retained gap** | $\\mathcal W$ **after penalty** | **Accuracy: none / rule-local** |', '|---|---|---|---|---|---|---|']
@@ -149,7 +149,7 @@ for sc in ['linear', 'nonlinear']:
             g = SGM.loc[(sc, mo, L)]
             rows.append(f'| {sc.capitalize()} | {MO[mo]} | {L} | {r3(g[("eps0", "mean")])} ± {r3(g[("eps0", "std")])} | {r2(g[("ret", "mean")])} ± {r2(g[("ret", "std")])} | {r3(g[("W", "mean")])} | {r3(g[("acc0", "mean")])} / {r3(g[("acc1", "mean")])} |')
 w('synthgap', '\n'.join(rows))
-# ---- round 6: Exponentiated Gradient with a LightGBM base learner
+# ---- Exponentiated Gradient with a LightGBM base learner
 from scipy.stats import wilcoxon
 EG = pd.read_csv(f'{T}/r6_egb_perseed.csv'); EGM = EG.groupby('dataset').mean(numeric_only=True).loc[DS]
 rows = ['| **Dataset** | **Exp. Gradient (LR): HV** | **Exp. Gradient (LightGBM): HV** | **acc / FDP at** $\\epsilon = 0.05$ | **FairTSK: HV** |', '|---|---|---|---|---|']

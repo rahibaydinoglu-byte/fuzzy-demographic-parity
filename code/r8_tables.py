@@ -1,4 +1,4 @@
-"""Round 8 tables: the share penalty (Section 4.4) against the total penalty on FairTSK, and the mixture-of-experts
+"""Tables: the share penalty (Section 4.4) against the total penalty on FairTSK, and the mixture-of-experts
 controls on all datasets. Reads results/r8_{dataset}_{seed}.csv (round8.py).
 Families (six configurations each): total = unconstrained + total penalty, lambda in {1,3,10,30,100}; share = unconstrained +
 share penalty, same grid. Per family and split: HV (eq. 9) of the test front and of the validation-selected front,

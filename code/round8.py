@@ -1,4 +1,4 @@
-"""Round 8 (v1.2): the share penalty (Proposition 4), which uses the rule-level decomposition, against the total
+"""the share penalty (Proposition 4), which uses the rule-level decomposition, against the total
 penalty, and the mixture-of-experts controls on all datasets.
 Per split: FairTSK unconstrained, total penalty and share penalty (lambda in LAMS); a mixture of experts with a linear
 softmax gate (Jacobs et al. 1991) and one with MLP experts and top-2 gating (Shazeer et al. 2017), each unconstrained,

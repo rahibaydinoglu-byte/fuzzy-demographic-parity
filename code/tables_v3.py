@@ -77,7 +77,7 @@ t = pd.read_csv(f'{T}/rev_synth_retained_vs_eps.csv'); t = t[t.antecedents.isin(
 y = pd.concat([pd.read_csv(x).assign(scenario='linear') for x in glob.glob(f'{R}/synth_[0-9]*.csv')] +
               [pd.read_csv(x).assign(scenario='nonlinear') for x in glob.glob(f'{R}/synth2_*.csv')])
 y = y[y.rho == 0.6]
-rows = ['| **Scenario** | **Antecedents** | $L$ | $\\hat\\varepsilon_0$ **(nats)** | $\\Delta_0$ | **Retained score gap, rule-local** $\\lambda=100$ | **Retained score gap, total** $\\lambda=100$ | **Retained decision gap, rule-local / total** | $|\\mathcal W|$ **after rule-local** | $|\\Delta_G(\\eta)|$ | **bound of Theorem 2** |',
+rows = ['| **Scen.** | **Antec.** | $L$ | $\\hat\\varepsilon_0$ | $\\Delta_0$ | **Ret. RL** | **Ret. T** | **Ret. dec. RL / T** | $|\\mathcal W|$ **RL** | $|\\Delta_G(\\eta)|$ | **Bound** |',
         '|---|---|---|---|---|---|---|---|---|---|---|']
 for _, r in t.iterrows():
     mode = 'train' if r.antecedents == 'train' else 'fixed'
@@ -85,10 +85,10 @@ for _, r in t.iterrows():
     tot = y[(y.scenario == r.scenario) & (y['mode'] == mode) & (y.L == r.L) & (y.fair == 'total') & (y.lam == 100)].set_index('seed')
     rl = y[(y.scenario == r.scenario) & (y['mode'] == mode) & (y.L == r.L) & (y.fair == 'rule') & (y.lam == 100)].set_index('seed')
     tr = (tot.delta / base.delta).dropna()
-    rows.append(f'| {r.scenario} | {"trainable" if mode == "train" else "fixed"} | {int(r.L)} | {r.eps0:.4f} | {base.delta.mean():+.3f} | '
-                f'{r.retained:.2f} ± {r.sd:.2f} | {"—" if tr.empty else f"{tr.mean():.2f} ± {tr.std():.2f}"} | '
+    rows.append(f'| {"lin." if r.scenario == "linear" else "nonlin."} | {"train." if mode == "train" else "fixed"} | {int(r.L)} | {r.eps0:.4f} | {base.delta.mean():+.3f} | '
+                f'{r.retained:.2f} | {"—" if tr.empty else f"{tr.mean():.2f}"} | '
                 f'{(rl.dp_dec / base.dp_dec).mean():.2f} / {"—" if tr.empty else f"{(tot.dp_dec / base.dp_dec).dropna().mean():.2f}"} | {rl.within.abs().mean():.4f} | '
-                f'{rl.delta_bayes.abs().mean():.3f} | {(np.sqrt(r.eps0) * (rl.bound_kl / np.sqrt(rl.kl)).mean()):.3f} |')   # kappa*sqrt(eps0/(2 pi (1-pi))), A3
+                f'{rl.delta_bayes.abs().mean():.3f} | {(np.sqrt(r.eps0) * (rl.bound_kl / np.sqrt(rl.kl)).mean()):.3f} |')   # kappa*sqrt(eps0/(2 pi (1-pi)))
 w('synthetic', '\n'.join(rows))
 yy = pd.concat([pd.read_csv(x) for x in glob.glob(f'{R}/synth_[0-9]*.csv')] + [pd.read_csv(x) for x in glob.glob(f'{R}/synth2_*.csv')])
 json.dump(dict(runs=len(yy), bound_ok=int(((yy.delta - yy.delta_bayes).abs() <= yy.bound_kl).sum()),
@@ -184,14 +184,14 @@ for ds in ['COMPAS', 'Adult']:
 w('moe', '\n'.join(rows))
 
 
-# ---------------- round 4: theory-implementation alignment (Corollary 3)
+# ---------------- theory-implementation alignment (Corollary 3)
 al = pd.read_csv(f'{T}/r4_align.csv')
 rows = ['| **Scenario** | $L$ | **Protocol** | **Retained score gap** | **Retained decision gap** | $\\Psi(f\')$ | $\\delta$ | **Certificate** | **Deviation** |', '|---|---|---|---|---|---|---|---|---|']
 for _, r in al.iterrows():
     rows.append(f'| {r.scenario} | {int(r.L)} | {r.protocol} | {r.retained:.2f} ± {r.retained_sd:.2f} | {r.dec_ret:.2f} | {r.reg_ref:.4f} | {r.delta_opt:+.4f} | {r.cert_gap:.3f} | {r.dev:.4f} |')
 w('align', '\n'.join(rows))
 
-# ---------------- round 4: attribution stability
+# ---------------- attribution stability
 st = pd.read_csv(f'{T}/r4_stability.csv')
 GER = {'hpw': 'hours-per-week', 'cg': 'capital-gain', 'cl': 'capital-loss', 'education_num': 'education-num', 'marital_Married-civ-spouse': 'marital-status = married', 'relationship_Husband': 'relationship = husband', 'occupation_Craft-repair': 'occupation = craft-repair', 'occupation_Other-service': 'occupation = other-service', 'famrel': 'family relations', 'freetime': 'free time', 'goout': 'going out', 'Walc': 'weekend alcohol', 'Medu': 'mother education', 'traveltime': 'travel time', 'A2': 'duration', 'A5': 'credit amount', 'A8': 'instalment rate', 'A11': 'residence since', 'A16': 'existing credits', 'A18': 'dependants'}
 def gname(t): return ', '.join(GER.get(x.strip(), x.strip()) for x in t.split(',')).replace('_', ' ')
@@ -203,7 +203,7 @@ w('stability', '\n'.join(rows))
 cp = pd.read_csv(f'{T}/r4_compaction.csv').set_index('method')
 json.dump({k: {c: float(v) for c, v in cp.loc[k].items()} for k in cp.index}, open(f'{OUT}/compaction_alt.json', 'w'), indent=1)
 
-# ---------------- round 4: membership shape (Appendix B.3)
+# ---------------- membership shape
 specs2 = ['crisp<=25', 'linear25-35', 'zspline25-35', 'sigmoid30', 'linear18-35']
 sn2 = {'crisp<=25': 'crisp ≤25', 'linear25-35': 'linear 25–35', 'zspline25-35': 'Z-spline 25–35', 'sigmoid30': 'sigmoid (30, 2)', 'linear18-35': 'linear 18–35', 'none': 'none (λ=0)'}
 rows = ['| **Dataset** | **Model** | **Trained against** | **Accuracy** | ' + ' | '.join(f'**gap: {sn2[x]}**' for x in specs2) + ' |', '|---|---|---|---|' + '---|' * len(specs2)]
@@ -215,7 +215,7 @@ for ds in ['Bank', 'German']:
             rows.append(f'| {ds} ({g.seed.nunique()} splits) | {mdl} | {sn2[ts]} | {g.acc.mean():.3f} | ' + ' | '.join(f'{g[f"gap_{x}"].mean():.3f}' for x in specs2) + ' |')
 w('B3', '\n'.join(rows))
 
-# ---------------- round 4: calibration and bootstrap (Appendix B.4)
+# ---------------- calibration and bootstrap
 cb = pd.concat([pd.read_csv(x) for x in glob.glob(f'{R}/calboot_*.csv')])
 lab4 = {('DNN', 'total', 0): 'DNN', ('DNN', 'total', 10): 'DNN+FDP, λ=10', ('ZadehNet', 'total', 0): 'ZadehNet, λ=0', ('ZadehNet', 'total', 10): 'ZadehNet, λ=10', ('ZadehNet', 'rule', 100): 'ZadehNet-rule, λ=100'}
 rows = ['| **Dataset** | **Model** | **Acc.** | **FDP** | **ECE** | **ECE group / rest** | **Brier** | **Bootstrap s.d.: gap / $\\mathcal R$ / $\\mathcal W$** |', '|---|---|---|---|---|---|---|---|']
@@ -227,7 +227,7 @@ for ds in ['German', 'COMPAS', 'Bank', 'Adult']:
 w('B4', '\n'.join(rows))
 
 
-# ---------------- round 4: interpretable fair baselines
+# ---------------- interpretable fair baselines
 if os.path.exists(f'{T}/r4_interp.csv'):
     ii = pd.read_csv(f'{T}/r4_interp.csv')
     rows = ['| **Dataset** | **ZadehNet: acc / FDP** | **HV (test / val.)** | **Fair tree: acc / FDP** | **HV (test / val.)** | **leaves** | **FairCORELS: acc / FDP** | **HV (test / val.)** | **rules** |', '|---|---|---|---|---|---|---|---|---|']

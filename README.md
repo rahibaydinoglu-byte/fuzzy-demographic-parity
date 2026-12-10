@@ -4,7 +4,7 @@ Code and complete per-split results for the article
 
 > R. Imamguluyev, N. Abbasov, M. Abbasova, *Disparity displacement: when within-component fairness constraints fail in Takagi–Sugeno–Kang and mixture-of-experts classifiers* (submitted).
 
-The model called **FairTSK** in the article is the class `ZadehNet` in the code. Versions 1.1–1.3 add the experiments of the current article: recent in-processing baselines, a grid-extension sensitivity analysis, the share and split-share penalties and mixture-of-experts controls (scripts listed below).
+The model called **FairTSK** in the article is the class `ZadehNet` in the code. Versions 1.1–1.4 add the experiments of the current article: recent in-processing baselines, a grid-extension sensitivity analysis, the share and split-share penalties and mixture-of-experts controls (scripts listed below).
 
 The repository contains:
 
@@ -55,7 +55,7 @@ python code/check_theory.py
 
 Seeds 0–9 fix splits, initialisation and mini-batch order. Runs used one CPU thread each (`torch.set_num_threads(1)`). Small floating-point differences across platforms and library versions are possible.
 
-## Experiments of the article (v1.1–v1.3)
+## Experiments of the article (v1.1–v1.4)
 
 All tables of the article and of Online Resource 1 are generated from result files by `code/tables_v3.py` and then `code/tables_v4.py` (no number is typed by hand); figures by `code/figs_v4.py`. The manuscript is assembled from `paper_v4/q*.md` and `paper_v4/s_supp.md` by `paper_v4/assemble_v4.py` and typeset with the Springer Nature LaTeX template by `paper_v4/build_latex.py TEMPLATE_DIR`.
 
@@ -94,7 +94,7 @@ code/rev3.py noproxy3val proxy analysis with the gap-carrying rules selected on 
 code/layout_v5.py        rearranges the wide tables (stats, recent, recent_val, share) to fit the page; run last
 ```
 
-Order for v1.3 (after the per-split runs): `python code/rand_fix.py --patch`, `python code/ext2_fix.py`, `python code/analyze.py`, `python code/stats_revision.py`, `python code/stats_round3.py`, `python code/round5.py stats`, `python code/analyze_revision.py`, `python code/fig_synth.py`, `python code/egb_table.py`, `python code/tables_v3.py` (copy `paper_v3/tables/{stats,synthetic}.md` to `paper_v4/tables/`), `python code/tables_v4.py`, `python code/recent_tables.py`, `python code/round7.py`, `python code/figs_v4.py`, `python code/r8_tables.py`, `python code/shift_test.py`, `python code/synth_rho.py`, `python code/plain_table.py`, `python code/layout_v5.py`. Synthetic seeds: 0-6 (`python code/synth.py 0 1 2 3 4 5 6`, likewise `extra` and `nonlinear`).
+Order (after the per-split runs): `python code/rand_fix.py --patch`, `python code/ext2_fix.py`, `python code/analyze.py`, `python code/stats_revision.py`, `python code/stats_round3.py`, `python code/round5.py stats`, `python code/analyze_revision.py`, `python code/fig_synth.py`, `python code/egb_table.py`, `python code/tables_v3.py` (copy `paper_v3/tables/{stats,synthetic,audit,proxy}.md` to `paper_v4/tables/`), `python code/tables_v4.py`, `python code/recent_tables.py`, `python code/round7.py`, `python code/figs_v4.py`, `python code/r8_tables.py`, `python code/r8_cmin.py table`, `python code/r9_tables.py`, `python code/shift_test.py`, `python code/synth_rho.py`, `python code/plain_table.py`, `python code/fnlwgt_check.py table`, `python code/layout_v5.py`. Per-split runs added in v1.3–v1.4: `python code/round8.py DATASET SEEDS`, `python code/round9.py --split-only DATASET SEEDS`, `python code/r8_cmin.py Adult 0 ... 9` (and AdultAge), `python code/rev2.py audit2share Adult 0`, `python code/rev3.py noproxy3val 0 ... 9`, `python code/fnlwgt_check.py 0 ... 9`. Synthetic seeds: 0-6 (`python code/synth.py 0 1 2 3 4 5 6`, likewise `extra` and `nonlinear`).
 
 Example: `python code/recent.py Adult 0 1 2 3 4 5 6 7 8 9`, then `python code/extend.py` and `python code/extend.py --old`, then `python code/recent_tables.py`; `python code/round6.py COMPAS 0 1 2 3 4 5 6 7 8 9`, `python code/egb.py Adult 0 1 2 3 4 5 6 7 8 9`, `python code/synth_gap.py nonlinear 0 1 2 3 4`.
 

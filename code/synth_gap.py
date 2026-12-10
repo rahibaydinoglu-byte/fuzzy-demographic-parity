@@ -1,4 +1,4 @@
-"""Round 6: fill the gap 0.03 < eps0 < 0.13 of the synthetic study. rho = 0.6, same data generation and protocol as
+"""fill the gap 0.03 < eps0 < 0.13 of the synthetic study. rho = 0.6, same data generation and protocol as
 synth.py; frozen antecedents with L in {32, 64, 128} (more fixed rules = finer fixed partition) and trainable L = 3.
 For each configuration: unconstrained (rule, 0), rule-local (rule, 100) and the zero-order reference with the same
 antecedent mode. Usage: python synth_gap.py linear|nonlinear SEED... -> results/synthgap_{scen}_{seed}.csv"""

@@ -13,7 +13,7 @@ for scen, pat in [('linear', 'synth_[0-9]*.csv'), ('nonlinear', 'synth2_*.csv')]
             ret = (pen / base).dropna()
             if len(ret) and not np.isnan(eps):
                 rows.append(dict(scenario=scen, antecedents=mode, L=L, eps0=eps, retained=ret.mean(), sd=ret.std(), n=len(ret)))
-sg = pd.read_csv(f'{R}/tables/r6_synthgap.csv'); sg = sg[sg['mode'].isin(['fixedc', 'train'])]        # round 6: centres frozen; trainable L = 3
+sg = pd.read_csv(f'{R}/tables/r6_synthgap.csv'); sg = sg[sg['mode'].isin(['fixedc', 'train'])]        # centres frozen; trainable L = 3
 for (scen, md, L), g in sg.groupby(['scen', 'mode', 'L']):
     rows.append(dict(scenario=scen, antecedents=md, L=L, eps0=g.eps0.mean(), retained=g.ret.mean(), sd=g.ret.std(), n=len(g)))
 t = pd.DataFrame(rows); t.to_csv(f'{R}/tables/rev_synth_retained_vs_eps.csv', index=False); print(t.round(4).to_string())

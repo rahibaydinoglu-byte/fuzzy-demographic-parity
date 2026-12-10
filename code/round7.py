@@ -1,4 +1,4 @@
-"""Round 7: Adult with the fuzzy group young (age) as protected group (AdultAge; age and sex are not inputs).
+"""Adult with the fuzzy group young (age) as protected group (AdultAge; age and sex are not inputs).
 Reads results/main_AdultAge_*.csv written by run.py and writes results/tables/r7_adultage_{fam,decomp}.csv and
 paper_v4/tables/{adultage,adultage_dec}.md. Same protocol as the main comparison: HV of the test accuracy-FDP front,
 operating point at validation FDP <= 0.05, Nadeau-Bengio test over 10 splits, Holm-adjusted."""

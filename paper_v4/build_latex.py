@@ -89,7 +89,7 @@ def convert(md, supp=False):
     def tcap(m):
         cap, table = m.group(2).strip(), m.group(3).rstrip('\n')
         nrows = table.count('\n') + 1
-        keep = f'\\needspace{{{min(nrows + 8, 30)}\\baselineskip}}\n\n' if nrows <= 18 else ''   # keep short tables on one page
+        keep = f'\\needspace{{{min(nrows + 8, 30)}\\baselineskip}}\n\n' if nrows <= 12 else ''   # keep short tables on one page
         return f'{keep}{table}\n\n: {cap}\n'
     md = re.sub(r'\*\*Table (S?\d+)\*\* ([^\n]*)\n\n((?:\|[^\n]*\n)+)', tcap, md)
     # figures

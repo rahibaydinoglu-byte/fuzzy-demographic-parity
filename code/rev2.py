@@ -165,7 +165,7 @@ def audit2(name='Adult', seed=0, lams=(0, 10), fair='total', tag=''):
             P, W, G = m(torch.as_tensor(Xte), return_parts=True)
             ro, wi, mG, mN, rG, rN = rule_terms(torch.as_tensor(mute, dtype=torch.float32), W, G)
         Ps = (prec(m).numpy() * var[None]); C = m.c.detach().numpy(); p = P.numpy()
-        cbar = float(p.mean())                                        # centring constant: pooled mean score (round 3)
+        cbar = float(p.mean())                                        # centring constant: pooled mean score
         ro = (mG - mN) * ((rG + rN) / 2 - cbar)
         direct = float((mute * p).sum() / mute.sum() - ((1 - mute) * p).sum() / (1 - mute).sum())
         for l in range(m.L):
@@ -197,7 +197,7 @@ def zmf(a, lo, hi):
     return np.where(t < 0.5, 1 - 2 * t ** 2, 2 * (1 - t) ** 2)
 
 def ramp2(name, seeds):
-    """Round 4 (Major 5): membership-function SHAPE. Same crossover (mu = 0.5 at 30 years) for linear 25-35, Z-spline 25-35
+    """membership-function SHAPE. Same crossover (mu = 0.5 at 30 years) for linear 25-35, Z-spline 25-35
     and sigmoid (midpoint 30, scale 2 years); a plateau-free linear 18-35; and the crisp core <= 25.
     Train DNN and ZadehNet against each (lam = 10) or without penalty, evaluate decisions against all."""
     from data import young

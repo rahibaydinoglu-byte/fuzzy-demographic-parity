@@ -92,7 +92,7 @@ def census_kdd():
     return X, y, s, s.astype(float), d.age.values, None, dict(name='CensusKDD', attr='sex (female)', fuzzy=False)
 
 def adult_age():
-    """Adult with the fuzzy group young (age) as the protected group (round 7); age is removed from the inputs, sex is kept."""
+    """Adult with the fuzzy group young (age) as the protected group; age is removed from the inputs, sex is kept."""
     X, y, s, mu, age, groups, meta = adult()
     X = X.drop(columns=['age'])
     return X, y, (age <= 25).astype(int), young(age), age, None, dict(name='AdultAge', attr='age (young)', fuzzy=True)

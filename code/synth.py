@@ -41,7 +41,7 @@ def run(seed, rho, L, mode, fair, lam, data):
     m = ZadehNet(3, L=L, Xinit=init, seed=seed, zero_order=zo)
     if mode in ('fixed', 'fixedzero'):                      # antecedents frozen at their (k-means++) initialisation
         for prm in (m.c, m.log_s, m.rho): prm.requires_grad_(False)
-    if mode in ('fixedc', 'fixedczero'):                    # round 6: centres frozen, widths and gates trainable
+    if mode in ('fixedc', 'fixedczero'):                    # centres frozen, widths and gates trainable
         m.c.requires_grad_(False)
     info = train_torch(m, Xtr, ytr, mutr, Xva, yva, muva, lam_f=lam, fair=fair, lr=1e-2, batch=512, seed=seed,
                        lam_a=1e-2, lam_g=1e-2)
