@@ -151,7 +151,7 @@ body_md = main_md[main_md.index('# 1. Introduction'):]
 body_md, keys = convert(body_md)
 body = to_tex(body_md, 'main')
 tex = PRE + r"""\begin{document}
-\title[Disparity displacement in TSK and mixture-of-experts classifiers]{""" + title.replace('–', '--') + r"""}
+\title[Disparity displacement and compensation in TSK and MoE classifiers]{""" + title.replace('–', '--') + r"""}
 \author*[1]{\fnm{Rahib} \sur{Imamguluyev}}\email{rahib.aydinoglu@gmail.com}
 \author[2]{\fnm{Nail} \sur{Abbasov}}
 \author[2]{\fnm{Maleyka} \sur{Abbasova}}

@@ -22,6 +22,12 @@ def split_penalty(mu, W, G, p):
     rho = (mG - mN) * ((rG + rN) / 2 - p.mean()); om = (mG + mN) / 2 * (rG - rN)
     return (rho.abs().sum() + om.abs().sum()) ** 2
 
+def max_penalty(mu, W, G, p):
+    """Max-share penalty: (max_l max(|rho_l|, |omega_l|))^2, the l-infinity counterpart of the split-share penalty."""
+    _, _, mG, mN, rG, rN = rule_terms(mu, W, G)
+    rho = (mG - mN) * ((rG + rN) / 2 - p.mean()); om = (mG + mN) / 2 * (rG - rN)
+    return torch.cat([rho.abs(), om.abs()]).max() ** 2
+
 def rule_terms(mu, W, G):
     """Theorem 1 quantities on a sample. W: (n,L) normalised firing, G: (n,L) rule outputs. Returns
     routing (L,), within (L,), m_G, m_N, r_G, r_N."""
@@ -111,7 +117,7 @@ class AdvMLP(nn.Module):
 # ---------------------------------------------------------------- training
 def train_torch(model, Xtr, ytr, mutr, Xva, yva, muva, lam_f=0.0, fair='total', lam_b=0.1, lam_a=1e-3, lam_g=1e-3,
                 lr=1e-2, epochs=100, batch=512, patience=10, seed=0, wd=0.0, verbose=False, early_stop=True):
-    """fair in {'total','rule','share','split'}: total penalises Delta^2 (Prop. 2); rule penalises sum_l mbar_l (r_l^G - r_l^N)^2,
+    """fair in {'total','rule','share','split','max'}: total penalises Delta^2 (Prop. 2); rule penalises sum_l mbar_l (r_l^G - r_l^N)^2,
     an upper bound on the squared within-rule term of Theorem 1 (Jensen); share penalises (sum_l |s_l|)^2 (Prop. 4)."""
     torch.manual_seed(seed); np.random.seed(seed)
     Xtr, ytr, mutr = map(lambda a: torch.as_tensor(a, dtype=torch.float32), (Xtr, ytr, mutr))
@@ -132,6 +138,8 @@ def train_torch(model, Xtr, ytr, mutr, Xva, yva, muva, lam_f=0.0, fair='total', 
                 loss = loss + lam_f * share_penalty(mu, W, G, p)
             elif fair == 'split':
                 loss = loss + lam_f * split_penalty(mu, W, G, p)
+            elif fair == 'max':
+                loss = loss + lam_f * max_penalty(mu, W, G, p)
             else:
                 _, _, mG, mN, rG, rN = rule_terms(mu, W, G)
                 loss = loss + lam_f * (((mG + mN) / 2) * (rG - rN) ** 2).sum()

@@ -72,13 +72,14 @@ for d in ALL:
         r = dict(ds=d, lam=lam)
         for f in FAM: r.update({f'K_{f}': x[f].K.mean(), f'gap_{f}': x[f].gapabs.mean(), f'acc_{f}': x[f].te_acc.mean(), f'fdp_{f}': x[f].te_fdp.mean()})
         r['CRW_split'] = x['split'].comp_split.mean()
+        r['C_share'] = x['share'].compensation.mean()
         r['p_K_split_total'] = nb(x['total'].K - x['split'].K); r['p_acc_split_total'] = nb(x['total'].te_acc - x['split'].te_acc)
         r['p_fdp_split_total'] = nb(x['total'].te_fdp - x['split'].te_fdp); CL.append(r)
 CL = pd.DataFrame(CL); CL.to_csv(f'{T}/r9_bylam.csv', index=False)
-out = ['| **Dataset** | **λ** | $K$ **T** | $K$ **S** | $K$ **RW** ($p$) | **gap T** | **gap S** | **gap RW** | **acc T** | **acc S** | **acc RW** ($p$) | **FDP T** | **FDP S** | **FDP RW** ($p$) |', '|' + '---|' * 14]
+out = ['| **Dataset** | **λ** | $K$ **T** | $K$ **S** | $C$ **S** | $K$ **RW** ($p$) | $C_{RW}$ **RW** | **gap T** | **gap S** | **gap RW** | **acc T** | **acc RW** ($p$) | **FDP T** | **FDP RW** ($p$) |', '|' + '---|' * 14]
 for _, r in CL.iterrows():
-    out.append(f"| {DSN.get(r.ds, r.ds)} | {int(r.lam)} | {r3(r.K_total)} | {r3(r.K_share)} | {r3(r.K_split)} ({pf(r.p_K_split_total)}) | {r3(r.gap_total)} | {r3(r.gap_share)} | {r3(r.gap_split)} | "
-               f"{r3(r.acc_total)} | {r3(r.acc_share)} | {r3(r.acc_split)} ({pf(r.p_acc_split_total)}) | {r3(r.fdp_total)} | {r3(r.fdp_share)} | {r3(r.fdp_split)} ({pf(r.p_fdp_split_total)}) |")
+    out.append(f"| {DSN.get(r.ds, r.ds)} | {int(r.lam)} | {r3(r.K_total)} | {r3(r.K_share)} | {r3(r.C_share)} | {r3(r.K_split)} ({pf(r.p_K_split_total)}) | {r3(r.CRW_split)} | {r3(r.gap_total)} | {r3(r.gap_share)} | {r3(r.gap_split)} | "
+               f"{r3(r.acc_total)} | {r3(r.acc_split)} ({pf(r.p_acc_split_total)}) | {r3(r.fdp_total)} | {r3(r.fdp_split)} ({pf(r.p_fdp_split_total)}) |")
 w('pen3_bylam', '\n'.join(out))
 print(CL.round(3).to_string())
 # ---------------- mixtures of experts
