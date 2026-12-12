@@ -740,4 +740,4 @@ On Census-KDD ($d = 469$), the epoch time with 16 rules grows from 0.043 s at $n
 
 # References
 
-Imamguluyev R (2026) Code and results for: Disparity displacement: when within-component fairness constraints fail in Takagi–Sugeno–Kang and mixture-of-experts classifiers, v1.3 [software]. Zenodo. https://doi.org/10.5281/zenodo.25053854
+Imamguluyev R (2026) Code and results for: Disparity displacement: when within-component fairness constraints fail in Takagi–Sugeno–Kang and mixture-of-experts classifiers, v1.4 [software]. Zenodo. https://doi.org/10.5281/zenodo.25133101
