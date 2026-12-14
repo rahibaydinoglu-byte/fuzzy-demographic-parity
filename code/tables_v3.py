@@ -186,10 +186,20 @@ w('moe', '\n'.join(rows))
 
 # ---------------- theory-implementation alignment (Corollary 3)
 al = pd.read_csv(f'{T}/r4_align.csv')
+# per-run guarantees of Corollary 3 (rule-local penalty, lambda = 100): gap >= [|Delta(eta)| - cert]_+, routing >= that - sqrt(eps~/lambda)
+import glob as _g
+ar = pd.concat([pd.read_csv(f) for f in sorted(_g.glob(f'{R}/align_synth_*.csv'))], ignore_index=True)
+ar['g_gap'] = (ar.delta_bayes.abs() - ar.cert_gap).clip(lower=0)
+ar['g_R'] = (ar.delta_bayes.abs() - ar.cert_gap - np.sqrt((ar.eps_ref + ar.reg_ref + ar.delta_opt).clip(lower=0) / 100)).clip(lower=0)
+gg = ar.groupby(['scenario', 'protocol', 'L']).agg(gmin=('g_gap', 'min'), gmax=('g_gap', 'max'), rmin=('g_R', 'min'), rmax=('g_R', 'max'), Robs=('routing', 'mean'))
 rows = ['| **Scenario** | $L$ | **Protocol** | **Retained score gap** | **Retained decision gap** | $\\Psi(f\')$ | $\\delta$ | **Certificate** | **Deviation** |', '|---|---|---|---|---|---|---|---|---|']
+rows2 = ['| **Scenario** | $L$ | **Protocol** | **Certificate** | **Guaranteed gap** | **Guaranteed routing** | **Observed** $\\mathcal R$ |', '|---|---|---|---|---|---|---|']
+def _rng(a, b): return f'{a:.3f}–{b:.3f}' if b > 0 else '0 (vacuous)'
 for _, r in al.iterrows():
+    q = gg.loc[(r.scenario, r.protocol, int(r.L))]
     rows.append(f'| {r.scenario} | {int(r.L)} | {r.protocol} | {r.retained:.2f} ± {r.retained_sd:.2f} | {r.dec_ret:.2f} | {r.reg_ref:.4f} | {r.delta_opt:+.4f} | {r.cert_gap:.3f} | {r.dev:.4f} |')
-w('align', '\n'.join(rows))
+    rows2.append(f'| {r.scenario} | {int(r.L)} | {r.protocol} | {r.cert_gap:.3f} | {_rng(q.gmin, q.gmax)} | {_rng(q.rmin, q.rmax)} | {q.Robs:+.3f} |')
+w('align', '\n'.join(rows)); w('alignguar', '\n'.join(rows2))
 
 # ---------------- attribution stability
 st = pd.read_csv(f'{T}/r4_stability.csv')

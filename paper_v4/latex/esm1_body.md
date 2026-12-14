@@ -25,9 +25,9 @@ Section, equation, proposition and table numbers without the prefix S refer to t
 
 # Specification of the protected group
 
-**Proposition S1 (Stability with respect to the membership function).** Let $\mu,\mu'$ satisfy $\|\mu - \mu'\|_{\infty} \leq \varepsilon$, with means in $[\pi_{0},1 - \pi_{0}]$, and let $v_{0} := \pi_{0}(1 - \pi_{0})$. Then for any $h$ with values in $[0,1]$, $|\Delta_{G}(h) - \Delta_{G'}(h)| \leq \frac{\varepsilon}{2v_{0}}(1 + v_{0}^{-1/2})$.
+**Proposition S1 (Stability with respect to the membership function).** Let $\mu,\mu'$ satisfy $\|\mu - \mu'\|_{\infty} \leq \nu$, with means in $[\pi_{0},1 - \pi_{0}]$, and let $v_{0} := \pi_{0}(1 - \pi_{0})$. Then for any $h$ with values in $[0,1]$, $|\Delta_{G}(h) - \Delta_{G'}(h)| \leq \frac{\nu}{2v_{0}}(1 + v_{0}^{-1/2})$.
 
-*Proof.* Let $v = \pi(1 - \pi)$ and $C = \mathrm{Cov}(\mu,h)$, and $v',C'$ analogously. (1) $|C - C'| = |\mathbb{E}[(\mu - \mu')(h - \mathbb{E}h)]| \leq \varepsilon\sqrt{\mathrm{Var}\,h} \leq \varepsilon/2$. (2) $\mathrm{Var}\,\mu \leq v$, so $|C| \leq \sqrt{v}/2$. (3) $|v - v'| \leq \varepsilon$. Hence $|C/v - C'/v'| \leq |C - C'|/v' + |C|\,|v - v'|/(v v') \leq \varepsilon/(2v_0) + \varepsilon/(2v_0^{3/2})$. $\square$
+*Proof.* Let $v = \pi(1 - \pi)$ and $\Gamma = \mathrm{Cov}(\mu,h)$, and $v',\Gamma'$ analogously. (1) $|\Gamma - \Gamma'| = |\mathbb{E}[(\mu - \mu')(h - \mathbb{E}h)]| \leq \nu\sqrt{\mathrm{Var}\,h} \leq \nu/2$. (2) $\mathrm{Var}\,\mu \leq v$, so $|\Gamma| \leq \sqrt{v}/2$. (3) $|v - v'| \leq \nu$. Hence $|\Gamma/v - \Gamma'/v'| \leq |\Gamma - \Gamma'|/v' + |\Gamma|\,|v - v'|/(v v') \leq \nu/(2v_0) + \nu/(2v_0^{3/2})$. $\square$
 
 For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \Delta_{G_t}(h)$ is therefore Lipschitz with constant $(1 + v_{0}^{-1/2})/(2v_{0}s)$. On German ($v_0 \approx 0.0475$, $s = 10$ years) the constant is about 5.9 per year, larger than any gap, so the bound is qualitative. For crisp groups and integer ages, $t \mapsto \Delta_{\{z \leq t\}}$ is a step function with a jump at every atom.
 
@@ -119,6 +119,23 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 # Additional results of the main comparison
 
 ![Test accuracy versus FDP. Large markers joined by lines: non-dominated configurations of each family (means over splits); faint markers: all configurations; single markers: methods without a trade-off parameter. Lower FDP is fairer](figures/fig_pareto.pdf){width=100%}
+
+\needspace{20\baselineskip}
+
+| **FairTSK vs.** | **DNN+FDP** | **FairTSK-0** | **Threshold Opt.** | **Exp. Gradient** | **Adv. debiasing** | **Reweighing** |
+|---|---|---|---|---|---|---|
+| **Test-front HV:** Δ | +0.0005 | +0.0093 | +0.0208 | +0.0236 | +0.0429 | +0.0472 |
+| 90% CI | [−0.0012, +0.0022] | [−0.0016, +0.0202] | [−0.0157, +0.0573] | [+0.0100, +0.0372] | [+0.0016, +0.0843] | [+0.0112, +0.0832] |
+| wins/8 | 3 | 6 | 5 | 8 | 6 | 7 |
+| $p_{Holm}$ | 0.844 | 0.328 | 0.625 | 0.047 | 0.219 | 0.078 |
+| **Validation-selected HV:** Δ | −0.0029 | +0.0045 | +0.0112 | +0.0161 | +0.0400 | +0.0377 |
+| 90% CI | [−0.0077, +0.0019] | [−0.0035, +0.0125] | [−0.0212, +0.0436] | [+0.0023, +0.0299] | [+0.0003, +0.0796] | [+0.0012, +0.0741] |
+| $p_{Holm}$ | 0.750 | 0.922 | 0.922 | 0.273 | 0.273 | 0.234 |
+| **Accuracy at** $\epsilon = 0.05$**:** Δ | +0.0001 | +0.0020 | −0.0084 | +0.0021 | −0.0149 | −0.0165 |
+| 90% CI | [−0.0006, +0.0009] | [+0.0001, +0.0038] | [−0.0290, +0.0121] | [−0.0010, +0.0052] | [−0.0397, +0.0099] | [−0.0393, +0.0064] |
+| $p_{Holm}$ | 1.000 | 0.273 | 1.000 | 0.438 | 0.445 | 0.141 |
+
+: Dataset-level comparison of FairTSK with each fairness-aware method ($N = 8$; one value per dataset). Δ = FairTSK minus competitor; wins = datasets with larger test-front HV; $p_{Holm}$: Wilcoxon signed-rank test, Holm-adjusted within each block of rows. Confidence intervals are not adjusted for multiplicity.
 
 | **Dataset** | **FairTSK** | **DNN+FDP** | **fairret (ℓ1)** | **fairret (KL)** | **GDP** | **DiffDP** | **HSIC** |
 |---|---|---|---|---|---|---|---|
@@ -275,7 +292,7 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 
 : Dataset-level comparison with split 0, which was also used in the pilot runs, removed (Wilcoxon over datasets, Holm-adjusted; confidence intervals unadjusted).
 
-**Evaluation against the crisp core group.** On German and Bank the fuzzy-group methods are trained against *young*, whereas the crisp baselines are trained against its core (age ≤ 25). To check that this does not favour the fuzzy-group methods, Table S11 evaluates every family against the crisp core: the HV of the front of accuracy against the crisp gap, and the operating point selected on the validation crisp gap ($\epsilon = 0.05$). Against the classical crisp baselines, the fuzzy-penalty families keep the larger HV on both datasets (German: FairTSK-0 0.174, FairTSK 0.161, DNN+FDP 0.158 against at most 0.110; Bank: DNN+FDP and FairTSK 0.093 against at most 0.087). The gap penalty DiffDP, trained on the crisp group itself, does as well on German (0.160) and almost as well on Bank (0.090), as does GDP on age on Bank (0.090; German 0.131): evaluated against the crisp core, the fuzzy specification is not a disadvantage, and not an advantage over a penalty on the crisp group.
+**Evaluation against the crisp core group.** On German and Bank the fuzzy-group methods are trained against *young*, whereas the crisp baselines are trained against its core (age ≤ 25). To check that this does not favour the fuzzy-group methods, Table S12 evaluates every family against the crisp core: the HV of the front of accuracy against the crisp gap, and the operating point selected on the validation crisp gap ($\epsilon = 0.05$). Against the classical crisp baselines, the fuzzy-penalty families keep the larger HV on both datasets (German: FairTSK-0 0.174, FairTSK 0.161, DNN+FDP 0.158 against at most 0.110; Bank: DNN+FDP and FairTSK 0.093 against at most 0.087). The gap penalty DiffDP, trained on the crisp group itself, does as well on German (0.160) and almost as well on Bank (0.090), as does GDP on age on Bank (0.090; German 0.131): evaluated against the crisp core, the fuzzy specification is not a disadvantage, and not an advantage over a penalty on the crisp group.
 
 \needspace{19\baselineskip}
 
@@ -308,7 +325,7 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 
 : Exponentiated Gradient with a LightGBM base learner (100 trees, learning rate 0.1, 31 leaves; same grid $\epsilon \in \{0.01,0.02,0.05,0.1\}$) compared with the LR base learner of the main comparison and with FairTSK: test-front HV and operating point at $\epsilon = 0.05$ (means over splits). On COMPAS no configuration met $\epsilon = 0.05$ on validation data in any split (on German in 2 of 10), and the least unfair one is reported. Both base learners are evaluated as randomised classifiers (Section 5). Dataset-level difference FairTSK minus Exponentiated Gradient (LightGBM): +0.007, Wilcoxon $p = 0.46$.
 
-With a LightGBM base learner on the same grid, Exponentiated Gradient has a larger HV than with LR on six datasets; FairTSK is better on four datasets (by 0.012–0.055), within 0.001 on Bank and Diabetes and worse on Adult and Census-KDD (by 0.032 and 0.016; mean difference +0.007, Wilcoxon $p = 0.46$). Excluding the uninformative Diabetes control, the comparison with the LR base learner gives $p_{Holm} = 0.09$–$0.31$ across reference points (Table S9), whereas the absence of any difference from DNN+FDP is robust.
+With a LightGBM base learner on the same grid, Exponentiated Gradient has a larger HV than with LR on six datasets; FairTSK is better on four datasets (by 0.012–0.055), within 0.001 on Bank and Diabetes and worse on Adult and Census-KDD (by 0.032 and 0.016; mean difference +0.007, Wilcoxon $p = 0.46$). Excluding the uninformative Diabetes control, the comparison with the LR base learner gives $p_{Holm} = 0.09$–$0.31$ across reference points (Table S10), whereas no difference from DNN+FDP is detected at any reference point.
 
 \needspace{17\baselineskip}
 
@@ -340,9 +357,9 @@ With a LightGBM base learner on the same grid, Exponentiated Gradient has a larg
 | **Adult, *young*:** HV | 0.188 | 0.149 | 0.188 | 0.193 | 0.203 | 0.206 | **0.256** |
 | Δ HV ($p_{Holm}$) | — | +0.039 (0.503) | +0.001 (1.000) | −0.005 (1.000) | −0.015 (1.000) | −0.017 (1.000) | −0.067 (0.025) |
 
-: Recent in-processing penalties: normalised hypervolume (9) of the *validation-selected* front (configurations non-dominated on validation data, evaluated on test data; mean over splits; best per dataset in bold). Mean rank, Δ HV (FairTSK minus method), wins and $p_{Holm}$ as in Table S5.
+: Recent in-processing penalties: normalised hypervolume (9) of the *validation-selected* front (configurations non-dominated on validation data, evaluated on test data; mean over splits; best per dataset in bold). Mean rank, Δ HV (FairTSK minus method), wins and $p_{Holm}$ as in Table S6.
 
-**The ℓ1 loss of fairret.** By Remark 1(d) of the main article, it penalises the same parity gap as DNN+FDP, scaled by $1/E[h]$, but in absolute rather than squared form. On COMPAS its front is much smaller (HV 0.033 against 0.106), because its grid jumps from FDP 0.203 ($\lambda = 0.3$) to 0.012 ($\lambda = 1$) and accuracy from 0.671 to 0.557 (test means over splits): the absolute-value loss produces an abrupt trade-off where the squared penalty traces a gradual one. Equal targets therefore do not imply equal fronts on a finite grid. On Adult with *young*, the HSIC penalty reaches accuracy 0.807 at FDP 0.030 at $\epsilon = 0.05$, and its front is larger than that of every method of Table S15, Threshold Optimizer included (0.232).
+**The ℓ1 loss of fairret.** By Remark 1(d) of the main article, it penalises the same parity gap as DNN+FDP, scaled by $1/E[h]$, but in absolute rather than squared form. On COMPAS its front is much smaller (HV 0.033 against 0.106), because its grid jumps from FDP 0.203 ($\lambda = 0.3$) to 0.012 ($\lambda = 1$) and accuracy from 0.671 to 0.557 (test means over splits): the absolute-value loss produces an abrupt trade-off where the squared penalty traces a gradual one. Equal targets therefore do not imply equal fronts on a finite grid. On Adult with *young*, the HSIC penalty reaches accuracy 0.807 at FDP 0.030 at $\epsilon = 0.05$, and its front is larger than that of every method of Table S16, Threshold Optimizer included (0.232).
 
 \needspace{19\baselineskip}
 
@@ -360,7 +377,7 @@ With a LightGBM base learner on the same grid, Exponentiated Gradient has a larg
 
 : Adult with the fuzzy group *young* as protected group (age and sex are not inputs; 10 splits; means, HV with s.d.). Operating point: Exponentiated Gradient met validation FDP $\leq 0.05$ in all 10 splits and Threshold Optimizer in 5; no other family met it with the grid of the main comparison, and for these the least unfair configuration is reported. Crisp gap: decision-rate difference for the core age $\leq 25$. Δ HV: FairTSK minus competitor, Nadeau–Bengio test, Holm-adjusted over six comparisons.
 
-**Adult with *young*.** Exponentiated Gradient has the largest test-front HV among the methods of this table that do not use the group at prediction time (0.220 against 0.188 for FairTSK, $p_{Holm} = 0.28$) and is the only in-processing family that reaches validation FDP ≤ 0.05 on all ten splits (accuracy 0.799, FDP 0.040). FairTSK has a larger front than DNN+FDP (0.150) and FairTSK-0 (0.146) ($p_{Holm} = 0.28$ for both) and than Reweighing and adversarial debiasing ($p_{Holm} \leq 0.003$). The penalty families do not reach the target with the grid of the main comparison (FairTSK: accuracy 0.820, FDP 0.087): the squared penalty is too weak at $\lambda \leq 100$ and changes abruptly above it. With the extended grid ($\lambda \in \{300, 1000, 3000\}$, Table S16), DNN+FDP reaches test FDP 0.065 at accuracy 0.805 ($\lambda = 300$) and 0.002 at 0.754 ($\lambda = 1000$), against a majority rate of 0.752; FairTSK reaches 0.049 at 0.795 and 0.015 at 0.765.
+**Adult with *young*.** Exponentiated Gradient has the largest test-front HV among the methods of this table that do not use the group at prediction time (0.220 against 0.188 for FairTSK, $p_{Holm} = 0.28$) and is the only in-processing method of this table that reaches validation FDP ≤ 0.05 on all ten splits (accuracy 0.799, FDP 0.040); among the recent penalties, fairret-ℓ1, DiffDP and HSIC also reach it on all ten (Table S14). FairTSK has a larger front than DNN+FDP (0.150) and FairTSK-0 (0.146) ($p_{Holm} = 0.28$ for both) and than Reweighing and adversarial debiasing ($p_{Holm} \leq 0.003$). The FDP-penalty families do not reach the target with the grid of the main comparison (FairTSK: accuracy 0.820, FDP 0.087): the squared penalty is too weak at $\lambda \leq 100$ and changes abruptly above it. With the extended grid ($\lambda \in \{300, 1000, 3000\}$, Table S17), DNN+FDP reaches test FDP 0.065 at accuracy 0.805 ($\lambda = 300$) and 0.002 at 0.754 ($\lambda = 1000$), against a majority rate of 0.752; FairTSK reaches 0.049 at 0.795 and 0.015 at 0.765.
 
 \needspace{20\baselineskip}
 
@@ -396,7 +413,7 @@ With a LightGBM base learner on the same grid, Exponentiated Gradient has a larg
 
 : FairTSK versus interpretable fairness-aware models: test accuracy / FDP at the operating point ($\epsilon = 0.05$), HV of the test front and of the validation-selected front, and model size at the operating point (leaves; rules of the list including the default rule). Means over splits. Dataset-level differences FairTSK minus fair tree / FairCORELS: test-front HV +0.047 (90% CI [+0.006, +0.088]) / +0.063 ([+0.006, +0.119]), Holm-adjusted $p = 0.11$ for both; validation-selected fronts $p = 0.30$.
 
-The fair decision tree and FairCORELS reach about the same front as FairTSK on Default, Student, Bank and Diabetes, and FairCORELS on COMPAS (0.106 against 0.104); the tree is better on Student. On the datasets with many informative features they are clearly worse (test-front HV on Adult 0.354 for FairTSK against 0.225 and 0.180; Census-KDD 0.219 against 0.081 and 0.033; German 0.172 against 0.089 and 0.045), but across all eight datasets neither difference is significant after Holm adjustment ($p = 0.11$).
+The fair decision tree reaches about the same front as FairTSK or a better one on Student, Default, Bank and Diabetes, and FairCORELS on Student, COMPAS (0.106 against 0.104), Default and Diabetes (on Bank it is lower, 0.084 against 0.095). On the datasets with many informative features they are clearly worse (test-front HV on Adult 0.354 for FairTSK against 0.225 and 0.180; Census-KDD 0.219 against 0.081 and 0.033; German 0.172 against 0.089 and 0.045), but across all eight datasets neither difference is significant after Holm adjustment ($p = 0.11$).
 
 \needspace{16\baselineskip}
 
@@ -411,7 +428,7 @@ The fair decision tree and FairCORELS reach about the same front as FairTSK on D
 
 : FDP for the fuzzy group *young* versus continuous-attribute penalties (10 splits; means, standard deviations of HV 0.008–0.039). HV on the front of accuracy against FDP for *young*; operating point at $\epsilon = 0.05$; abs. corr(age): absolute correlation between test decisions and age. Δ HV = method minus DNN+FDP; $p_{Holm}$: Nadeau–Bengio test, Holm-adjusted over eight comparisons.
 
-The covariance and HGR penalties on age lower the overall age correlation of decisions to 0.022–0.032 but leave the gap for the young at 0.017–0.028; FDP lowers that gap to 0.014. None of the HV differences is significant (all $p_{Holm} \geq 0.23$). On Bank, FDP *increases* the age correlation of decisions from 0.055 to 0.086; Table S19 shows that this is because it raises the advantage of the over-60s (DNN: from 0.268 to 0.323 above the overall rate, Nadeau–Bengio $p = 0.010$; FairTSK: 0.217 to 0.259, $p = 0.19$).
+The covariance and HGR penalties on age lower the overall age correlation of decisions to 0.022–0.032 but leave the gap for the young at 0.017–0.028; FDP lowers that gap to 0.014. None of the HV differences is significant (all $p_{Holm} \geq 0.23$). On Bank, FDP *increases* the age correlation of decisions from 0.055 to 0.086; Table S20 shows that this is because it raises the advantage of the over-60s (DNN: from 0.268 to 0.323 above the overall rate, Nadeau–Bengio $p = 0.010$; FairTSK: 0.217 to 0.259, $p = 0.19$).
 
 # Where FDP moves disparity along the age axis
 
@@ -475,7 +492,7 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 
 : Displacement across splits: change from the unconstrained FairTSK to FairTSK-rule (rule-local penalty (5)) on the same split, mean over splits (10; 5 for Diabetes and Census-KDD), with the paired Nadeau–Bengio corrected resampled $t$-test. Retained score gap: mean score-level gap of FairTSK-rule divided by that of the unconstrained model, computed from unrounded means over splits (not given where the unconstrained gap is below 0.005). Δ abs. score-level gap: change of the absolute score-level gap (negative = smaller gap). No adjustment for multiplicity.
 
-| **Dataset** | **λ** | **unconstr. gap** | **Δ gap [95% CI]** | **$d_z$** | **margin $\delta$ (rel.)** | **Δ FDP [95% CI]** | **margin $\delta$** |
+| **Dataset** | **λ** | **unconstr. gap** | **Δ gap [95% CI]** | **$d_z$** | **margin $b$ (rel.)** | **Δ FDP [95% CI]** | **margin $b$** |
 |---|---|---|---|---|---|---|---|
 | German | 30 | −0.050 | 0.000 [−0.026, +0.026] | +0.01 | 0.021 (0.42) | +0.011 [−0.062, +0.084] | 0.070 |
 | German | 100 | −0.050 | +0.026 [−0.012, +0.064] | +1.02 | 0.057 (1.14) | −0.024 [−0.094, +0.046] | 0.081 |
@@ -494,7 +511,7 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 | Census-KDD | 30 | −0.058 | +0.004 [−0.001, +0.009] | +1.73 | 0.008 (0.14) | −0.007 [−0.014, +0.001] | 0.013 |
 | Census-KDD | 100 | −0.058 | +0.011 [−0.012, +0.034] | +0.94 | 0.028 (0.49) | −0.010 [−0.031, +0.010] | 0.026 |
 
-: Smallest change of the gap excluded by the corrected 90% interval, with and without the rule-local penalty (FairTSK-rule minus unconstrained FairTSK on the same split). Unconstr. gap: score-level gap of the unconstrained model. Δ gap: mean change of the signed score-level gap with its Nadeau–Bengio corrected 95% confidence interval; $d_z$: mean change divided by its standard deviation over splits. Margin $\delta$: the smallest equivalence margin for which the two one-sided corrected $t$-tests at level 0.05 (equivalently, the corrected 90% interval inside $[-\delta, \delta]$) would declare the change equivalent to zero at that margin; rel.: $\delta$ divided by the absolute unconstrained gap (not given where it is below 0.005). The last two columns give the same for decision-level FDP. Margins are reported rather than tested against a pre-specified bound, so the table states how small a change the data can exclude.
+: Smallest change of the gap excluded by the corrected 90% interval, with and without the rule-local penalty (FairTSK-rule minus unconstrained FairTSK on the same split). Unconstr. gap: score-level gap of the unconstrained model. Δ gap: mean change of the signed score-level gap with its Nadeau–Bengio corrected 95% confidence interval; $d_z$: mean change divided by its standard deviation over splits. Margin $b$: the smallest equivalence margin for which the two one-sided corrected $t$-tests at level 0.05 (equivalently, the corrected 90% interval inside $[-b, b]$) would declare the change equivalent to zero at that margin; rel.: $b$ divided by the absolute unconstrained gap (not given where it is below 0.005). The last two columns give the same for decision-level FDP. Margins are reported rather than tested against a pre-specified bound, so the table states how small a change the data can exclude.
 
 | **Dataset** | **Model** | **$\mathcal R$ / $\mathcal W$ / score gap** | **FDP** | **corr. with U** | **mean abs. score change** | **changed decisions** |
 |---|---|---|---|---|---|---|
@@ -547,7 +564,7 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 
 : Adult without the census sampling weight fnlwgt (FairTSK, test data, means over 10 splits; $\mathcal R$, $\mathcal W$ and the gap at score level).
 
-**Calibration.** Without a penalty, FairTSK and the DNN are equally well calibrated (ECE 0.010–0.012 on Adult, 0.035–0.038 on COMPAS). The parity penalty worsens calibration within groups for both, as expected when parity is enforced against unequal base rates: on Adult the within-group ECE rises from 0.016–0.019 to 0.066–0.106 at $\lambda_f = 10$, while the overall ECE stays below 0.02 (Table S26).
+**Calibration.** Without a penalty, FairTSK and the DNN are equally well calibrated (ECE 0.010–0.012 on Adult, 0.035–0.038 on COMPAS). The parity penalty worsens calibration within groups for both, as expected when parity is enforced against unequal base rates: on Adult the within-group ECE rises from 0.016–0.019 to 0.066–0.106 at $\lambda_f = 10$, while the overall ECE stays below 0.02 (Table S27).
 
 | **Dataset** | **Model** | **Acc.** | **FDP** | **ECE** | **ECE group / rest** | **Brier** | **Bootstrap s.d.: gap / $\mathcal R$ / $\mathcal W$** |
 |---|---|---|---|---|---|---|---|
@@ -617,7 +634,7 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 | Adult, *young* | linear gate | −0.173 / −0.026 / 0.191 / 0.017 | −0.198 / −0.001 / 0.189 / 0.044 | −0.024 / −0.004 / 0.120 / 0.139 | −0.002 / −0.033 / 0.129 / 0.012 | −0.018 / −0.016 / 0.126 / 0.001 |
 | Adult, *young* | MLP experts, top-2 | −0.124 / −0.076 / 0.193 / 0.006 | −0.195 / −0.001 / 0.186 / 0.031 | −0.011 / −0.016 / 0.134 / 0.096 | −0.006 / −0.032 / 0.121 / 0.010 | −0.015 / −0.026 / 0.116 / 0.000 |
 
-: Mixtures of experts instead of fuzzy antecedents (16 experts; linear softmax gate with sigmoid-linear experts, or MLP experts with one hidden layer of 16 ReLU units and top-2 gating; load balancing, sparsity and training protocol of FairTSK; test data, means over splits). Each cell: $\mathcal R$ / $\mathcal W$ (score level) / decision-level FDP / compensation $K = \max(C, |\mathcal R| + |\mathcal W| - |\Delta_G|)$ (Section 6.6 of the main article). Under the rule-local penalty the shift of $\mathcal R$ is significant for both models on Adult, Adult with *young*, COMPAS and Census-KDD (paired Nadeau–Bengio $p \leq 0.013$; results/tables/moe_shift.csv in the code archive). With top-2 gating an expert can receive no members of a group; its group rate is then undefined and set to zero, which changes the split between $\mathcal R$ and $\mathcal W$ for that expert but not their sum (Theorem 1 holds for any value of an undefined rate).
+: Mixtures of experts instead of fuzzy antecedents (16 experts; linear softmax gate with sigmoid-linear experts, or MLP experts with one hidden layer of 16 ReLU units and top-2 gating; load balancing, sparsity and training protocol of FairTSK; test data, means over splits). Each cell: $\mathcal R$ / $\mathcal W$ (score level) / decision-level FDP / compensation $K = \max(C, |\mathcal R| + |\mathcal W| - |\Delta_G|)$ (Section 6.6 of the main article). Under the rule-local penalty the shift of $\mathcal R$ is significant for both models on Adult, Adult with *young*, COMPAS and Census-KDD (paired Nadeau–Bengio $p \leq 0.013$; results/tables/moe_shift.csv in the code archive). With top-2 gating an expert can receive no members of a group; its group rate is then undefined and set to zero, which changes the split between $\mathcal R$ and $\mathcal W$ for that expert, its shares and the penalty values, but not the sum $\mathcal R + \mathcal W$ (Theorem 1 holds for any value of an undefined rate).
 
 \needspace{16\baselineskip}
 
@@ -632,7 +649,7 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 
 : Fit and decomposition of first-order (FairTSK, $\lambda_f = 0$), rule-local (FairTSK-rule, $\lambda = 100$) and zero-order (FairTSK-0, $\lambda_f = 0$) rule bases (test data, means over 10 splits; s.d. of the log-loss at most 0.007). Cons. norm (mean ± s.d.): usage-weighted Euclidean norm of the consequent slopes per standard deviation of each input. $\mathcal R$ / $\mathcal W$ at score level with the midpoint weights of (4); reference ¬G: rates of ¬G in $\mathcal R$ and coverage of G in $\mathcal W$; reference G: the converse. All three sum to the gap.
 
-**Sanity checks.** In the three audited models of Table 6 of the main article, the rule shares sum to the directly computed score-level gap to four decimals, and the bound of Proposition 3 held in all 980 synthetic runs (largest ratio of deviation to bound 0.67). Lemma 1, Proposition 3 and Corollary 2 were also checked numerically on 2,000 random instances without violation. These checks verify the code, not the results.
+**Sanity checks.** In the three audited models of Table 5 of the main article, the rule shares sum to the directly computed score-level gap to four decimals, and the bound of Proposition 3 held in all 980 synthetic runs (largest ratio of deviation to bound 0.67). Lemma 1, Proposition 3 and Corollary 2 were also checked numerically on 2,000 random instances without violation. These checks verify the code, not the results.
 
 # Synthetic study: design and alignment of Theorem 2 with training
 
@@ -723,6 +740,27 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 
 : Synthetic data ($\rho = 0.6$, trainable antecedents, rule-local penalty $\lambda = 100$, mean over 5 seeds). "Plain": log-loss and rule-local penalty only, 100 epochs, last iterate; "regularised": objective (3) with early stopping. $\Psi(f')$ and $\delta$: regulariser value of the zero-order reference and optimisation gap of Corollary 3 (both in nats), with $\Omega(f') = 0$ as Lemma 1(b) requires; certificate: the bound of Corollary 3 on $|\Delta_G(\hat f) - \Delta_G(\eta)|$. The certificate is computed with $\delta$ measured after training, so it cannot fail; the table is an accounting of how much of it the regulariser and the optimisation gap use. The largest ratio of deviation to certificate was 0.21.
 
+| **Scenario** | $L$ | **Protocol** | **Certificate** | **Guaranteed gap** | **Guaranteed routing** | **Observed** $\mathcal R$ |
+|---|---|---|---|---|---|---|
+| linear | 2 | plain | 0.042 | 0.160–0.195 | 0.156–0.194 | −0.216 |
+| linear | 4 | plain | 0.049 | 0.157–0.191 | 0.153–0.189 | −0.217 |
+| linear | 8 | plain | 0.063 | 0.138–0.176 | 0.133–0.173 | −0.216 |
+| linear | 16 | plain | 0.071 | 0.129–0.165 | 0.124–0.162 | −0.216 |
+| linear | 2 | regularised | 0.105 | 0.113–0.117 | 0.106–0.110 | −0.220 |
+| linear | 4 | regularised | 0.126 | 0.064–0.112 | 0.054–0.105 | −0.219 |
+| linear | 8 | regularised | 0.126 | 0.070–0.113 | 0.061–0.107 | −0.218 |
+| linear | 16 | regularised | 0.113 | 0.094–0.116 | 0.086–0.109 | −0.218 |
+| nonlinear | 2 | plain | 0.606 | 0 (vacuous) | 0 (vacuous) | −0.125 |
+| nonlinear | 4 | plain | 0.202 | 0.000–0.031 | 0.000–0.020 | −0.195 |
+| nonlinear | 8 | plain | 0.155 | 0.000–0.105 | 0.000–0.099 | −0.194 |
+| nonlinear | 16 | plain | 0.117 | 0.032–0.112 | 0.021–0.107 | −0.196 |
+| nonlinear | 2 | regularised | 0.642 | 0 (vacuous) | 0 (vacuous) | −0.113 |
+| nonlinear | 4 | regularised | 0.323 | 0 (vacuous) | 0 (vacuous) | −0.188 |
+| nonlinear | 8 | regularised | 0.181 | 0.012–0.028 | 0.000–0.017 | −0.195 |
+| nonlinear | 16 | regularised | 0.176 | 0.000–0.039 | 0.000–0.029 | −0.195 |
+
+: What Corollary 3 guarantees for the runs of Table S35. Certificate as in Table S35 (mean over seeds); guaranteed gap and guaranteed routing: minimum–maximum over the seeds of the per-run lower bounds $[|\Delta_G(\eta)| - \text{certificate}]_+$ on $|\Delta_G(\hat f)|$ and $[|\Delta_G(\eta)| - \text{certificate} - \sqrt{\tilde\varepsilon/\lambda}]_+$ on $|\mathcal R(\hat f)|$ (Corollary 3 with Theorem 2(ii) and (iv)); 0 means that the bound is vacuous. Observed $\mathcal R$: routing term after training, mean over seeds ($|\Delta_G(\eta)| = 0.22$ in the linear and 0.20 in the nonlinear scenario).
+
 # Compensation under the total, share and split-share penalties
 
 | **Dataset** | **Penalty** | **λ** | **abs. score-level gap** | $C$**, centred at** $\mathbb{E}[f]$ | $C_{\min}$ | $\mathbb{E}[f]$ | **minimising** $c$ |
@@ -740,7 +778,7 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 | Adult, *young* | total | 10 | 0.028 | 0.116 | 0.063 | 0.261 | 0.516 |
 | Adult, *young* | total | 30 | 0.010 | 0.125 | 0.057 | 0.265 | 0.533 |
 
-: Compensation with the centring of Section 4.4 ($c = \mathbb E[f]$) and the convention-free $C_{\min} = \min_c \sum_l |s_l(c)| - |\Delta_G|$, FairTSK on Adult (sex) and Adult with *young*, $\lambda \in \{3, 10, 30\}$ (test data, means over 10 splits; the models are those of Table S36, retrained with the same seeds, which reproduces their $C$ to $10^{-7}$).
+: Compensation with the centring of Section 4.4 ($c = \mathbb E[f]$) and the convention-free $C_{\min} = \min_c \sum_l |s_l(c)| - |\Delta_G|$, FairTSK on Adult (sex) and Adult with *young*, $\lambda \in \{3, 10, 30\}$ (test data, means over 10 splits; the models are those of Table S38, retrained with the same seeds, which reproduces their $C$ to $10^{-7}$).
 
 | **Dataset** | **λ** | $K$ **T** | $K$ **S** | $C$ **S** | $K$ **RW** ($p$) | $C_{RW}$ **RW** | **gap T** | **gap S** | **gap RW** | **acc T** | **acc RW** ($p$) | **FDP T** | **FDP RW** ($p$) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -817,7 +855,7 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 | COMPAS | total (30) | 0.633 | 0.125 | 0.014 | 0.017 | 0.049 | 0.0134 |
 | COMPAS | split-share (30) | 0.617 | 0.110 | 0.000 | 0.000 | 0.036 | 0.0134 |
 | | T − RW (10) | | −0.001 (0.905) | | | +0.010 (0.159) | +0.0011 (0.677) |
-| | T − RW (30) | | +0.015 (0.481) | | | +0.013 (0.252) | −0.0000 (0.999) |
+| | T − RW (30) | | +0.015 (0.481) | | | +0.013 (0.252) | 0.0000 (0.999) |
 
 : Subgroup disparity on a partition that the model did not learn: 16 k-means cells fitted on the training inputs of each split. Subgroup mean: mean over cells of the absolute decision-level gap in the cell, weighted by the cell's share of the test data; subgroup max: largest product of a cell's share and its absolute gap, a cell-wise analogue of the $\gamma$-unfairness of Kearns et al. \citeyearpar{kearns}, which compares a subgroup's rate with the overall rate. $K$ and $C_{RW}$ as in Section 6.6. T − RW: paired difference, total minus split-share penalty, with the Nadeau–Bengio corrected $p$ (not adjusted for multiplicity). Test data, means over 10 splits.
 
@@ -841,7 +879,7 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 | COMPAS | split-share (30) | 0.617 | 0.110 | 0.017 | 0.000 | 0.000 | 0.620 | 0.115 |
 | COMPAS | max-share (100) | 0.681 | 0.230 | 0.114 | 0.000 | 0.000 | 0.691 | 0.243 |
 | COMPAS | max-share (1000) | 0.677 | 0.210 | 0.092 | 0.000 | 0.000 | 0.685 | 0.224 |
-| COMPAS | max-share (3000) | 0.668 | 0.191 | 0.066 | 0.000 | −0.000 | 0.671 | 0.202 |
+| COMPAS | max-share (3000) | 0.668 | 0.191 | 0.066 | 0.000 | 0.000 | 0.671 | 0.202 |
 | COMPAS | max-share (10000) | 0.629 | 0.141 | 0.028 | 0.000 | 0.000 | 0.626 | 0.142 |
 | COMPAS | max-share (30000) | 0.573 | 0.038 | 0.009 | 0.000 | 0.000 | 0.571 | 0.041 |
 
@@ -878,7 +916,7 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 
 : Compact rule bases with $k = 3$ antecedents per rule, ranked by $\varrho_{lj}$ (unconstrained and $\lambda_f = 10$ models, 3 splits). Fidelity: agreement of test decisions with the full model; abs. Δgap: absolute change of the score-level gap; contribution corr.: correlation of the 16 centred rule shares before and after compaction; top-4 overlap: share of the four largest-share rules that remain among the four largest. Active rules and consequent weights: selected first-order models.
 
-Compact rule bases keep the decisions of first-order models (mean fidelity 0.983) and the total gap (mean absolute change 0.004), but not the rule-level attribution: the shares correlate at 0.86 (first-order) and 0.53 (zero-order), the four largest-share rules are preserved in 82% and 52% of cases, and for zero-order models on Bank and Adult the correlation is −0.01 and 0.12. Ranking antecedents by $\varrho_{lj}$ instead of the non-identifiable gate leaves first-order fidelity unchanged (0.983 versus 0.984) and raises zero-order fidelity from 0.859 to 0.880. Compacting the consequents instead (the five terms with the largest $|a_{lj}|\,\mathrm{sd}(x_j)$ per rule) is less faithful (fidelity 0.84, share correlation 0.69, top-4 overlap 0.61) than compacting the antecedents (0.98, 0.87, 0.78 on this comparison, which uses splits 0–4 and $\lambda_f \in \{0, 10\}$, whereas Table S40 averages over its own runs: 0.983, 0.86, 0.82), and compacting both is worse still (0.83, 0.58, 0.53). Audits should therefore be computed on the full model.
+Compact rule bases keep the decisions of first-order models (mean fidelity 0.983) and the total gap (mean absolute change 0.004), but not the rule-level attribution: the shares correlate at 0.86 (first-order) and 0.53 (zero-order), the four largest-share rules are preserved in 82% and 52% of cases, and for zero-order models on Bank and Adult the correlation is −0.01 and 0.12. Ranking antecedents by $\varrho_{lj}$ instead of the non-identifiable gate leaves first-order fidelity unchanged (0.983 versus 0.984) and raises zero-order fidelity from 0.859 to 0.880. Compacting the consequents instead (the five terms with the largest $|a_{lj}|\,\mathrm{sd}(x_j)$ per rule) is less faithful (fidelity 0.84, share correlation 0.69, top-4 overlap 0.61) than compacting the antecedents (0.98, 0.87, 0.78 on this comparison, which uses splits 0–4 and $\lambda_f \in \{0, 10\}$, whereas Table S42 averages over its own runs: 0.983, 0.86, 0.82), and compacting both is worse still (0.83, 0.58, 0.53). Audits should therefore be computed on the full model.
 
 | **Dataset** | $d$ | **λ** | **FairTSK: across splits (Spearman / top-5)** | **FairTSK: across L (Spearman / top-5)** | **Fair tree: across splits (Spearman / top-5)** | **Chance top-5** | **Most important features (FairTSK, L = 16)** |
 |---|---|---|---|---|---|---|---|

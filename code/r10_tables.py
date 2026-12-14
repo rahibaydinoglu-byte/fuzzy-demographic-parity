@@ -34,17 +34,17 @@ rows = ['| **Dataset** | **Penalty (λ)** | **acc.** | **FDP** | **$K$** | **$C_
 for ds in DS:
     for mo, lab in (('U', 'none'), ('RL', 'rule-local (100)'), ('T10', 'total (10)'), ('RW10', 'split-share (10)'), ('T30', 'total (30)'), ('RW30', 'split-share (30)')):
         r = m.loc[(ds, mo)]
-        rows.append(f'| {DSN.get(ds, ds)} | {lab} | {r.te_acc:.3f} | {r.te_fdp:.3f} | {r.K:.3f} | {r.C_RW:.3f} | {r.sub_mean:.3f} | {r.sub_gamma:.4f} |')
+        rows.append(f'| {DSN.get(ds, ds)} | {lab} | {r.te_acc:.3f} | {r.te_fdp:.3f} | {abs(r.K):.3f} | {abs(r.C_RW) if abs(r.C_RW) < 5e-4 else r.C_RW:.3f} | {r.sub_mean:.3f} | {r.sub_gamma:.4f} |')
     for lam in (10, 30):
         a = paired(ds, f'T{lam}', f'RW{lam}', 'sub_mean'); b = paired(ds, f'T{lam}', f'RW{lam}', 'sub_gamma'); c = paired(ds, f'T{lam}', f'RW{lam}', 'te_fdp')
-        rows.append(f'| | T − RW ({lam}) | | {f3(c[0])} ({fp(c[1])}) | | | {f3(a[0])} ({fp(a[1])}) | {a[0]*0 + b[0]:+.4f} ({fp(b[1])}) |')
+        rows.append(f'| | T − RW ({lam}) | | {f3(c[0])} ({fp(c[1])}) | | | {f3(a[0])} ({fp(a[1])}) | {('0.0000' if abs(b[0]) < 5e-5 else f'{b[0]:+.4f}')} ({fp(b[1])}) |')
 open(f'{OUT}/r10_sub.md', 'w').write(neg('\n'.join(rows)) + '\n'); print('\n'.join(rows))
 # 3. max-share penalty
 rows = ['| **Dataset** | **Penalty (λ)** | **acc.** | **FDP** | **abs. score gap** | **$K$** | **$C_{RW}$** | **val. acc.** | **val. FDP** |', '|---|---|---|---|---|---|---|---|---|']
 for ds in DS:
     for mo in ['RW10', 'RW30'] + [f'MAX{l}' for l in (100, 1000, 3000, 10000, 30000)]:
         r = m.loc[(ds, mo)]; lab = ('split-share' if mo.startswith('RW') else 'max-share') + f' ({mo[2:] if mo.startswith("RW") else mo[3:]})'
-        rows.append(f'| {DSN.get(ds, ds)} | {lab} | {r.te_acc:.3f} | {r.te_fdp:.3f} | {abs(r.gap):.3f} | {r.K:.3f} | {r.C_RW:.3f} | {r.va_acc:.3f} | {r.va_fdp:.3f} |')
+        rows.append(f'| {DSN.get(ds, ds)} | {lab} | {r.te_acc:.3f} | {r.te_fdp:.3f} | {abs(r.gap):.3f} | {abs(r.K):.3f} | {abs(r.C_RW) if abs(r.C_RW) < 5e-4 else r.C_RW:.3f} | {r.va_acc:.3f} | {r.va_fdp:.3f} |')
 open(f'{OUT}/r10_max.md', 'w').write(neg('\n'.join(rows)) + '\n'); print('\n'.join(rows))
 # 4. load balancing
 rows = ['| **Dataset** | **Model** | **load balancing** | **acc.** | **FDP** | **$\\mathcal R$** | **$\\mathcal W$** | **score gap** |', '|---|---|---|---|---|---|---|---|']

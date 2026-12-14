@@ -9,7 +9,7 @@ INIT = re.compile(r"^[A-ZÀ-Ý][A-ZÀ-Ý\-]*$")
 def _authors(k):
     a = re.match(r'^(.*?) \((\d{4})\)', REFS[k]).group(1).replace(' (eds)', '')
     if k in OVERRIDE: return [OVERRIDE[k]], False
-    etal = a.endswith(' et al'); a = a[:-6] if etal else a
+    etal = a.endswith(' et al'); a = a[:-6].rstrip(',') if etal else a
     sur = []
     for p in a.split(', '):
         w = p.split()

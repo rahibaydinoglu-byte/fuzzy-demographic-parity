@@ -108,7 +108,7 @@ def to_tex(md, name):
     k = [0]
     def spec(m):
         wd, small = WIDTHS[k[0]]; k[0] += 1
-        return ('\\begingroup\\fontsize{6}{7.2}\\selectfont\\setlength{\\tabcolsep}{2pt}' if small else '\\begingroup\\footnotesize\\setlength{\\tabcolsep}{3pt}') + '\\begin{longtable}[]{@{}' + ''.join('>{\\raggedright\\arraybackslash}p{%.1fpt}' % x for x in wd) + '@{}}'
+        return ('\\begingroup\\fontsize{6.5}{7.8}\\selectfont\\setlength{\\tabcolsep}{2pt}' if small else '\\begingroup\\footnotesize\\setlength{\\tabcolsep}{3pt}') + '\\begin{longtable}[]{@{}' + ''.join('>{\\raggedright\\arraybackslash}p{%.1fpt}' % x for x in wd) + '@{}}'
     t = re.sub(r'\\begin\{longtable\}\[\]\{@\{\}.*?@\{\}\}', spec, t, flags=re.S)
     assert k[0] == len(WIDTHS), (k[0], len(WIDTHS))
     t = t.replace('\\begin{minipage}[b]{\\linewidth}\\raggedright\n', '\\begin{minipage}[b]{\\linewidth}\\raggedright\\hspace{0pt}').replace('\\end{longtable}', '\\end{longtable}\\endgroup')

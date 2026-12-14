@@ -14,7 +14,7 @@ def ci(x, level):
     return x.mean() - t * se, x.mean() + t * se
 def f3(v): s = f'{v:+.3f}'; return '0.000' if s in ('+0.000', '-0.000') else s
 d = pd.read_csv(f'{R}/main_all.csv'); d['lam'] = d.cfg.apply(lambda c: json.loads(c).get('lam', 0)); d['gap'] = d.routing + d.within
-rows = ['| **Dataset** | **λ** | **unconstr. gap** | **Δ gap [95% CI]** | **$d_z$** | **margin $\\delta$ (rel.)** | **Δ FDP [95% CI]** | **margin $\\delta$** |',
+rows = ['| **Dataset** | **λ** | **unconstr. gap** | **Δ gap [95% CI]** | **$d_z$** | **margin $b$ (rel.)** | **Δ FDP [95% CI]** | **margin $b$** |',
         '|---|---|---|---|---|---|---|---|']; recs = []
 for ds in DS:
     u = d[(d.dataset == ds) & (d.method == 'ZadehNet-noFair')].set_index('seed')
