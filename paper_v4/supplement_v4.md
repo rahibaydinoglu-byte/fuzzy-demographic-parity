@@ -944,9 +944,9 @@ On Census-KDD ($d = 469$), the epoch time with 16 rules grows from 0.043 s at $n
 
 # S10. Replication on Folktables ACSIncome
 
-The ACSIncome task of Folktables (Ding et al. 2021) was built with folktables 0.0.12 from the 2018 American Community Survey 1-year person file for California (195,665 persons; the Folktables filter keeps persons over 16 with income above 100 USD and positive working hours; favourable outcome: income above 50,000 USD, base rate 0.41). Inputs: age, class of worker, education, marital status, occupation, place of birth, relationship, hours worked per week, race and (for the group *young*) sex; categorical codes are one-hot encoded (about 780 encoded features). The protected group is sex (women; sex is then not an input) or the fuzzy group *young* of Section 3 (age is then not an input). The protocol is that of Census-KDD: 10 random splits, each with stratified subsamples of 60,000 training, 20,000 validation and 20,000 test instances, FairTSK with $L = 16$ and the regularisers and early stopping of Section 5.
+The ACSIncome task of Folktables (Ding et al. 2021) was built with folktables 0.0.12 from the 2018 American Community Survey 1-year person file for California (195,665 persons; the Folktables filter keeps persons over 16 with income above 100 USD and positive working hours; favourable outcome: income above 50,000 USD, base rate 0.41). Inputs: age, class of worker, education, marital status, occupation, place of birth, relationship, hours worked per week, race and (for the group *young*) sex; categorical codes are one-hot encoded (about 780 encoded features). The protected group is sex (women; sex is then not an input) or the fuzzy group *young* of Section 3 (age is then not an input). The subsampling is that of Census-KDD, with 10 random splits instead of 5, each with stratified subsamples of 60,000 training, 20,000 validation and 20,000 test instances, FairTSK with $L = 16$ and the regularisers and early stopping of Section 5.
 
-**Table S46** Displacement on ACSIncome (FairTSK, test data, means over 10 splits). U: unconstrained; RL: rule-local penalty; T: total penalty. $\mathcal R$, $\mathcal W$ and the gap at score level; retained: score-level gap divided by that of U. Corr. with U and changed decisions: agreement with U of the same split, as in Table S24. Paired tests are in Table S47.
+**Table S46** Displacement on ACSIncome (FairTSK, test data, means over 10 splits). U: unconstrained; RL: rule-local penalty; T: total penalty. $\mathcal R$, $\mathcal W$ and the gap at score level; retained: score-level gap divided by that of U. Corr. with U and changed decisions: agreement with U of the same split, as in Table S24. Paired tests, including agreement relative to the reseeded model, are in Table S47.
 
 | **Group** | **Model** | **acc.** | **FDP** | $\mathcal R$ | $\mathcal W$ | **score gap** | **retained** | **corr. with U** | **changed decisions** |
 |---|---|---|---|---|---|---|---|---|---|
@@ -961,18 +961,18 @@ The ACSIncome task of Folktables (Ding et al. 2021) was built with folktables 0.
 | *young* | RL, λ=100 | 0.815 | 0.297 | −0.256 | 0.000 | −0.255 | 0.98 | 0.985 | 4.3% |
 | *young* | T, λ=10 | 0.785 | 0.127 | −0.047 | +0.021 | −0.026 | 0.10 | 0.867 | 10.9% |
 
-**Table S47** Paired changes from U of the same split on ACSIncome (models as in Table S46), with the Nadeau–Bengio corrected $p$. 90% CI of Δ score gap: corrected 90% confidence interval of the change of the signed score-level gap; rel.: its largest absolute end divided by the absolute score-level gap of U.
+**Table S47** Paired changes from U of the same split on ACSIncome (models as in Table S46), with the Nadeau–Bengio corrected $p$. 90% CI of Δ score gap: corrected 90% confidence interval of the change of the signed score-level gap; rel.: its largest absolute end divided by the absolute score-level gap of U. Δ corr. and Δ changed decisions vs U2: paired difference from the reseeded unconstrained model in the correlation with U and in the share of decisions that differ from U.
 
-| **Group** | **Model** | **Δ$\mathcal R$** ($p$) | **Δ abs. score gap** ($p$) | **90% CI of Δ score gap** | **rel.** |
-|---|---|---|---|---|---|
-| sex | U, other seed | −0.002 (0.541) | +0.001 (0.733) | [−0.004, +0.002] | 0.05 |
-| sex | RL, λ=30 | −0.024 (< 0.001) | −0.012 (< 0.001) | [+0.008, +0.017] | 0.23 |
-| sex | RL, λ=100 | −0.035 (< 0.001) | −0.002 (0.097) | [0.000, +0.004] | 0.06 |
-| sex | T, λ=10 | +0.010 (< 0.001) | −0.056 (< 0.001) | [+0.052, +0.060] | 0.81 |
-| *young* | U, other seed | −0.003 (0.311) | −0.001 (0.644) | [−0.003, +0.004] | 0.02 |
-| *young* | RL, λ=30 | −0.184 (< 0.001) | −0.006 (0.098) | [0.000, +0.012] | 0.05 |
-| *young* | RL, λ=100 | −0.185 (< 0.001) | −0.006 (0.043) | [+0.001, +0.011] | 0.04 |
-| *young* | T, λ=10 | +0.023 (0.001) | −0.235 (< 0.001) | [+0.227, +0.243] | 0.93 |
+| **Group** | **Model** | **Δ$\mathcal R$** ($p$) | **Δ abs. score gap** ($p$) | **90% CI of Δ score gap** | **rel.** | **Δ corr. vs U2** ($p$) | **Δ changed decisions vs U2** ($p$) |
+|---|---|---|---|---|---|---|---|
+| sex | U, other seed | −0.002 (0.541) | +0.001 (0.733) | [−0.004, +0.002] | 0.05 | — | — |
+| sex | RL, λ=30 | −0.024 (< 0.001) | −0.012 (< 0.001) | [+0.008, +0.017] | 0.23 | −0.005 (< 0.001) | +1.0 pts (0.001) |
+| sex | RL, λ=100 | −0.035 (< 0.001) | −0.002 (0.097) | [0.000, +0.004] | 0.06 | −0.008 (< 0.001) | +1.6 pts (< 0.001) |
+| sex | T, λ=10 | +0.010 (< 0.001) | −0.056 (< 0.001) | [+0.052, +0.060] | 0.81 | −0.014 (< 0.001) | +2.9 pts (< 0.001) |
+| *young* | U, other seed | −0.003 (0.311) | −0.001 (0.644) | [−0.003, +0.004] | 0.02 | — | — |
+| *young* | RL, λ=30 | −0.184 (< 0.001) | −0.006 (0.098) | [0.000, +0.012] | 0.05 | −0.009 (< 0.001) | +1.9 pts (0.001) |
+| *young* | RL, λ=100 | −0.185 (< 0.001) | −0.006 (0.043) | [+0.001, +0.011] | 0.04 | −0.011 (< 0.001) | +2.3 pts (< 0.001) |
+| *young* | T, λ=10 | +0.023 (0.001) | −0.235 (< 0.001) | [+0.227, +0.243] | 0.93 | −0.130 (< 0.001) | +8.9 pts (< 0.001) |
 
 **Table S48** Total (T), share (S, $\lambda = 10$ only) and split-share (RW) penalties on ACSIncome (FairTSK, test data, means over 10 splits). $K$ and $C_{RW}$ as in Section 6.6 of the main article; within-cell gap: mean over 16 k-means cells of the absolute decision-level gap, weighted by the cell's share, as in Table S39. $p$: paired Nadeau–Bengio test, total minus split-share; not adjusted for multiplicity.
 

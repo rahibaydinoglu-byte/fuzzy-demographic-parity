@@ -22,8 +22,12 @@ def neg(s): return re.sub(r'(?<![A-Za-z0-9*])-(?=\d)', '−', s)
 def per(ds, m): return d[(d.dataset == ds) & (d.model == m)].set_index('seed').sort_index()
 d.groupby(['dataset', 'model']).mean(numeric_only=True).to_csv(f'{R}/tables/r11_summary.csv')
 DSS = {'ACSIncome': 'sex', 'ACSIncomeAge': '*young*'}
+def agree(ds, m):
+    if m == 'U2': return '— | —'
+    r, v = per(ds, m), per(ds, 'U2'); dc = r.corr_U - v.corr_U; df = r.flip_U - v.flip_U
+    return f'{f3(dc.mean())} ({fp(nbp(dc))}) | {100 * df.mean():+.1f} pts ({fp(nbp(df))})'
 rows = ['| **Group** | **Model** | **acc.** | **FDP** | $\\mathcal R$ | $\\mathcal W$ | **score gap** | **retained** | **corr. with U** | **changed decisions** |', '|---|---|---|---|---|---|---|---|---|---|']
-rows2 = ['| **Group** | **Model** | **Δ$\\mathcal R$** ($p$) | **Δ abs. score gap** ($p$) | **90% CI of Δ score gap** | **rel.** |', '|---|---|---|---|---|---|']
+rows2 = ['| **Group** | **Model** | **Δ$\\mathcal R$** ($p$) | **Δ abs. score gap** ($p$) | **90% CI of Δ score gap** | **rel.** | **Δ corr. vs U2** ($p$) | **Δ changed decisions vs U2** ($p$) |', '|---|---|---|---|---|---|---|---|']
 for ds in DS:
     u = per(ds, 'U')
     for m, lab in (('U', 'U'), ('U2', 'U, other seed'), ('RL30', 'RL, λ=30'), ('RL', 'RL, λ=100'), ('T10', 'T, λ=10')):
@@ -34,7 +38,7 @@ for ds in DS:
         else:
             dR = r.routing - u.routing; dG = r.gap.abs() - u.gap.abs(); dg = r.gap - u.gap; lo, hi = ci(dg, .90); b = max(abs(lo), abs(hi))
             cells += [f'{r.gap.mean() / u.gap.mean():.2f}', f'{r.corr_U.mean():.3f}', f'{100 * r.flip_U.mean():.1f}%']
-            rows2.append(f'| {DSS[ds]} | {lab} | {f3(dR.mean())} ({fp(nbp(dR))}) | {f3(dG.mean())} ({fp(nbp(dG))}) | [{f3(lo)}, {f3(hi)}] | {b / abs(u.gap.mean()):.2f} |')
+            rows2.append(f'| {DSS[ds]} | {lab} | {f3(dR.mean())} ({fp(nbp(dR))}) | {f3(dG.mean())} ({fp(nbp(dG))}) | [{f3(lo)}, {f3(hi)}] | {b / abs(u.gap.mean()):.2f} | {agree(ds, m)} |')
         rows.append('| ' + ' | '.join(cells) + ' |')
 open(f'{OUT}/acs_disp.md', 'w').write(neg('\n'.join(rows)) + '\n'); print('\n'.join(rows))
 open(f'{OUT}/acs_test.md', 'w').write(neg('\n'.join(rows2)) + '\n'); print('\n'.join(rows2))

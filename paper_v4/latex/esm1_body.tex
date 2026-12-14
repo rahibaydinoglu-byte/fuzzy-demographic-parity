@@ -3045,7 +3045,7 @@ On Census-KDD (\(d = 469\)), the epoch time with 16 rules grows from 0.043 s at 
 \hypertarget{replication-on-folktables-acsincome}{%
 \section{Replication on Folktables ACSIncome}\label{replication-on-folktables-acsincome}}
 
-The ACSIncome task of Folktables \citep{ding} was built with folktables 0.0.12 from the 2018 American Community Survey 1-year person file for California (195,665 persons; the Folktables filter keeps persons over 16 with income above 100 USD and positive working hours; favourable outcome: income above 50,000 USD, base rate 0.41). Inputs: age, class of worker, education, marital status, occupation, place of birth, relationship, hours worked per week, race and (for the group \emph{young}) sex; categorical codes are one-hot encoded (about 780 encoded features). The protected group is sex (women; sex is then not an input) or the fuzzy group \emph{young} of Section 3 (age is then not an input). The protocol is that of Census-KDD: 10 random splits, each with stratified subsamples of 60,000 training, 20,000 validation and 20,000 test instances, FairTSK with \(L = 16\) and the regularisers and early stopping of Section 5.
+The ACSIncome task of Folktables \citep{ding} was built with folktables 0.0.12 from the 2018 American Community Survey 1-year person file for California (195,665 persons; the Folktables filter keeps persons over 16 with income above 100 USD and positive working hours; favourable outcome: income above 50,000 USD, base rate 0.41). Inputs: age, class of worker, education, marital status, occupation, place of birth, relationship, hours worked per week, race and (for the group \emph{young}) sex; categorical codes are one-hot encoded (about 780 encoded features). The protected group is sex (women; sex is then not an input) or the fuzzy group \emph{young} of Section 3 (age is then not an input). The subsampling is that of Census-KDD, with 10 random splits instead of 5, each with stratified subsamples of 60,000 training, 20,000 validation and 20,000 test instances, FairTSK with \(L = 16\) and the regularisers and early stopping of Section 5.
 
 \needspace{20\baselineskip}
 
@@ -3060,7 +3060,7 @@ The ACSIncome task of Folktables \citep{ding} was built with folktables 0.0.12 f
   >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}@{}}
-\caption{Displacement on ACSIncome (FairTSK, test data, means over 10 splits). U: unconstrained; RL: rule-local penalty; T: total penalty. \(\mathcal R\), \(\mathcal W\) and the gap at score level; retained: score-level gap divided by that of U. Corr. with U and changed decisions: agreement with U of the same split, as in Table S24. Paired tests are in Table S47.}\tabularnewline
+\caption{Displacement on ACSIncome (FairTSK, test data, means over 10 splits). U: unconstrained; RL: rule-local penalty; T: total penalty. \(\mathcal R\), \(\mathcal W\) and the gap at score level; retained: score-level gap divided by that of U. Corr. with U and changed decisions: agreement with U of the same split, as in Table S24. Paired tests, including agreement relative to the reseeded model, are in Table S47.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Group}
@@ -3126,13 +3126,15 @@ sex & T, λ=10 & 0.816 & 0.022 & −0.028 & +0.010 & −0.018 & 0.24 & 0.981 & 5
 \needspace{18\baselineskip}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
-\caption{Paired changes from U of the same split on ACSIncome (models as in Table S46), with the Nadeau--Bengio corrected \(p\). 90\% CI of Δ score gap: corrected 90\% confidence interval of the change of the signed score-level gap; rel.: its largest absolute end divided by the absolute score-level gap of U.}\tabularnewline
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}@{}}
+\caption{Paired changes from U of the same split on ACSIncome (models as in Table S46), with the Nadeau--Bengio corrected \(p\). 90\% CI of Δ score gap: corrected 90\% confidence interval of the change of the signed score-level gap; rel.: its largest absolute end divided by the absolute score-level gap of U. Δ corr. and Δ changed decisions vs U2: paired difference from the reseeded unconstrained model in the correlation with U and in the share of decisions that differ from U.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Group}
@@ -3146,6 +3148,10 @@ sex & T, λ=10 & 0.816 & 0.022 & −0.028 & +0.010 & −0.018 & 0.24 & 0.981 & 5
 \textbf{90\% CI of Δ score gap}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{rel.}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Δ corr. vs U2} (\(p\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Δ changed decisions vs U2} (\(p\))
 \end{minipage} \\
 \midrule\noalign{}
 \endfirsthead
@@ -3162,19 +3168,23 @@ sex & T, λ=10 & 0.816 & 0.022 & −0.028 & +0.010 & −0.018 & 0.24 & 0.981 & 5
 \textbf{90\% CI of Δ score gap}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{rel.}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Δ corr. vs U2} (\(p\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Δ changed decisions vs U2} (\(p\))
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-sex & U, other seed & −0.002 (0.541) & +0.001 (0.733) & {[}−0.004, +0.002{]} & 0.05 \\
-sex & RL, λ=30 & −0.024 (\textless{} 0.001) & −0.012 (\textless{} 0.001) & {[}+0.008, +0.017{]} & 0.23 \\
-sex & RL, λ=100 & −0.035 (\textless{} 0.001) & −0.002 (0.097) & {[}0.000, +0.004{]} & 0.06 \\
-sex & T, λ=10 & +0.010 (\textless{} 0.001) & −0.056 (\textless{} 0.001) & {[}+0.052, +0.060{]} & 0.81 \\
-\emph{young} & U, other seed & −0.003 (0.311) & −0.001 (0.644) & {[}−0.003, +0.004{]} & 0.02 \\
-\emph{young} & RL, λ=30 & −0.184 (\textless{} 0.001) & −0.006 (0.098) & {[}0.000, +0.012{]} & 0.05 \\
-\emph{young} & RL, λ=100 & −0.185 (\textless{} 0.001) & −0.006 (0.043) & {[}+0.001, +0.011{]} & 0.04 \\
-\emph{young} & T, λ=10 & +0.023 (0.001) & −0.235 (\textless{} 0.001) & {[}+0.227, +0.243{]} & 0.93 \\
+sex & U, other seed & −0.002 (0.541) & +0.001 (0.733) & {[}−0.004, +0.002{]} & 0.05 & --- & --- \\
+sex & RL, λ=30 & −0.024 (\textless{} 0.001) & −0.012 (\textless{} 0.001) & {[}+0.008, +0.017{]} & 0.23 & −0.005 (\textless{} 0.001) & +1.0 pts (0.001) \\
+sex & RL, λ=100 & −0.035 (\textless{} 0.001) & −0.002 (0.097) & {[}0.000, +0.004{]} & 0.06 & −0.008 (\textless{} 0.001) & +1.6 pts (\textless{} 0.001) \\
+sex & T, λ=10 & +0.010 (\textless{} 0.001) & −0.056 (\textless{} 0.001) & {[}+0.052, +0.060{]} & 0.81 & −0.014 (\textless{} 0.001) & +2.9 pts (\textless{} 0.001) \\
+\emph{young} & U, other seed & −0.003 (0.311) & −0.001 (0.644) & {[}−0.003, +0.004{]} & 0.02 & --- & --- \\
+\emph{young} & RL, λ=30 & −0.184 (\textless{} 0.001) & −0.006 (0.098) & {[}0.000, +0.012{]} & 0.05 & −0.009 (\textless{} 0.001) & +1.9 pts (0.001) \\
+\emph{young} & RL, λ=100 & −0.185 (\textless{} 0.001) & −0.006 (0.043) & {[}+0.001, +0.011{]} & 0.04 & −0.011 (\textless{} 0.001) & +2.3 pts (\textless{} 0.001) \\
+\emph{young} & T, λ=10 & +0.023 (0.001) & −0.235 (\textless{} 0.001) & {[}+0.227, +0.243{]} & 0.93 & −0.130 (\textless{} 0.001) & +8.9 pts (\textless{} 0.001) \\
 \end{longtable}
 
 \needspace{16\baselineskip}
