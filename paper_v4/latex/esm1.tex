@@ -2083,7 +2083,133 @@ On Census-KDD (\(d = 469\)), the epoch time with 16 rules grows from 0.043 s at 
 \caption{Training time per epoch versus the number of instances (Census-KDD, d = 469) and versus input dimension (synthetic, n = 20,000), log--log axes}
 \end{figure}
 
+\hypertarget{replication-on-folktables-acsincome}{%
+\section{Replication on Folktables ACSIncome}\label{replication-on-folktables-acsincome}}
+
+The ACSIncome task of Folktables \citep{ding} was built with folktables 0.0.12 from the 2018 American Community Survey 1-year person file for California (195,665 persons; the Folktables filter keeps persons over 16 with income above 100 USD and positive working hours; favourable outcome: income above 50,000 USD, base rate 0.41). Inputs: age, class of worker, education, marital status, occupation, place of birth, relationship, hours worked per week, race and (for the group \emph{young}) sex; categorical codes are one-hot encoded (about 780 encoded features). The protected group is sex (women; sex is then not an input) or the fuzzy group \emph{young} of Section 3 (age is then not an input). The protocol is that of Census-KDD: 10 random splits, each with stratified subsamples of 60,000 training, 20,000 validation and 20,000 test instances, FairTSK with \(L = 16\) and the regularisers and early stopping of Section 5.
+
+\needspace{20\baselineskip}
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{25.6pt}>{\raggedright\arraybackslash}p{55.3pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{25.5pt}>{\raggedright\arraybackslash}p{25.5pt}>{\raggedright\arraybackslash}p{25.5pt}>{\raggedright\arraybackslash}p{37.2pt}>{\raggedright\arraybackslash}p{23.2pt}>{\raggedright\arraybackslash}p{41.8pt}@{}}
+\caption{Displacement on ACSIncome (FairTSK, test data, means over 10 splits). U: unconstrained; RL: rule-local penalty; T: total penalty. \(\mathcal R\), \(\mathcal W\) and the gap at score level; retained: score-level gap divided by that of U. Corr. with U and changed decisions: agreement with U of the same split, as in Table S24. Paired tests are in Table S47.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Group}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Model}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{acc.}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{FDP}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\(\mathcal R\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\(\mathcal W\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{score gap}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{retained}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{corr. with U}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{changed decisions}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Group}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Model}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{acc.}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{FDP}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\(\mathcal R\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\(\mathcal W\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{score gap}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{retained}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{corr. with U}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{changed decisions}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+sex & U & 0.822 & 0.088 & \ensuremath{-}0.038 & \ensuremath{-}0.037 & \ensuremath{-}0.074 & --- & 1 & 0 \\
+sex & U, other seed & 0.823 & 0.088 & \ensuremath{-}0.040 & \ensuremath{-}0.035 & \ensuremath{-}0.075 & 1.01 & 0.995 & 2.4\% \\
+sex & RL, \ensuremath{\lambda}=30 & 0.822 & 0.074 & \ensuremath{-}0.061 & 0.000 & \ensuremath{-}0.062 & 0.83 & 0.991 & 3.4\% \\
+sex & RL, \ensuremath{\lambda}=100 & 0.821 & 0.088 & \ensuremath{-}0.072 & 0.000 & \ensuremath{-}0.072 & 0.97 & 0.988 & 3.9\% \\
+sex & T, \ensuremath{\lambda}=10 & 0.816 & 0.022 & \ensuremath{-}0.028 & +0.010 & \ensuremath{-}0.018 & 0.24 & 0.981 & 5.2\% \\
+\emph{young} & U & 0.818 & 0.296 & \ensuremath{-}0.071 & \ensuremath{-}0.191 & \ensuremath{-}0.261 & --- & 1 & 0 \\
+\emph{young} & U, other seed & 0.818 & 0.294 & \ensuremath{-}0.074 & \ensuremath{-}0.187 & \ensuremath{-}0.260 & 1.00 & 0.996 & 2.0\% \\
+\emph{young} & RL, \ensuremath{\lambda}=30 & 0.817 & 0.297 & \ensuremath{-}0.255 & 0.000 & \ensuremath{-}0.255 & 0.98 & 0.987 & 4.0\% \\
+\emph{young} & RL, \ensuremath{\lambda}=100 & 0.815 & 0.297 & \ensuremath{-}0.256 & 0.000 & \ensuremath{-}0.255 & 0.98 & 0.985 & 4.3\% \\
+\emph{young} & T, \ensuremath{\lambda}=10 & 0.785 & 0.127 & \ensuremath{-}0.047 & +0.021 & \ensuremath{-}0.026 & 0.10 & 0.867 & 10.9\% \\
+\end{longtable}\endgroup
+
+\needspace{18\baselineskip}
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{25.6pt}>{\raggedright\arraybackslash}p{55.3pt}>{\raggedright\arraybackslash}p{67.4pt}>{\raggedright\arraybackslash}p{67.4pt}>{\raggedright\arraybackslash}p{67.4pt}>{\raggedright\arraybackslash}p{18.6pt}@{}}
+\caption{Paired changes from U of the same split on ACSIncome (models as in Table S46), with the Nadeau--Bengio corrected \(p\). 90\% CI of \ensuremath{\Delta} score gap: corrected 90\% confidence interval of the change of the signed score-level gap; rel.: its largest absolute end divided by the absolute score-level gap of U.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Group}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Model}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\Delta}\(\mathcal R\)} (\(p\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\Delta} abs. score gap} (\(p\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{90\% CI of \ensuremath{\Delta} score gap}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{rel.}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Group}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Model}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\Delta}\(\mathcal R\)} (\(p\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\Delta} abs. score gap} (\(p\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{90\% CI of \ensuremath{\Delta} score gap}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{rel.}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+sex & U, other seed & \ensuremath{-}0.002 (0.541) & +0.001 (0.733) & {[}\ensuremath{-}0.004, +0.002{]} & 0.05 \\
+sex & RL, \ensuremath{\lambda}=30 & \ensuremath{-}0.024 (\textless{} 0.001) & \ensuremath{-}0.012 (\textless{} 0.001) & {[}+0.008, +0.017{]} & 0.23 \\
+sex & RL, \ensuremath{\lambda}=100 & \ensuremath{-}0.035 (\textless{} 0.001) & \ensuremath{-}0.002 (0.097) & {[}0.000, +0.004{]} & 0.06 \\
+sex & T, \ensuremath{\lambda}=10 & +0.010 (\textless{} 0.001) & \ensuremath{-}0.056 (\textless{} 0.001) & {[}+0.052, +0.060{]} & 0.81 \\
+\emph{young} & U, other seed & \ensuremath{-}0.003 (0.311) & \ensuremath{-}0.001 (0.644) & {[}\ensuremath{-}0.003, +0.004{]} & 0.02 \\
+\emph{young} & RL, \ensuremath{\lambda}=30 & \ensuremath{-}0.184 (\textless{} 0.001) & \ensuremath{-}0.006 (0.098) & {[}0.000, +0.012{]} & 0.05 \\
+\emph{young} & RL, \ensuremath{\lambda}=100 & \ensuremath{-}0.185 (\textless{} 0.001) & \ensuremath{-}0.006 (0.043) & {[}+0.001, +0.011{]} & 0.04 \\
+\emph{young} & T, \ensuremath{\lambda}=10 & +0.023 (0.001) & \ensuremath{-}0.235 (\textless{} 0.001) & {[}+0.227, +0.243{]} & 0.93 \\
+\end{longtable}\endgroup
+
+\needspace{16\baselineskip}
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{25.6pt}>{\raggedright\arraybackslash}p{8.6pt}>{\raggedright\arraybackslash}p{51.6pt}>{\raggedright\arraybackslash}p{48.9pt}>{\raggedright\arraybackslash}p{44.6pt}>{\raggedright\arraybackslash}p{59.8pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{63.4pt}@{}}
+\caption{Total (T), share (S, \(\lambda = 10\) only) and split-share (RW) penalties on ACSIncome (FairTSK, test data, means over 10 splits). \(K\) and \(C_{RW}\) as in Section 6.6 of the main article; within-cell gap: mean over 16 k-means cells of the absolute decision-level gap, weighted by the cell's share, as in Table S39. \(p\): paired Nadeau--Bengio test, total minus split-share; not adjusted for multiplicity.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Group}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\lambda}}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{acc. T / RW} (\(p\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{FDP T / RW} (\(p\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{abs. score gap T / S / RW}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\(K\) \textbf{T / S / RW} (\(p\), T vs RW)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\(C_{RW}\) \textbf{RW}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{within-cell gap T / RW} (\(p\))
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Group}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\lambda}}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{acc. T / RW} (\(p\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{FDP T / RW} (\(p\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{abs. score gap T / S / RW}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\(K\) \textbf{T / S / RW} (\(p\), T vs RW)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\(C_{RW}\) \textbf{RW}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{within-cell gap T / RW} (\(p\))
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+sex & 3 & 0.820 / 0.821 (0.200) & 0.047 / 0.050 (0.058) & 0.039 / --- / 0.042 & 0.020 / --- / 0.000 (\textless{} 0.001) & 0.000 & 0.038 / 0.040 (0.225) \\
+sex & 10 & 0.816 / 0.816 (0.655) & 0.022 / 0.023 (0.652) & 0.018 / 0.019 / 0.020 & 0.036 / 0.002 / 0.000 (\textless{} 0.001) & 0.000 & 0.031 / 0.030 (0.550) \\
+sex & 30 & 0.813 / 0.813 (0.480) & 0.011 / 0.010 (0.655) & 0.008 / --- / 0.008 & 0.031 / --- / 0.000 (\textless{} 0.001) & 0.001 & 0.030 / 0.030 (0.663) \\
+\emph{young} & 3 & 0.803 / 0.800 (0.116) & 0.189 / 0.179 (0.142) & 0.075 / --- / 0.083 & 0.072 / --- / 0.000 (\textless{} 0.001) & 0.000 & 0.065 / 0.062 (0.489) \\
+\emph{young} & 10 & 0.785 / 0.786 (0.936) & 0.127 / 0.130 (0.766) & 0.026 / 0.030 / 0.031 & 0.109 / 0.044 / 0.000 (\textless{} 0.001) & 0.000 & 0.062 / 0.053 (0.124) \\
+\emph{young} & 30 & 0.777 / 0.768 (\textless{} 0.001) & 0.099 / 0.081 (0.021) & 0.008 / --- / 0.010 & 0.140 / --- / 0.001 (\textless{} 0.001) & 0.001 & 0.063 / 0.053 (0.027) \\
+\end{longtable}\endgroup
+
 \begin{thebibliography}{99}
+\bibitem[{Ding et~al.(2021)}]{ding} Ding F, Hardt M, Miller J, Schmidt L (2021) Retiring Adult: new datasets for fair machine learning. In: Advances in Neural Information Processing Systems 34, pp 6478–6490
 \bibitem[{Imamguluyev(2026)}]{software} Imamguluyev R (2026) Code and results for: Disparity displacement and compensation: when within-component fairness constraints fail in Takagi–Sugeno–Kang and mixture-of-experts classifiers, v1.4 [software]. Zenodo. \url{https://doi.org/10.5281/zenodo.25133101}
 \bibitem[{Kearns et~al.(2018)}]{kearns} Kearns M, Neel S, Roth A, Wu ZS (2018) Preventing fairness gerrymandering: auditing and learning for subgroup fairness. In: Proceedings of the 35th International Conference on Machine Learning, PMLR 80, pp 2564–2572
 \end{thebibliography}

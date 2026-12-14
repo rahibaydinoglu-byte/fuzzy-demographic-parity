@@ -259,3 +259,20 @@ Accuracy without a penalty changes by at most 0.4 points when the number of rule
 On Census-KDD ($d = 469$), the epoch time with 16 rules grows from 0.043 s at $n = 10{,}000$ to 0.726 s at $n = 179{,}571$, a factor of 16.9 for a 17.96-fold increase in $n$; at full size it is close to that of the DNN (0.696 s). Quadrupling the rules to 64 multiplies the epoch time by 1.66. On synthetic data with $n = 20{,}000$, increasing $d$ 32-fold from 25 to 800 multiplies it by 2.9 (@fig:scaling). A grid-partitioned ANFIS with three terms per input would need $3^{86} \approx 10^{41}$ rules on Adult.
 
 ![Training time per epoch versus the number of instances (Census-KDD, d = 469) and versus input dimension (synthetic, n = 20,000), log–log axes.](figures/fig_scaling.png){#fig:scaling}
+
+# S10. Replication on Folktables ACSIncome
+
+The ACSIncome task of Folktables [@ding] was built with folktables 0.0.12 from the 2018 American Community Survey 1-year person file for California (195,665 persons; the Folktables filter keeps persons over 16 with income above 100 USD and positive working hours; favourable outcome: income above 50,000 USD, base rate 0.41). Inputs: age, class of worker, education, marital status, occupation, place of birth, relationship, hours worked per week, race and (for the group *young*) sex; categorical codes are one-hot encoded (about 780 encoded features). The protected group is sex (women; sex is then not an input) or the fuzzy group *young* of Section 3 (age is then not an input). The protocol is that of Census-KDD: 10 random splits, each with stratified subsamples of 60,000 training, 20,000 validation and 20,000 test instances, FairTSK with $L = 16$ and the regularisers and early stopping of Section 5.
+
+**Table {#tbl:acsdisp}.** Displacement on ACSIncome (FairTSK, test data, means over 10 splits). U: unconstrained; RL: rule-local penalty; T: total penalty. $\mathcal R$, $\mathcal W$ and the gap at score level; retained: score-level gap divided by that of U. Corr. with U and changed decisions: agreement with U of the same split, as in @tbl:r10agree. Paired tests are in @tbl:acstest.
+
+{{TABLE:acs_disp}}
+
+**Table {#tbl:acstest}.** Paired changes from U of the same split on ACSIncome (models as in @tbl:acsdisp), with the Nadeau–Bengio corrected $p$. 90% CI of Δ score gap: corrected 90% confidence interval of the change of the signed score-level gap; rel.: its largest absolute end divided by the absolute score-level gap of U.
+
+{{TABLE:acs_test}}
+
+**Table {#tbl:acscomp}.** Total (T), share (S, $\lambda = 10$ only) and split-share (RW) penalties on ACSIncome (FairTSK, test data, means over 10 splits). $K$ and $C_{RW}$ as in Section 6.6 of the main article; within-cell gap: mean over 16 k-means cells of the absolute decision-level gap, weighted by the cell's share, as in @tbl:r10sub. $p$: paired Nadeau–Bengio test, total minus split-share; not adjusted for multiplicity.
+
+{{TABLE:acs_comp}}
+

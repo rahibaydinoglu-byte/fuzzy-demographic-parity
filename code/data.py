@@ -92,12 +92,31 @@ def census_kdd():
     return X, y, s, s.astype(float), d.age.values, None, dict(name='CensusKDD', attr='sex (female)', fuzzy=False)
 
 def adult_age():
-    """Adult with the fuzzy group young (age) as the protected group; age is removed from the inputs, sex is kept."""
+    """Adult with the fuzzy group young (age) as the protected group; age and sex are not inputs (adult() drops sex)."""
     X, y, s, mu, age, groups, meta = adult()
     X = X.drop(columns=['age'])
     return X, y, (age <= 25).astype(int), young(age), age, None, dict(name='AdultAge', attr='age (young)', fuzzy=True)
 
-LOADERS = dict(German=german, Student=student, COMPAS=compas, Default=default, Bank=bank, Adult=adult, Diabetes=diabetes, CensusKDD=census_kdd, AdultAge=adult_age)
+def _acs():
+    """Folktables ACSIncome, California, 2018 1-Year person file (Ding et al. 2021): 195,665 rows, label PINCP > 50,000.
+    Expected at data/raw/acsincome/acsincome_ca_2018.csv.gz (produced by folktables 0.0.12, see data/README.md)."""
+    d = pd.read_csv(f'{RAW}/acsincome/acsincome_ca_2018.csv.gz')
+    y = d['label'].astype(int).values
+    X = d.drop(columns=['label']).copy()
+    for c in ['COW', 'MAR', 'OCCP', 'POBP', 'RELP', 'RAC1P', 'SEX']:
+        X[c] = X[c].astype(int).astype(str)
+    return d, X, y
+
+def acs_income():
+    d, X, y = _acs(); s = (d.SEX == 2).astype(int).values; X = X.drop(columns=['SEX'])
+    return X, y, s, s.astype(float), d.AGEP.values, None, dict(name='ACSIncome', attr='sex (female)', fuzzy=False)
+
+def acs_income_age():
+    d, X, y = _acs(); age = d.AGEP.values.astype(float)
+    X = X.drop(columns=["AGEP"])   # age is not an input; sex is (unlike AdultAge, where adult() already drops sex)
+    return X, y, (age <= 25).astype(int), young(age), age, None, dict(name='ACSIncomeAge', attr='age (young)', fuzzy=True)
+
+LOADERS = dict(German=german, Student=student, COMPAS=compas, Default=default, Bank=bank, Adult=adult, Diabetes=diabetes, CensusKDD=census_kdd, AdultAge=adult_age, ACSIncome=acs_income, ACSIncomeAge=acs_income_age)
 
 def split_and_encode(X, y, s, mu, groups, seed, max_train=None):
     """60/20/20 split stratified on (y, s) (or grouped by patient); one-hot + standardise fit on train only."""

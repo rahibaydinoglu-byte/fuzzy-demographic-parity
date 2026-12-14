@@ -941,3 +941,47 @@ Accuracy without a penalty changes by at most 0.4 points when the number of rule
 On Census-KDD ($d = 469$), the epoch time with 16 rules grows from 0.043 s at $n = 10{,}000$ to 0.726 s at $n = 179{,}571$, a factor of 16.9 for a 17.96-fold increase in $n$; at full size it is close to that of the DNN (0.696 s). Quadrupling the rules to 64 multiplies the epoch time by 1.66. On synthetic data with $n = 20{,}000$, increasing $d$ 32-fold from 25 to 800 multiplies it by 2.9 (Fig. S5). A grid-partitioned ANFIS with three terms per input would need $3^{86} \approx 10^{41}$ rules on Adult.
 
 ![**Fig. S5** Training time per epoch versus the number of instances (Census-KDD, d = 469) and versus input dimension (synthetic, n = 20,000), log–log axes](figures/fig_scaling.png)
+
+# S10. Replication on Folktables ACSIncome
+
+The ACSIncome task of Folktables [@ding] was built with folktables 0.0.12 from the 2018 American Community Survey 1-year person file for California (195,665 persons; the Folktables filter keeps persons over 16 with income above 100 USD and positive working hours; favourable outcome: income above 50,000 USD, base rate 0.41). Inputs: age, class of worker, education, marital status, occupation, place of birth, relationship, hours worked per week, race and (for the group *young*) sex; categorical codes are one-hot encoded (about 780 encoded features). The protected group is sex (women; sex is then not an input) or the fuzzy group *young* of Section 3 (age is then not an input). The protocol is that of Census-KDD: 10 random splits, each with stratified subsamples of 60,000 training, 20,000 validation and 20,000 test instances, FairTSK with $L = 16$ and the regularisers and early stopping of Section 5.
+
+**Table S46** Displacement on ACSIncome (FairTSK, test data, means over 10 splits). U: unconstrained; RL: rule-local penalty; T: total penalty. $\mathcal R$, $\mathcal W$ and the gap at score level; retained: score-level gap divided by that of U. Corr. with U and changed decisions: agreement with U of the same split, as in Table S24. Paired tests are in Table S47.
+
+| **Group** | **Model** | **acc.** | **FDP** | $\mathcal R$ | $\mathcal W$ | **score gap** | **retained** | **corr. with U** | **changed decisions** |
+|---|---|---|---|---|---|---|---|---|---|
+| sex | U | 0.822 | 0.088 | −0.038 | −0.037 | −0.074 | — | 1 | 0 |
+| sex | U, other seed | 0.823 | 0.088 | −0.040 | −0.035 | −0.075 | 1.01 | 0.995 | 2.4% |
+| sex | RL, λ=30 | 0.822 | 0.074 | −0.061 | 0.000 | −0.062 | 0.83 | 0.991 | 3.4% |
+| sex | RL, λ=100 | 0.821 | 0.088 | −0.072 | 0.000 | −0.072 | 0.97 | 0.988 | 3.9% |
+| sex | T, λ=10 | 0.816 | 0.022 | −0.028 | +0.010 | −0.018 | 0.24 | 0.981 | 5.2% |
+| *young* | U | 0.818 | 0.296 | −0.071 | −0.191 | −0.261 | — | 1 | 0 |
+| *young* | U, other seed | 0.818 | 0.294 | −0.074 | −0.187 | −0.260 | 1.00 | 0.996 | 2.0% |
+| *young* | RL, λ=30 | 0.817 | 0.297 | −0.255 | 0.000 | −0.255 | 0.98 | 0.987 | 4.0% |
+| *young* | RL, λ=100 | 0.815 | 0.297 | −0.256 | 0.000 | −0.255 | 0.98 | 0.985 | 4.3% |
+| *young* | T, λ=10 | 0.785 | 0.127 | −0.047 | +0.021 | −0.026 | 0.10 | 0.867 | 10.9% |
+
+**Table S47** Paired changes from U of the same split on ACSIncome (models as in Table S46), with the Nadeau–Bengio corrected $p$. 90% CI of Δ score gap: corrected 90% confidence interval of the change of the signed score-level gap; rel.: its largest absolute end divided by the absolute score-level gap of U.
+
+| **Group** | **Model** | **Δ$\mathcal R$** ($p$) | **Δ abs. score gap** ($p$) | **90% CI of Δ score gap** | **rel.** |
+|---|---|---|---|---|---|
+| sex | U, other seed | −0.002 (0.541) | +0.001 (0.733) | [−0.004, +0.002] | 0.05 |
+| sex | RL, λ=30 | −0.024 (< 0.001) | −0.012 (< 0.001) | [+0.008, +0.017] | 0.23 |
+| sex | RL, λ=100 | −0.035 (< 0.001) | −0.002 (0.097) | [0.000, +0.004] | 0.06 |
+| sex | T, λ=10 | +0.010 (< 0.001) | −0.056 (< 0.001) | [+0.052, +0.060] | 0.81 |
+| *young* | U, other seed | −0.003 (0.311) | −0.001 (0.644) | [−0.003, +0.004] | 0.02 |
+| *young* | RL, λ=30 | −0.184 (< 0.001) | −0.006 (0.098) | [0.000, +0.012] | 0.05 |
+| *young* | RL, λ=100 | −0.185 (< 0.001) | −0.006 (0.043) | [+0.001, +0.011] | 0.04 |
+| *young* | T, λ=10 | +0.023 (0.001) | −0.235 (< 0.001) | [+0.227, +0.243] | 0.93 |
+
+**Table S48** Total (T), share (S, $\lambda = 10$ only) and split-share (RW) penalties on ACSIncome (FairTSK, test data, means over 10 splits). $K$ and $C_{RW}$ as in Section 6.6 of the main article; within-cell gap: mean over 16 k-means cells of the absolute decision-level gap, weighted by the cell's share, as in Table S39. $p$: paired Nadeau–Bengio test, total minus split-share; not adjusted for multiplicity.
+
+| **Group** | **λ** | **acc. T / RW** ($p$) | **FDP T / RW** ($p$) | **abs. score gap T / S / RW** | $K$ **T / S / RW** ($p$, T vs RW) | $C_{RW}$ **RW** | **within-cell gap T / RW** ($p$) |
+|---|---|---|---|---|---|---|---|
+| sex | 3 | 0.820 / 0.821 (0.200) | 0.047 / 0.050 (0.058) | 0.039 / — / 0.042 | 0.020 / — / 0.000 (< 0.001) | 0.000 | 0.038 / 0.040 (0.225) |
+| sex | 10 | 0.816 / 0.816 (0.655) | 0.022 / 0.023 (0.652) | 0.018 / 0.019 / 0.020 | 0.036 / 0.002 / 0.000 (< 0.001) | 0.000 | 0.031 / 0.030 (0.550) |
+| sex | 30 | 0.813 / 0.813 (0.480) | 0.011 / 0.010 (0.655) | 0.008 / — / 0.008 | 0.031 / — / 0.000 (< 0.001) | 0.001 | 0.030 / 0.030 (0.663) |
+| *young* | 3 | 0.803 / 0.800 (0.116) | 0.189 / 0.179 (0.142) | 0.075 / — / 0.083 | 0.072 / — / 0.000 (< 0.001) | 0.000 | 0.065 / 0.062 (0.489) |
+| *young* | 10 | 0.785 / 0.786 (0.936) | 0.127 / 0.130 (0.766) | 0.026 / 0.030 / 0.031 | 0.109 / 0.044 / 0.000 (< 0.001) | 0.000 | 0.062 / 0.053 (0.124) |
+| *young* | 30 | 0.777 / 0.768 (< 0.001) | 0.099 / 0.081 (0.021) | 0.008 / — / 0.010 | 0.140 / — / 0.001 (< 0.001) | 0.001 | 0.063 / 0.053 (0.027) |
+
