@@ -48,6 +48,10 @@ For memberships $\mu_t(z) = S((t - z)/s)$ with a 1-Lipschitz $S$, $t \mapsto \De
 
 ![Test accuracy versus FDP. Large markers joined by lines: non-dominated configurations of each family (means over splits); faint markers: all configurations; single markers: methods without a trade-off parameter. Lower FDP is fairer.](figures/fig_pareto.png){#fig:pareto}
 
+**Table {#tbl:hv}.** Normalised hypervolume (9) of the test accuracy–FDP front (mean ± s.d. over splits; higher is better). Best per dataset in bold.
+
+{{TABLE:hv}}
+
 **Table {#tbl:stats}.** Dataset-level comparison of FairTSK with each fairness-aware method ($N = 8$; one value per dataset). Δ = FairTSK minus competitor; wins = datasets with larger test-front HV; $p_{Holm}$: Wilcoxon signed-rank test, Holm-adjusted within each block of rows. Confidence intervals are not adjusted for multiplicity.
 
 {{TABLE:stats_t}}
@@ -148,6 +152,10 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 
 {{TABLE:tost}}
 
+**Table {#tbl:completesens}.** Sensitivity of the classification of displacement as complete ($|\mathcal W| \leq w$ and at least a share $r$ of the score-level gap retained under the rule-local penalty) or partial, for the thresholds $r / w$ in the column heads; Section 6.3 uses 0.9 / 0.002. FairTSK, test data, means over splits; retained: score-level gap divided by that of the unconstrained model (not given where it is below 0.005 in absolute value).
+
+{{TABLE:completesens}}
+
 **Table {#tbl:r10agree}.** Agreement with the unconstrained FairTSK (U) of the same split on test data (Adult with sex and with *young*, COMPAS; 10 splits each, $L = 16$). U, other seed: unconstrained FairTSK with another initialisation and mini-batch order; rule-local, total and split-share penalties with $\lambda$ in parentheses. Corr.: Pearson correlation of the test scores; mean abs. score change: mean $|\hat y - \hat y_U|$; changed decisions: share of test instances whose decision at 0.5 differs from U. RL − U2: paired difference, rule-local minus other seed, with the Nadeau–Bengio corrected test.
 
 {{TABLE:r10_agree}}
@@ -155,6 +163,18 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 **Table {#tbl:r10lb}.** FairTSK with and without the load-balancing term of (3) ($\lambda_b = 0.1$ and 0), unconstrained and with the rule-local penalty ($\lambda = 100$); test data, means over 10 splits; $\mathcal R$, $\mathcal W$ and the gap at score level.
 
 {{TABLE:r10_lb}}
+
+**Table {#tbl:r12thresh}.** Decision-level gap of the unconstrained (U) and rule-local (RL, $\lambda = 100$) FairTSK at thresholds $t$ from 0.3 to 0.7, and the share of decisions that differ from U for RL and for U trained with another seed (U2); paired differences with Nadeau–Bengio 95% intervals. Test data, means over 10 splits.
+
+{{TABLE:r12_thresh}}
+
+**Table {#tbl:r12tau}.** Softmax temperature $\tau$ of (2): Theorem 1 decomposition (score level) of the unconstrained (U) and rule-local (RL, $\lambda = 100$) FairTSK, retained score-level gap, decision-level FDP and accuracy. Test data, means over 10 splits.
+
+{{TABLE:r12_tau}}
+
+**Table {#tbl:r12cov}.** Smallest rule coverage per group on test data, $\min_l m_l^G$ and $\min_l m_l^{\neg G}$ (mean and minimum over 10 splits), and the implied expected number of members of the smaller of the two groups in that rule per mini-batch (batch size × group mass × coverage; batch sizes 1024 on Adult and 64 on COMPAS).
+
+{{TABLE:r12_cov}}
 
 **Table {#tbl:nofnlwgt}.** Adult without the census sampling weight fnlwgt (FairTSK, test data, means over 10 splits; $\mathcal R$, $\mathcal W$ and the gap at score level).
 
@@ -206,6 +226,10 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 
 {{TABLE:alignguar}}
 
+**Table {#tbl:decbound}.** Decision-level bound of Proposition 6 for the rule-local runs of @tbl:align (threshold 0.5; test data regenerated with the seeds of the runs). Deviation: $|\Delta_G(d_{0.5}(\hat f)) - \Delta_G(d_{0.5}(\eta))|$, mean and maximum over seeds; bound: the right-hand side of Proposition 6 with the measured excess risk, minimised over $a$ (mean over seeds); margin term: $P_G(|\eta - 0.5| < a) + P_{\neg G}(|\eta - 0.5| < a)$ at that $a$; share within $a$: fraction of the population with $|\eta - 0.5| < a$. The bound holds in every run but is not informative.
+
+{{TABLE:decbound}}
+
 # S7. Compensation under the total, share and split-share penalties
 
 **Table {#tbl:cmin}.** Compensation with the centring of Section 4.4 ($c = \mathbb E[f]$) and the convention-free $C_{\min} = \min_c \sum_l |s_l(c)| - |\Delta_G|$, FairTSK on Adult (sex) and Adult with *young*, $\lambda \in \{3, 10, 30\}$ (test data, means over 10 splits; the models are those of @tbl:pen3bylam, retrained with the same seeds, which reproduces their $C$ to $10^{-7}$).
@@ -219,6 +243,12 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 **Table {#tbl:r10sub}.** Subgroup disparity on a partition that the model did not learn: 16 k-means cells fitted on the training inputs of each split. Subgroup mean: mean over cells of the absolute decision-level gap in the cell, weighted by the cell's share of the test data; subgroup max: largest product of a cell's share and its absolute gap, a cell-wise analogue of the $\gamma$-unfairness of Kearns et al. [@kearns], which compares a subgroup's rate with the overall rate. $K$ and $C_{RW}$ as in Section 6.6. T − RW: paired difference, total minus split-share penalty, with the Nadeau–Bengio corrected $p$ (not adjusted for multiplicity). Test data, means over 10 splits.
 
 {{TABLE:r10_sub}}
+
+**Table {#tbl:r12cells}.** Within-cell decision-level gap (cell-weighted mean of the absolute gap between $G$ and $\neg G$) on k-means partitions with 8–64 cells fitted on training inputs and on predefined intersectional subgroups (Adult with sex: race, White or not, × age band ≤ 30, 31–50, > 50; Adult with *young*: sex × race; COMPAS: sex × age band < 25, 25–45, > 45), for the unconstrained model (U) and the total (T) and split-share (RW) penalties. T − RW: paired difference with Nadeau–Bengio 95% interval and $p$, not adjusted for multiplicity. Test data, 10 splits.
+
+{{TABLE:r12_cells}}
+
+**Max-share penalty.** $\Omega_{RW}$ squares an $\ell_1$ norm of the shares. Where it is differentiable and non-zero, a stationary point of $\mathcal L_{\log} + \lambda\Omega_{RW}$ is a stationary point of $\mathcal L_{\log} + \lambda'\sqrt{\Omega_{RW}}$ with $\lambda' = 2\lambda\sqrt{\Omega_{RW}}$, and conversely, so as $\lambda$ and $\lambda'$ range over $(0, \infty)$ the two families of objectives have the same stationary points where $\Omega_{RW} > 0$; the square changes how $\lambda$ maps to solutions, and it makes the penalty comparable in scale with $\lambda\Delta_G^2$. A max-share penalty $(\max_l \max(|\rho_l|,|\omega_l|))^2$ bounds every routing and within share but bounds $C_{RW}$ only by $2L$ times its square root. On the same three datasets ($\lambda$ from $10^2$ to $3 \times 10^4$) it also kept $K \leq 0.002$ and traced about the same trade-off (Adult: accuracy 0.829 at FDP 0.013, against 0.832 at 0.012 for the split-share penalty at $\lambda = 10$; Adult with *young*: 0.831 at 0.112 against 0.836 at 0.119; @tbl:r10max), with $\lambda$ two to three orders of magnitude larger.
 
 **Table {#tbl:r10max}.** The max-share penalty $\lambda(\max_l\max(|\rho_l|,|\omega_l|))^2$ against the split-share penalty (test and validation data, means over 10 splits). Abs. score gap: absolute score-level gap.
 
@@ -275,4 +305,18 @@ The ACSIncome task of Folktables [@ding] was built with folktables 0.0.12 from t
 **Table {#tbl:acscomp}.** Total (T), share (S, $\lambda = 10$ only) and split-share (RW) penalties on ACSIncome (FairTSK, test data, means over 10 splits). $K$ and $C_{RW}$ as in Section 6.6 of the main article; within-cell gap: mean over 16 k-means cells of the absolute decision-level gap, weighted by the cell's share, as in @tbl:r10sub. $p$: paired Nadeau–Bengio test, total minus split-share; not adjusted for multiplicity.
 
 {{TABLE:acs_comp}}
+
+**Further Folktables settings.** ACSIncome for New York and Texas and ACSEmployment for California were built in the same way (data/README.md of the code archive) and run with the same protocol, with sex as protected group; the mixture of experts with a linear softmax gate of @tbl:moe (unconstrained, rule-local penalty $\lambda = 100$, total penalty $\lambda = 10$) was run on all Folktables settings. ACSEmployment has no gap between the sexes (score level 0.005) and serves, like Diabetes, as a control.
+
+**Table {#tbl:acsxdisp}.** Displacement on all Folktables settings (FairTSK, test data, means over 10 splits). U: unconstrained; RL: rule-local penalty at $\lambda$; retained: score-level gap divided by that of U; 90% CI of Δ gap: Nadeau–Bengio corrected interval of the change of the signed score-level gap and, in parentheses, its largest absolute end relative to the absolute gap of U; changed decisions: share of decisions that differ from U for RL and for U trained with another seed (U2), with the paired corrected $p$.
+
+{{TABLE:acsx_disp}}
+
+**Table {#tbl:acsxcomp}.** Total (T) and split-share (RW) penalties on all Folktables settings (FairTSK, test data, means over splits): accuracy, decision-level FDP, absolute score-level gap, compensation $K$ (paired corrected $p$, T minus RW) and within-cell gap on 16 k-means cells.
+
+{{TABLE:acsx_comp}}
+
+**Table {#tbl:acsxmoe}.** Mixture of experts with a linear softmax gate on the Folktables settings (test data, means over 10 splits): decomposition of the unconstrained model (U) and of the rule-local penalty (RL, $\lambda = 100$), retained score-level gap, shift of $\mathcal R$ with the paired corrected $p$, and FDP and accuracy of U, RL and the total penalty at $\lambda = 10$.
+
+{{TABLE:acsx_moe}}
 

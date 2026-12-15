@@ -14,6 +14,8 @@ data/raw/
   censusincomekdd/census-income.data, census-income.test               UCI id 117 https://archive.ics.uci.edu/dataset/117/census+income+kdd
   compas.csv                                                           ProPublica
   acsincome/acsincome_ca_2018.csv.gz                                   Folktables ACSIncome, California, 2018 1-Year (see below)
+  acsincome/acsincome_ny_2018.csv.gz, acsincome_tx_2018.csv.gz         Folktables ACSIncome, New York and Texas
+  acsincome/acsemployment_ca_2018.csv.gz                               Folktables ACSEmployment, California
 ```
 
 Notes:
@@ -29,6 +31,12 @@ Notes:
   df = X.copy(); df['label'] = y.values.ravel().astype(int)
   df.to_csv('data/raw/acsincome/acsincome_ca_2018.csv.gz', index=False, compression='gzip')   # 195,665 rows, 11 columns
   ```
-  SHA-256 of the file used: 6306b19323800360e8a9700a6dee4a42bc005da1e77a6fd3812b6e6d18c39563 (gzip output can differ byte-wise between runs; the 195,665 rows are what matters).
+  The same with states=['NY'] and ['TX'] (ACSIncome) and ACSEmployment for 'CA' gives the other three files
+  (103,021, 135,924 and 378,817 rows; ACSEmployment has 17 columns). SHA-256 of the files used (gzip output can differ
+  byte-wise between runs; the row counts are what matters):
+    acsincome_ca_2018.csv.gz      6306b19323800360e8a9700a6dee4a42bc005da1e77a6fd3812b6e6d18c39563
+    acsincome_ny_2018.csv.gz      0b793ec75c0657cacdb7090dabef196bc348918d45e29c03a8f34a1120adfa69
+    acsincome_tx_2018.csv.gz      9b932f407a1cb0023fc2ce234d0bbd49432c0bf9f4eed4573519dbddf66761eb
+    acsemployment_ca_2018.csv.gz  1b5fba04f0dc6e6285b69fbb3cc355095ffa9cb9695fb8781e4d645ef2af3e49
 
 Check the licence of each source before redistributing any file.

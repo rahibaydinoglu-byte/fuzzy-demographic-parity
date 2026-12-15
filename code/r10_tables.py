@@ -14,7 +14,11 @@ def fp(p): return '< 0.001' if p < 0.001 else f'{p:.3f}'
 def f3(v): s = f'{v:+.3f}'; return '0.000' if s in ('+0.000', '-0.000') else s
 def paired(ds, a, b, col):
     x = d[(d.dataset == ds) & (d.model == a)].set_index('seed')[col]; y = d[(d.dataset == ds) & (d.model == b)].set_index('seed')[col]
-    z = (x - y).dropna(); return z.mean(), nb(z), len(z)
+    z = (x - y).dropna(); k = len(z); se = np.sqrt((1 / k + 0.2 / 0.6) * z.var(ddof=1)); t = stats.t.ppf(0.975, k - 1)
+    return z.mean(), nb(z), k, z.mean() - t * se, z.mean() + t * se
+def cis(v, sc=1.0, fmt='{:+.3f}'):
+    m, p, k, lo, hi = v; z = lambda x: fmt.format(x).replace('-0.0000', '0.0000').replace('-0.000', '0.000').replace('+0.0000', '0.0000').replace('+0.000', '0.000')
+    return f"{z(sc * m)} [{z(sc * lo)}, {z(sc * hi)}] ({fp(p)})"
 def neg(s): return re.sub(r'(?<![A-Za-z0-9*])-(?=\d)', '−', s)
 d.groupby(['dataset', 'model']).mean(numeric_only=True).to_csv(f'{R}/tables/r10_summary.csv')
 m = d.groupby(['dataset', 'model']).mean(numeric_only=True)
@@ -27,7 +31,7 @@ for ds in DS:
         rows.append(f'| {DSN.get(ds, ds)} | {lab} | {f3(r.routing)} / {f3(r.within)} / {f3(r.gap)} | {r.te_fdp:.3f} | {r.corr_U:.3f} | {r.mad_U:.3f} | {100 * r.flip_U:.1f}% |')
     ds_ = ds
     for col, nm in (('corr_U', 'corr'), ('flip_U', 'flip')):
-        dm, p, k = paired(ds, 'RL', 'U2', col); rows.append(f'| | RL − U2, {nm} | | | {"" if nm == "flip" else f3(dm) + " (" + fp(p) + ")"} | | {"" if nm == "corr" else f"{100 * dm:+.1f} pts ({fp(p)})"} |')
+        v = paired(ds, 'RL', 'U2', col); rows.append(f'| | RL − U2, {nm} | | | {"" if nm == "flip" else cis(v)} | | {"" if nm == "corr" else cis(v, 100, '{:+.1f}') + ' pts'} |')
 open(f'{OUT}/r10_agree.md', 'w').write(neg('\n'.join(rows)) + '\n'); print('\n'.join(rows))
 # 2. subgroup disparity
 rows = ['| **Dataset** | **Penalty (λ)** | **acc.** | **FDP** | **$K$** | **$C_{RW}$** | **subgroup mean** | **subgroup max** |', '|---|---|---|---|---|---|---|---|']
@@ -37,7 +41,7 @@ for ds in DS:
         rows.append(f'| {DSN.get(ds, ds)} | {lab} | {r.te_acc:.3f} | {r.te_fdp:.3f} | {abs(r.K):.3f} | {abs(r.C_RW) if abs(r.C_RW) < 5e-4 else r.C_RW:.3f} | {r.sub_mean:.3f} | {r.sub_gamma:.4f} |')
     for lam in (10, 30):
         a = paired(ds, f'T{lam}', f'RW{lam}', 'sub_mean'); b = paired(ds, f'T{lam}', f'RW{lam}', 'sub_gamma'); c = paired(ds, f'T{lam}', f'RW{lam}', 'te_fdp')
-        rows.append(f'| | T − RW ({lam}) | | {f3(c[0])} ({fp(c[1])}) | | | {f3(a[0])} ({fp(a[1])}) | {('0.0000' if abs(b[0]) < 5e-5 else f'{b[0]:+.4f}')} ({fp(b[1])}) |')
+        rows.append(f'| | T − RW ({lam}) | | {cis(c)} | | | {cis(a)} | {cis(b, 1, '{:+.4f}')} |')
 open(f'{OUT}/r10_sub.md', 'w').write(neg('\n'.join(rows)) + '\n'); print('\n'.join(rows))
 # 3. max-share penalty
 rows = ['| **Dataset** | **Penalty (λ)** | **acc.** | **FDP** | **abs. score gap** | **$K$** | **$C_{RW}$** | **val. acc.** | **val. FDP** |', '|---|---|---|---|---|---|---|---|---|']

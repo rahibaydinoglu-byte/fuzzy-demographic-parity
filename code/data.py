@@ -97,26 +97,36 @@ def adult_age():
     X = X.drop(columns=['age'])
     return X, y, (age <= 25).astype(int), young(age), age, None, dict(name='AdultAge', attr='age (young)', fuzzy=True)
 
-def _acs():
-    """Folktables ACSIncome, California, 2018 1-Year person file (Ding et al. 2021): 195,665 rows, label PINCP > 50,000.
-    Expected at data/raw/acsincome/acsincome_ca_2018.csv.gz (produced by folktables 0.0.12, see data/README.md)."""
-    d = pd.read_csv(f'{RAW}/acsincome/acsincome_ca_2018.csv.gz')
+def _acs(fname='acsincome_ca_2018.csv.gz'):
+    """Folktables tasks built with folktables 0.0.12 from ACS PUMS 2018 1-Year person files (Ding et al. 2021); see
+    data/README.md. ACSIncome: label PINCP > 50,000 (CA: 195,665 rows; NY: 103,021; TX); ACSEmployment: label ESR == 1."""
+    d = pd.read_csv(f'{RAW}/acsincome/{fname}')
     y = d['label'].astype(int).values
     X = d.drop(columns=['label']).copy()
-    for c in ['COW', 'MAR', 'OCCP', 'POBP', 'RELP', 'RAC1P', 'SEX']:
-        X[c] = X[c].astype(int).astype(str)
+    for c in X.columns:
+        if c not in ('AGEP', 'WKHP', 'SCHL'):
+            X[c] = X[c].astype(int).astype(str)
     return d, X, y
 
-def acs_income():
-    d, X, y = _acs(); s = (d.SEX == 2).astype(int).values; X = X.drop(columns=['SEX'])
-    return X, y, s, s.astype(float), d.AGEP.values, None, dict(name='ACSIncome', attr='sex (female)', fuzzy=False)
+def _acs_sex(fname, name):
+    def f():
+        d, X, y = _acs(fname); s = (d.SEX == 2).astype(int).values; X = X.drop(columns=['SEX'])
+        return X, y, s, s.astype(float), d.AGEP.values, None, dict(name=name, attr='sex (female)', fuzzy=False)
+    return f
 
-def acs_income_age():
-    d, X, y = _acs(); age = d.AGEP.values.astype(float)
-    X = X.drop(columns=["AGEP"])   # age is not an input; sex is (unlike AdultAge, where adult() already drops sex)
-    return X, y, (age <= 25).astype(int), young(age), age, None, dict(name='ACSIncomeAge', attr='age (young)', fuzzy=True)
+def _acs_young(fname, name):
+    def f():
+        d, X, y = _acs(fname); age = d.AGEP.values.astype(float)
+        X = X.drop(columns=['AGEP'])   # age is not an input; sex is (unlike AdultAge, where adult() already drops sex)
+        return X, y, (age <= 25).astype(int), young(age), age, None, dict(name=name, attr='age (young)', fuzzy=True)
+    return f
 
-LOADERS = dict(German=german, Student=student, COMPAS=compas, Default=default, Bank=bank, Adult=adult, Diabetes=diabetes, CensusKDD=census_kdd, AdultAge=adult_age, ACSIncome=acs_income, ACSIncomeAge=acs_income_age)
+acs_income = _acs_sex('acsincome_ca_2018.csv.gz', 'ACSIncome')
+acs_income_age = _acs_young('acsincome_ca_2018.csv.gz', 'ACSIncomeAge')
+
+LOADERS = dict(German=german, Student=student, COMPAS=compas, Default=default, Bank=bank, Adult=adult, Diabetes=diabetes, CensusKDD=census_kdd, AdultAge=adult_age, ACSIncome=acs_income, ACSIncomeAge=acs_income_age,
+               ACSIncomeNY=_acs_sex('acsincome_ny_2018.csv.gz', 'ACSIncomeNY'), ACSIncomeTX=_acs_sex('acsincome_tx_2018.csv.gz', 'ACSIncomeTX'),
+               ACSEmployment=_acs_sex('acsemployment_ca_2018.csv.gz', 'ACSEmployment'), ACSEmploymentAge=_acs_young('acsemployment_ca_2018.csv.gz', 'ACSEmploymentAge'))
 
 def split_and_encode(X, y, s, mu, groups, seed, max_train=None):
     """60/20/20 split stratified on (y, s) (or grouped by patient); one-hot + standardise fit on train only."""

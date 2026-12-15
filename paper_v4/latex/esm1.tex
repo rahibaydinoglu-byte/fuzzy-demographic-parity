@@ -242,6 +242,47 @@ German (10 splits) & FairTSK & linear 18--35 & 0.743 & 0.048 & 0.027 & 0.029 & 0
 \caption{Test accuracy versus FDP. Large markers joined by lines: non-dominated configurations of each family (means over splits); faint markers: all configurations; single markers: methods without a trade-off parameter. Lower FDP is fairer}
 \end{figure}
 
+\needspace{17\baselineskip}
+
+\begingroup\fontsize{6.5}{7.8}\selectfont\setlength{\tabcolsep}{2pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{40.7pt}>{\raggedright\arraybackslash}p{32.8pt}>{\raggedright\arraybackslash}p{33.5pt}>{\raggedright\arraybackslash}p{38.9pt}>{\raggedright\arraybackslash}p{33.5pt}>{\raggedright\arraybackslash}p{32.8pt}>{\raggedright\arraybackslash}p{32.8pt}>{\raggedright\arraybackslash}p{37.0pt}>{\raggedright\arraybackslash}p{54.1pt}@{}}
+\caption{Normalised hypervolume (9) of the test accuracy--FDP front (mean \ensuremath{\pm} s.d. over splits; higher is better). Best per dataset in bold.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Method}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{German}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Student}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{COMPAS}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Default}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Bank}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Adult}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Diabetes}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Census-KDD}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Method}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{German}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Student}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{COMPAS}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Default}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Bank}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Adult}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Diabetes}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Census-KDD}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Reweighing & 0.121 \ensuremath{\pm}~0.075 & 0.051 \ensuremath{\pm}~0.060 & 0.012 \ensuremath{\pm}~0.018 & 0.160 \ensuremath{\pm}~0.017 & 0.083 \ensuremath{\pm}~0.014 & 0.195 \ensuremath{\pm}~0.017 & \textbf{0.013 \ensuremath{\pm}~0.022} & 0.202 \ensuremath{\pm}~0.024 \\
+Exp. Gradient & 0.114 \ensuremath{\pm}~0.041 & 0.068 \ensuremath{\pm}~0.074 & 0.100 \ensuremath{\pm}~0.019 & 0.131 \ensuremath{\pm}~0.019 & 0.079 \ensuremath{\pm}~0.013 & 0.325 \ensuremath{\pm}~0.016 & 0.010 \ensuremath{\pm}~0.021 & 0.199 \ensuremath{\pm}~0.025 \\
+Threshold Opt. & 0.098 \ensuremath{\pm}~0.065 & 0.003 \ensuremath{\pm}~0.009 & \textbf{0.180 \ensuremath{\pm}~0.035} & 0.168 \ensuremath{\pm}~0.020 & 0.086 \ensuremath{\pm}~0.019 & \textbf{0.364 \ensuremath{\pm}~0.020} & 0.012 \ensuremath{\pm}~0.024 & 0.137 \ensuremath{\pm}~0.026 \\
+Adv. debiasing & 0.130 \ensuremath{\pm}~0.041 & \textbf{0.096 \ensuremath{\pm}~0.107} & 0.012 \ensuremath{\pm}~0.023 & 0.161 \ensuremath{\pm}~0.022 & 0.088 \ensuremath{\pm}~0.012 & 0.182 \ensuremath{\pm}~0.061 & 0.012 \ensuremath{\pm}~0.022 & 0.190 \ensuremath{\pm}~0.027 \\
+DNN+FDP & 0.174 \ensuremath{\pm}~0.032 & 0.081 \ensuremath{\pm}~0.078 & 0.106 \ensuremath{\pm}~0.020 & 0.173 \ensuremath{\pm}~0.022 & \textbf{0.095 \ensuremath{\pm}~0.009} & 0.354 \ensuremath{\pm}~0.011 & 0.012 \ensuremath{\pm}~0.022 & 0.216 \ensuremath{\pm}~0.030 \\
+FairTSK & 0.172 \ensuremath{\pm}~0.037 & 0.080 \ensuremath{\pm}~0.037 & 0.104 \ensuremath{\pm}~0.022 & 0.179 \ensuremath{\pm}~0.022 & \textbf{0.095 \ensuremath{\pm}~0.011} & 0.354 \ensuremath{\pm}~0.009 & 0.012 \ensuremath{\pm}~0.022 & \textbf{0.219 \ensuremath{\pm}~0.028} \\
+FairTSK-0 & \textbf{0.176 \ensuremath{\pm}~0.058} & 0.034 \ensuremath{\pm}~0.054 & 0.090 \ensuremath{\pm}~0.020 & \textbf{0.182 \ensuremath{\pm}~0.018} & 0.082 \ensuremath{\pm}~0.009 & 0.351 \ensuremath{\pm}~0.014 & 0.011 \ensuremath{\pm}~0.022 & 0.214 \ensuremath{\pm}~0.027 \\
+\end{longtable}\endgroup
+
 \needspace{20\baselineskip}
 
 \begingroup\fontsize{6.5}{7.8}\selectfont\setlength{\tabcolsep}{2pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{83.0pt}>{\raggedright\arraybackslash}p{44.4pt}>{\raggedright\arraybackslash}p{47.9pt}>{\raggedright\arraybackslash}p{42.6pt}>{\raggedright\arraybackslash}p{39.3pt}>{\raggedright\arraybackslash}p{40.9pt}>{\raggedright\arraybackslash}p{45.9pt}@{}}
@@ -589,7 +630,7 @@ Adv. debiasing & +0.0461 {[}+0.0074, +0.0849{]} & 7 & 0.078 & \ensuremath{-}0.01
 Reweighing & +0.0502 {[}+0.0135, +0.0869{]} & 7 & 0.078 & \ensuremath{-}0.0160 {[}\ensuremath{-}0.0386, +0.0067{]} & 0.281 \\
 \end{longtable}\endgroup
 
-\textbf{Evaluation against the crisp core group.} On German and Bank the fuzzy-group methods are trained against \emph{young}, whereas the crisp baselines are trained against its core (age \ensuremath{\le} 25). To check that this does not favour the fuzzy-group methods, Table S12 evaluates every family against the crisp core: the HV of the front of accuracy against the crisp gap, and the operating point selected on the validation crisp gap (\(\epsilon = 0.05\)). Against the classical crisp baselines, the fuzzy-penalty families keep the larger HV on both datasets (German: FairTSK-0 0.174, FairTSK 0.161, DNN+FDP 0.158 against at most 0.110; Bank: DNN+FDP and FairTSK 0.093 against at most 0.087). The gap penalty DiffDP, trained on the crisp group itself, does as well on German (0.160) and almost as well on Bank (0.090), as does GDP on age on Bank (0.090; German 0.131): evaluated against the crisp core, the fuzzy specification is not a disadvantage, and not an advantage over a penalty on the crisp group.
+\textbf{Evaluation against the crisp core group.} On German and Bank the fuzzy-group methods are trained against \emph{young}, whereas the crisp baselines are trained against its core (age \ensuremath{\le} 25). To check that this does not favour the fuzzy-group methods, Table S13 evaluates every family against the crisp core: the HV of the front of accuracy against the crisp gap, and the operating point selected on the validation crisp gap (\(\epsilon = 0.05\)). Against the classical crisp baselines, the fuzzy-penalty families keep the larger HV on both datasets (German: FairTSK-0 0.174, FairTSK 0.161, DNN+FDP 0.158 against at most 0.110; Bank: DNN+FDP and FairTSK 0.093 against at most 0.087). The gap penalty DiffDP, trained on the crisp group itself, does as well on German (0.160) and almost as well on Bank (0.090), as does GDP on age on Bank (0.090; German 0.131): evaluated against the crisp core, the fuzzy specification is not a disadvantage, and not an advantage over a penalty on the crisp group.
 
 \needspace{19\baselineskip}
 
@@ -660,7 +701,7 @@ Diabetes & 0.010 & 0.012 & 0.890 / 0.001 & 0.012 \\
 Census-KDD & 0.199 & 0.235 & 0.954 / 0.048 & 0.219 \\
 \end{longtable}\endgroup
 
-With a LightGBM base learner on the same grid, Exponentiated Gradient has a larger HV than with LR on six datasets; FairTSK is better on four datasets (by 0.012--0.055), within 0.001 on Bank and Diabetes and worse on Adult and Census-KDD (by 0.032 and 0.016; mean difference +0.007, Wilcoxon \(p = 0.46\)). Excluding the uninformative Diabetes control, the comparison with the LR base learner gives \(p_{Holm} = 0.09\)--\(0.31\) across reference points (Table S10), whereas no difference from DNN+FDP is detected at any reference point.
+With a LightGBM base learner on the same grid, Exponentiated Gradient has a larger HV than with LR on six datasets; FairTSK is better on four datasets (by 0.012--0.055), within 0.001 on Bank and Diabetes and worse on Adult and Census-KDD (by 0.032 and 0.016; mean difference +0.007, Wilcoxon \(p = 0.46\)). Excluding the uninformative Diabetes control, the comparison with the LR base learner gives \(p_{Holm} = 0.09\)--\(0.31\) across reference points (Table S11), whereas no difference from DNN+FDP is detected at any reference point.
 
 \needspace{17\baselineskip}
 
@@ -706,7 +747,7 @@ HSIC & 0.743 / 0.036 & 0.849 / 0.034 & 0.609 / 0.092 (0/10) & 0.818 / 0.025 & 0.
 \end{longtable}\endgroup
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{63.3pt}>{\raggedright\arraybackslash}p{42.0pt}>{\raggedright\arraybackslash}p{47.8pt}>{\raggedright\arraybackslash}p{34.8pt}>{\raggedright\arraybackslash}p{34.8pt}>{\raggedright\arraybackslash}p{32.1pt}>{\raggedright\arraybackslash}p{37.1pt}>{\raggedright\arraybackslash}p{32.1pt}@{}}
-\caption{Recent in-processing penalties: normalised hypervolume (9) of the \emph{validation-selected} front (configurations non-dominated on validation data, evaluated on test data; mean over splits; best per dataset in bold). Mean rank, \ensuremath{\Delta} HV (FairTSK minus method), wins and \(p_{Holm}\) as in Table S6.}\tabularnewline
+\caption{Recent in-processing penalties: normalised hypervolume (9) of the \emph{validation-selected} front (configurations non-dominated on validation data, evaluated on test data; mean over splits; best per dataset in bold). Mean rank, \ensuremath{\Delta} HV (FairTSK minus method), wins and \(p_{Holm}\) as in Table S7.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Dataset}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{FairTSK}
@@ -748,7 +789,7 @@ wins/8 (\(p_{Holm}\)) & --- & 2/8 (0.977) & 6/8 (0.977) & 5/8 (0.977) & 6/8 (0.9
 \ensuremath{\Delta} HV (\(p_{Holm}\)) & --- & +0.039 (0.503) & +0.001 (1.000) & \ensuremath{-}0.005 (1.000) & \ensuremath{-}0.015 (1.000) & \ensuremath{-}0.017 (1.000) & \ensuremath{-}0.067 (0.025) \\
 \end{longtable}\endgroup
 
-\textbf{The \ensuremath{\ell}1 loss of fairret.} By Remark 1(d) of the main article, it penalises the same parity gap as DNN+FDP, scaled by \(1/E[h]\), but in absolute rather than squared form. On COMPAS its front is much smaller (HV 0.033 against 0.106), because its grid jumps from FDP 0.203 (\(\lambda = 0.3\)) to 0.012 (\(\lambda = 1\)) and accuracy from 0.671 to 0.557 (test means over splits): the absolute-value loss produces an abrupt trade-off where the squared penalty traces a gradual one. Equal targets therefore do not imply equal fronts on a finite grid. On Adult with \emph{young}, the HSIC penalty reaches accuracy 0.807 at FDP 0.030 at \(\epsilon = 0.05\), and its front is larger than that of every method of Table S16, Threshold Optimizer included (0.232).
+\textbf{The \ensuremath{\ell}1 loss of fairret.} By Remark 1(d) of the main article, it penalises the same parity gap as DNN+FDP, scaled by \(1/E[h]\), but in absolute rather than squared form. On COMPAS its front is much smaller (HV 0.033 against 0.106), because its grid jumps from FDP 0.203 (\(\lambda = 0.3\)) to 0.012 (\(\lambda = 1\)) and accuracy from 0.671 to 0.557 (test means over splits): the absolute-value loss produces an abrupt trade-off where the squared penalty traces a gradual one. Equal targets therefore do not imply equal fronts on a finite grid. On Adult with \emph{young}, the HSIC penalty reaches accuracy 0.807 at FDP 0.030 at \(\epsilon = 0.05\), and its front is larger than that of every method of Table S17, Threshold Optimizer included (0.232).
 
 \needspace{19\baselineskip}
 
@@ -787,7 +828,7 @@ FairTSK & 0.188 \ensuremath{\pm}~0.031 & 0.820 / 0.087 & 0.098 & 0.165 & --- \\
 FairTSK-0 & 0.146 \ensuremath{\pm}~0.021 & 0.835 / 0.121 & 0.138 & 0.110 & +0.042 (0.278) \\
 \end{longtable}\endgroup
 
-\textbf{Adult with \emph{young}.} Exponentiated Gradient has the largest test-front HV among the methods of this table that do not use the group at prediction time (0.220 against 0.188 for FairTSK, \(p_{Holm} = 0.28\)) and is the only in-processing method of this table that reaches validation FDP \ensuremath{\le} 0.05 on all ten splits (accuracy 0.799, FDP 0.040); among the recent penalties, fairret-\ensuremath{\ell}1, DiffDP and HSIC also reach it on all ten (Table S14). FairTSK has a larger front than DNN+FDP (0.150) and FairTSK-0 (0.146) (\(p_{Holm} = 0.28\) for both) and than Reweighing and adversarial debiasing (\(p_{Holm} \leq 0.003\)). The FDP-penalty families do not reach the target with the grid of the main comparison (FairTSK: accuracy 0.820, FDP 0.087): the squared penalty is too weak at \(\lambda \leq 100\) and changes abruptly above it. With the extended grid (\(\lambda \in \{300, 1000, 3000\}\), Table S17), DNN+FDP reaches test FDP 0.065 at accuracy 0.805 (\(\lambda = 300\)) and 0.002 at 0.754 (\(\lambda = 1000\)), against a majority rate of 0.752; FairTSK reaches 0.049 at 0.795 and 0.015 at 0.765.
+\textbf{Adult with \emph{young}.} Exponentiated Gradient has the largest test-front HV among the methods of this table that do not use the group at prediction time (0.220 against 0.188 for FairTSK, \(p_{Holm} = 0.28\)) and is the only in-processing method of this table that reaches validation FDP \ensuremath{\le} 0.05 on all ten splits (accuracy 0.799, FDP 0.040); among the recent penalties, fairret-\ensuremath{\ell}1, DiffDP and HSIC also reach it on all ten (Table S15). FairTSK has a larger front than DNN+FDP (0.150) and FairTSK-0 (0.146) (\(p_{Holm} = 0.28\) for both) and than Reweighing and adversarial debiasing (\(p_{Holm} \leq 0.003\)). The FDP-penalty families do not reach the target with the grid of the main comparison (FairTSK: accuracy 0.820, FDP 0.087): the squared penalty is too weak at \(\lambda \leq 100\) and changes abruptly above it. With the extended grid (\(\lambda \in \{300, 1000, 3000\}\), Table S18), DNN+FDP reaches test FDP 0.065 at accuracy 0.805 (\(\lambda = 300\)) and 0.002 at 0.754 (\(\lambda = 1000\)), against a majority rate of 0.752; FairTSK reaches 0.049 at 0.795 and 0.015 at 0.765.
 
 \needspace{20\baselineskip}
 
@@ -915,7 +956,7 @@ LR+Cov(age) & 0.079 & 0.892 / 0.024 / 0.022 & \ensuremath{-}0.016 (0.456) & 0.14
 Unconstrained DNN & --- & 0.893 / 0.024 / 0.055 & --- & --- & 0.748 / 0.069 / 0.051 & --- \\
 \end{longtable}\endgroup
 
-The covariance and HGR penalties on age lower the overall age correlation of decisions to 0.022--0.032 but leave the gap for the young at 0.017--0.028; FDP lowers that gap to 0.014. None of the HV differences is significant (all \(p_{Holm} \geq 0.23\)). On Bank, FDP \emph{increases} the age correlation of decisions from 0.055 to 0.086; Table S20 shows that this is because it raises the advantage of the over-60s (DNN: from 0.268 to 0.323 above the overall rate, Nadeau--Bengio \(p = 0.010\); FairTSK: 0.217 to 0.259, \(p = 0.19\)).
+The covariance and HGR penalties on age lower the overall age correlation of decisions to 0.022--0.032 but leave the gap for the young at 0.017--0.028; FDP lowers that gap to 0.014. None of the HV differences is significant (all \(p_{Holm} \geq 0.23\)). On Bank, FDP \emph{increases} the age correlation of decisions from 0.055 to 0.086; Table S21 shows that this is because it raises the advantage of the over-60s (DNN: from 0.268 to 0.323 above the overall rate, Nadeau--Bengio \(p = 0.010\); FairTSK: 0.217 to 0.259, \(p = 0.19\)).
 
 \hypertarget{where-fdp-moves-disparity-along-the-age-axis}{%
 \section{Where FDP moves disparity along the age axis}\label{where-fdp-moves-disparity-along-the-age-axis}}
@@ -1092,7 +1133,59 @@ Census-KDD & 30 & \ensuremath{-}0.058 & +0.004 {[}\ensuremath{-}0.001, +0.009{]}
 Census-KDD & 100 & \ensuremath{-}0.058 & +0.011 {[}\ensuremath{-}0.012, +0.034{]} & +0.94 & 0.028 (0.49) & \ensuremath{-}0.010 {[}\ensuremath{-}0.031, +0.010{]} & 0.026 \\
 \end{longtable}\endgroup
 
-\begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{55.3pt}>{\raggedright\arraybackslash}p{56.8pt}>{\raggedright\arraybackslash}p{67.1pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{45.9pt}>{\raggedright\arraybackslash}p{27.9pt}>{\raggedright\arraybackslash}p{55.7pt}@{}}
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{73.9pt}>{\raggedright\arraybackslash}p{13.0pt}>{\raggedright\arraybackslash}p{29.8pt}>{\raggedright\arraybackslash}p{37.2pt}>{\raggedright\arraybackslash}p{32.8pt}>{\raggedright\arraybackslash}p{32.8pt}>{\raggedright\arraybackslash}p{32.8pt}>{\raggedright\arraybackslash}p{32.8pt}>{\raggedright\arraybackslash}p{32.8pt}@{}}
+\caption{Sensitivity of the classification of displacement as complete (\(|\mathcal W| \leq w\) and at least a share \(r\) of the score-level gap retained under the rule-local penalty) or partial, for the thresholds \(r / w\) in the column heads; Section 6.3 uses 0.9 / 0.002. FairTSK, test data, means over splits; retained: score-level gap divided by that of the unconstrained model (not given where it is below 0.005 in absolute value).}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Dataset}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\lambda}}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\(\mathcal W\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{retained}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{0.9 / 0.002}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{0.8 / 0.002}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{0.95 / 0.002}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{0.9 / 0.001}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{0.9 / 0.005}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Dataset}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\lambda}}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\(\mathcal W\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{retained}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{0.9 / 0.002}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{0.8 / 0.002}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{0.95 / 0.002}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{0.9 / 0.001}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{0.9 / 0.005}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+German & 30 & +0.0002 & 1.00 & complete & complete & complete & complete & complete \\
+German & 100 & +0.0017 & 0.48 & partial & partial & partial & partial & partial \\
+Student & 30 & \ensuremath{-}0.0093 & 0.50 & partial & partial & partial & partial & partial \\
+Student & 100 & \ensuremath{-}0.0053 & 0.19 & partial & partial & partial & partial & partial \\
+COMPAS & 30 & \ensuremath{-}0.0008 & 1.01 & complete & complete & complete & complete & complete \\
+COMPAS & 100 & \ensuremath{-}0.0005 & 1.01 & complete & complete & complete & complete & complete \\
+Default & 30 & +0.0002 & 0.99 & complete & complete & complete & complete & complete \\
+Default & 100 & 0.0000 & 0.99 & complete & complete & complete & complete & complete \\
+Bank & 30 & +0.0006 & 0.93 & complete & complete & partial & complete & complete \\
+Bank & 100 & +0.0005 & 0.98 & complete & complete & complete & complete & complete \\
+Adult & 30 & \ensuremath{-}0.0003 & 0.99 & complete & complete & complete & complete & complete \\
+Adult & 100 & +0.0002 & 1.00 & complete & complete & complete & complete & complete \\
+Diabetes & 30 & +0.0009 & --- & --- & --- & --- & --- & --- \\
+Diabetes & 100 & \ensuremath{-}0.0001 & --- & --- & --- & --- & --- & --- \\
+Census-KDD & 30 & \ensuremath{-}0.0017 & 0.93 & complete & complete & partial & partial & complete \\
+Census-KDD & 100 & \ensuremath{-}0.0005 & 0.82 & partial & complete & partial & partial & partial \\
+ACSIncome (sex) & 30 & \ensuremath{-}0.0003 & 0.83 & partial & complete & partial & partial & partial \\
+ACSIncome (sex) & 100 & +0.0003 & 0.97 & complete & complete & complete & complete & complete \\
+ACSIncome (\emph{young}) & 30 & \ensuremath{-}0.0001 & 0.98 & complete & complete & complete & complete & complete \\
+ACSIncome (\emph{young}) & 100 & +0.0005 & 0.98 & complete & complete & complete & complete & complete \\
+\end{longtable}\endgroup
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{55.3pt}>{\raggedright\arraybackslash}p{51.3pt}>{\raggedright\arraybackslash}p{47.4pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{61.9pt}>{\raggedright\arraybackslash}p{27.9pt}>{\raggedright\arraybackslash}p{64.9pt}@{}}
 \caption{Agreement with the unconstrained FairTSK (U) of the same split on test data (Adult with sex and with \emph{young}, COMPAS; 10 splits each, \(L = 16\)). U, other seed: unconstrained FairTSK with another initialisation and mini-batch order; rule-local, total and split-share penalties with \(\lambda\) in parentheses. Corr.: Pearson correlation of the test scores; mean abs. score change: mean \(|\hat y - \hat y_U|\); changed decisions: share of test instances whose decision at 0.5 differs from U. RL \ensuremath{-} U2: paired difference, rule-local minus other seed, with the Nadeau--Bengio corrected test.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Dataset}
@@ -1122,20 +1215,20 @@ Adult (sex) & U, other seed & \ensuremath{-}0.095 / \ensuremath{-}0.091 / \ensur
 Adult (sex) & rule-local (100) & \ensuremath{-}0.188 / 0.000 / \ensuremath{-}0.188 & 0.187 & 0.988 & 0.025 & 2.7\% \\
 Adult (sex) & total (10) & \ensuremath{-}0.030 / +0.003 / \ensuremath{-}0.027 & 0.015 & 0.904 & 0.090 & 9.8\% \\
 Adult (sex) & split-share (10) & \ensuremath{-}0.009 / \ensuremath{-}0.021 / \ensuremath{-}0.029 & 0.012 & 0.903 & 0.090 & 10.1\% \\
-& RL \ensuremath{-} U2, corr & & & \ensuremath{-}0.005 (0.006) & & \\
-& RL \ensuremath{-} U2, flip & & & & & +0.6 pts (0.066) \\
+& RL \ensuremath{-} U2, corr & & & \ensuremath{-}0.005 {[}\ensuremath{-}0.009, \ensuremath{-}0.002{]} (0.006) & & \\
+& RL \ensuremath{-} U2, flip & & & & & +0.6 {[}\ensuremath{-}0.1, +1.3{]} (0.066) pts \\
 Adult (\emph{young}) & U, other seed & \ensuremath{-}0.113 / \ensuremath{-}0.087 / \ensuremath{-}0.200 & 0.191 & 0.994 & 0.017 & 1.8\% \\
 Adult (\emph{young}) & rule-local (100) & \ensuremath{-}0.201 / 0.000 / \ensuremath{-}0.201 & 0.189 & 0.989 & 0.023 & 2.4\% \\
 Adult (\emph{young}) & total (10) & \ensuremath{-}0.042 / +0.014 / \ensuremath{-}0.028 & 0.127 & 0.864 & 0.099 & 6.1\% \\
 Adult (\emph{young}) & split-share (10) & \ensuremath{-}0.008 / \ensuremath{-}0.024 / \ensuremath{-}0.032 & 0.119 & 0.854 & 0.108 & 7.5\% \\
-& RL \ensuremath{-} U2, corr & & & \ensuremath{-}0.004 (0.311) & & \\
-& RL \ensuremath{-} U2, flip & & & & & +0.5 pts (0.266) \\
+& RL \ensuremath{-} U2, corr & & & \ensuremath{-}0.004 {[}\ensuremath{-}0.013, +0.005{]} (0.311) & & \\
+& RL \ensuremath{-} U2, flip & & & & & +0.5 {[}\ensuremath{-}0.5, +1.6{]} (0.266) pts \\
 COMPAS & U, other seed & \ensuremath{-}0.058 / \ensuremath{-}0.060 / \ensuremath{-}0.119 & 0.231 & 0.995 & 0.016 & 2.9\% \\
 COMPAS & rule-local (100) & \ensuremath{-}0.118 / 0.000 / \ensuremath{-}0.118 & 0.237 & 0.989 & 0.022 & 3.9\% \\
 COMPAS & total (10) & \ensuremath{-}0.011 / \ensuremath{-}0.028 / \ensuremath{-}0.038 & 0.177 & 0.890 & 0.107 & 12.4\% \\
 COMPAS & split-share (10) & \ensuremath{-}0.007 / \ensuremath{-}0.032 / \ensuremath{-}0.039 & 0.178 & 0.931 & 0.111 & 13.5\% \\
-& RL \ensuremath{-} U2, corr & & & \ensuremath{-}0.005 (0.150) & & \\
-& RL \ensuremath{-} U2, flip & & & & & +1.0 pts (0.427) \\
+& RL \ensuremath{-} U2, corr & & & \ensuremath{-}0.005 {[}\ensuremath{-}0.013, +0.002{]} (0.150) & & \\
+& RL \ensuremath{-} U2, flip & & & & & +1.0 {[}\ensuremath{-}1.7, +3.7{]} (0.427) pts \\
 \end{longtable}\endgroup
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{55.3pt}>{\raggedright\arraybackslash}p{66.3pt}>{\raggedright\arraybackslash}p{41.8pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{25.5pt}>{\raggedright\arraybackslash}p{25.5pt}>{\raggedright\arraybackslash}p{25.5pt}@{}}
@@ -1180,6 +1273,120 @@ COMPAS & rule-local (100) & yes & 0.683 & 0.237 & \ensuremath{-}0.118 & 0.000 & 
 COMPAS & rule-local (100) & no & 0.683 & 0.230 & \ensuremath{-}0.118 & 0.000 & \ensuremath{-}0.119 \\
 \end{longtable}\endgroup
 
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{55.3pt}>{\raggedright\arraybackslash}p{41.8pt}>{\raggedright\arraybackslash}p{51.8pt}>{\raggedright\arraybackslash}p{69.2pt}>{\raggedright\arraybackslash}p{46.0pt}>{\raggedright\arraybackslash}p{71.8pt}@{}}
+\caption{Decision-level gap of the unconstrained (U) and rule-local (RL, \(\lambda = 100\)) FairTSK at thresholds \(t\) from 0.3 to 0.7, and the share of decisions that differ from U for RL and for U trained with another seed (U2); paired differences with Nadeau--Bengio 95\% intervals. Test data, means over 10 splits.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Dataset}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{threshold}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{decision gap U / RL}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\Delta} gap RL \ensuremath{-} U} {[}95\% CI{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{changed decisions RL / U2}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{RL \ensuremath{-} U2} {[}95\% CI{]} (\(p\))
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Dataset}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{threshold}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{decision gap U / RL}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\Delta} gap RL \ensuremath{-} U} {[}95\% CI{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{changed decisions RL / U2}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{RL \ensuremath{-} U2} {[}95\% CI{]} (\(p\))
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Adult (sex) & 0.3 & \ensuremath{-}0.282 / \ensuremath{-}0.289 & \ensuremath{-}0.007 {[}\ensuremath{-}0.019, +0.006{]} & 3.4\% / 2.6\% & +0.8 {[}+0.2, +1.5{]} (0.021) \\
+Adult (sex) & 0.4 & \ensuremath{-}0.235 / \ensuremath{-}0.236 & \ensuremath{-}0.001 {[}\ensuremath{-}0.012, +0.010{]} & 3.3\% / 2.5\% & +0.7 {[}+0.2, +1.3{]} (0.018) \\
+Adult (sex) & 0.5 & \ensuremath{-}0.189 / \ensuremath{-}0.187 & +0.001 {[}\ensuremath{-}0.005, +0.008{]} & 2.7\% / 2.1\% & +0.6 {[}\ensuremath{-}0.1, +1.3{]} (0.066) \\
+Adult (sex) & 0.6 & \ensuremath{-}0.147 / \ensuremath{-}0.143 & +0.005 {[}\ensuremath{-}0.002, +0.011{]} & 2.4\% / 1.9\% & +0.5 {[}+0.2, +0.9{]} (0.007) \\
+Adult (sex) & 0.7 & \ensuremath{-}0.111 / \ensuremath{-}0.103 & +0.008 {[}+0.001, +0.015{]} & 2.1\% / 1.7\% & +0.5 {[}\ensuremath{-}0.0, +1.0{]} (0.063) \\
+Adult (\emph{young}) & 0.3 & \ensuremath{-}0.281 / \ensuremath{-}0.280 & +0.001 {[}\ensuremath{-}0.006, +0.007{]} & 3.0\% / 2.3\% & +0.7 {[}\ensuremath{-}0.6, +2.0{]} (0.248) \\
+Adult (\emph{young}) & 0.4 & \ensuremath{-}0.233 / \ensuremath{-}0.229 & +0.003 {[}\ensuremath{-}0.006, +0.012{]} & 2.7\% / 2.0\% & +0.7 {[}\ensuremath{-}0.8, +2.1{]} (0.308) \\
+Adult (\emph{young}) & 0.5 & \ensuremath{-}0.191 / \ensuremath{-}0.189 & +0.002 {[}\ensuremath{-}0.006, +0.009{]} & 2.4\% / 1.8\% & +0.5 {[}\ensuremath{-}0.5, +1.6{]} (0.266) \\
+Adult (\emph{young}) & 0.6 & \ensuremath{-}0.156 / \ensuremath{-}0.154 & +0.001 {[}\ensuremath{-}0.007, +0.009{]} & 2.1\% / 1.6\% & +0.5 {[}\ensuremath{-}0.7, +1.7{]} (0.359) \\
+Adult (\emph{young}) & 0.7 & \ensuremath{-}0.116 / \ensuremath{-}0.117 & \ensuremath{-}0.001 {[}\ensuremath{-}0.012, +0.010{]} & 2.0\% / 1.6\% & +0.4 {[}\ensuremath{-}0.9, +1.7{]} (0.481) \\
+COMPAS & 0.3 & \ensuremath{-}0.130 / \ensuremath{-}0.145 & \ensuremath{-}0.015 {[}\ensuremath{-}0.028, \ensuremath{-}0.001{]} & 3.0\% / 1.7\% & +1.3 {[}\ensuremath{-}0.5, +3.1{]} (0.135) \\
+COMPAS & 0.4 & \ensuremath{-}0.187 / \ensuremath{-}0.194 & \ensuremath{-}0.007 {[}\ensuremath{-}0.028, +0.013{]} & 3.9\% / 2.4\% & +1.5 {[}\ensuremath{-}1.3, +4.3{]} (0.261) \\
+COMPAS & 0.5 & \ensuremath{-}0.227 / \ensuremath{-}0.237 & \ensuremath{-}0.010 {[}\ensuremath{-}0.017, \ensuremath{-}0.003{]} & 3.9\% / 2.9\% & +1.0 {[}\ensuremath{-}1.7, +3.7{]} (0.427) \\
+COMPAS & 0.6 & \ensuremath{-}0.235 / \ensuremath{-}0.236 & \ensuremath{-}0.001 {[}\ensuremath{-}0.011, +0.009{]} & 3.0\% / 2.6\% & +0.4 {[}\ensuremath{-}1.3, +2.1{]} (0.610) \\
+COMPAS & 0.7 & \ensuremath{-}0.214 / \ensuremath{-}0.215 & \ensuremath{-}0.001 {[}\ensuremath{-}0.016, +0.014{]} & 3.5\% / 2.5\% & +1.0 {[}\ensuremath{-}2.6, +4.6{]} (0.535) \\
+\end{longtable}\endgroup
+
+\needspace{19\baselineskip}
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{55.3pt}>{\raggedright\arraybackslash}p{12.7pt}>{\raggedright\arraybackslash}p{71.7pt}>{\raggedright\arraybackslash}p{69.2pt}>{\raggedright\arraybackslash}p{37.2pt}>{\raggedright\arraybackslash}p{42.0pt}>{\raggedright\arraybackslash}p{42.0pt}@{}}
+\caption{Softmax temperature \(\tau\) of (2): Theorem 1 decomposition (score level) of the unconstrained (U) and rule-local (RL, \(\lambda = 100\)) FairTSK, retained score-level gap, decision-level FDP and accuracy. Test data, means over 10 splits.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Dataset}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\tau}}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{U:} \(\mathcal R\) / \(\mathcal W\) / \textbf{gap}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{RL:} \(\mathcal R\) / \(\mathcal W\) / \textbf{gap}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{retained}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{FDP U / RL}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{acc. U / RL}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Dataset}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\tau}}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{U:} \(\mathcal R\) / \(\mathcal W\) / \textbf{gap}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{RL:} \(\mathcal R\) / \(\mathcal W\) / \textbf{gap}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{retained}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{FDP U / RL}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{acc. U / RL}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Adult (sex) & 0.5 & \ensuremath{-}0.117 / \ensuremath{-}0.070 / \ensuremath{-}0.187 & \ensuremath{-}0.188 / 0.000 / \ensuremath{-}0.188 & 1.00 & 0.190 / 0.188 & 0.852 / 0.852 \\
+Adult (sex) & 1 & \ensuremath{-}0.101 / \ensuremath{-}0.086 / \ensuremath{-}0.187 & \ensuremath{-}0.188 / 0.000 / \ensuremath{-}0.188 & 1.00 & 0.189 / 0.187 & 0.852 / 0.853 \\
+Adult (sex) & 2 & \ensuremath{-}0.075 / \ensuremath{-}0.111 / \ensuremath{-}0.187 & \ensuremath{-}0.188 / 0.000 / \ensuremath{-}0.188 & 1.01 & 0.188 / 0.187 & 0.851 / 0.852 \\
+Adult (\emph{young}) & 0.5 & \ensuremath{-}0.130 / \ensuremath{-}0.070 / \ensuremath{-}0.201 & \ensuremath{-}0.201 / 0.000 / \ensuremath{-}0.201 & 1.00 & 0.192 / 0.189 & 0.849 / 0.850 \\
+Adult (\emph{young}) & 1 & \ensuremath{-}0.116 / \ensuremath{-}0.085 / \ensuremath{-}0.200 & \ensuremath{-}0.201 / 0.000 / \ensuremath{-}0.201 & 1.00 & 0.191 / 0.189 & 0.848 / 0.849 \\
+Adult (\emph{young}) & 2 & \ensuremath{-}0.088 / \ensuremath{-}0.112 / \ensuremath{-}0.200 & \ensuremath{-}0.202 / 0.000 / \ensuremath{-}0.202 & 1.01 & 0.190 / 0.191 & 0.849 / 0.849 \\
+COMPAS & 0.5 & \ensuremath{-}0.062 / \ensuremath{-}0.056 / \ensuremath{-}0.118 & \ensuremath{-}0.118 / 0.000 / \ensuremath{-}0.118 & 1.00 & 0.231 / 0.236 & 0.682 / 0.683 \\
+COMPAS & 1 & \ensuremath{-}0.054 / \ensuremath{-}0.063 / \ensuremath{-}0.117 & \ensuremath{-}0.118 / 0.000 / \ensuremath{-}0.118 & 1.01 & 0.227 / 0.237 & 0.681 / 0.683 \\
+COMPAS & 2 & \ensuremath{-}0.047 / \ensuremath{-}0.069 / \ensuremath{-}0.117 & \ensuremath{-}0.119 / 0.000 / \ensuremath{-}0.119 & 1.02 & 0.231 / 0.235 & 0.681 / 0.685 \\
+\end{longtable}\endgroup
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{55.3pt}>{\raggedright\arraybackslash}p{70.4pt}>{\raggedright\arraybackslash}p{139.8pt}>{\raggedright\arraybackslash}p{46.4pt}@{}}
+\caption{Smallest rule coverage per group on test data, \(\min_l m_l^G\) and \(\min_l m_l^{\neg G}\) (mean and minimum over 10 splits), and the implied expected number of members of the smaller of the two groups in that rule per mini-batch (batch size \ensuremath{\times} group mass \ensuremath{\times} coverage; batch sizes 1024 on Adult and 64 on COMPAS).}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Dataset}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Model}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{smallest coverage} \(m_l^G\) / \(m_l^{\neg G}\) (mean / min over splits)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{expected members per rule and mini-batch} (mean / min)
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Dataset}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Model}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{smallest coverage} \(m_l^G\) / \(m_l^{\neg G}\) (mean / min over splits)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{expected members per rule and mini-batch} (mean / min)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Adult (sex) & unconstrained & 0.0217 / 0.0442 (0.0097 / 0.0371) & 7.2 / 3.2 \\
+Adult (sex) & rule-local, \ensuremath{\lambda}=100 & 0.0036 / 0.0409 (0.0002 / 0.0366) & 1.2 / 0.1 \\
+Adult (sex) & total, \ensuremath{\lambda}=10 & 0.0403 / 0.0472 (0.0296 / 0.0379) & 13.4 / 9.9 \\
+Adult (sex) & split-share, \ensuremath{\lambda}=10 & 0.0541 / 0.0570 (0.0514 / 0.0503) & 18.0 / 17.1 \\
+Adult (\emph{young}) & unconstrained & 0.0258 / 0.0454 (0.0190 / 0.0363) & 8.0 / 5.9 \\
+Adult (\emph{young}) & rule-local, \ensuremath{\lambda}=100 & 0.0154 / 0.0371 (0.0092 / 0.0242) & 4.8 / 2.9 \\
+Adult (\emph{young}) & total, \ensuremath{\lambda}=10 & 0.0302 / 0.0357 (0.0274 / 0.0285) & 9.4 / 8.5 \\
+Adult (\emph{young}) & split-share, \ensuremath{\lambda}=10 & 0.0401 / 0.0456 (0.0239 / 0.0361) & 12.5 / 7.4 \\
+COMPAS & unconstrained & 0.0470 / 0.0448 (0.0418 / 0.0393) & 1.4 / 1.2 \\
+COMPAS & rule-local, \ensuremath{\lambda}=100 & 0.0456 / 0.0418 (0.0358 / 0.0391) & 1.3 / 1.2 \\
+COMPAS & total, \ensuremath{\lambda}=10 & 0.0472 / 0.0486 (0.0383 / 0.0425) & 1.5 / 1.3 \\
+COMPAS & split-share, \ensuremath{\lambda}=10 & 0.0532 / 0.0512 (0.0493 / 0.0481) & 1.6 / 1.5 \\
+\end{longtable}\endgroup
+
 \needspace{14\baselineskip}
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{70.4pt}>{\raggedright\arraybackslash}p{25.5pt}>{\raggedright\arraybackslash}p{25.5pt}>{\raggedright\arraybackslash}p{51.1pt}>{\raggedright\arraybackslash}p{51.1pt}>{\raggedright\arraybackslash}p{39.5pt}@{}}
@@ -1212,7 +1419,7 @@ rule-local, \ensuremath{\lambda}=100 & \ensuremath{-}0.187 & 0.000 & \ensuremath
 total, \ensuremath{\lambda}=10 & \ensuremath{-}0.029 & +0.002 & \ensuremath{-}0.026 & 0.013 & 0.833 \\
 \end{longtable}\endgroup
 
-\textbf{Calibration.} Without a penalty, FairTSK and the DNN are equally well calibrated (ECE 0.010--0.012 on Adult, 0.035--0.038 on COMPAS). The parity penalty worsens calibration within groups for both, as expected when parity is enforced against unequal base rates: on Adult the within-group ECE rises from 0.016--0.019 to 0.066--0.106 at \(\lambda_f = 10\), while the overall ECE stays below 0.02 (Table S27).
+\textbf{Calibration.} Without a penalty, FairTSK and the DNN are equally well calibrated (ECE 0.010--0.012 on Adult, 0.035--0.038 on COMPAS). The parity penalty worsens calibration within groups for both, as expected when parity is enforced against unequal base rates: on Adult the within-group ECE rises from 0.016--0.019 to 0.066--0.106 at \(\lambda_f = 10\), while the overall ECE stays below 0.02 (Table S32).
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{59.1pt}>{\raggedright\arraybackslash}p{72.7pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{37.8pt}>{\raggedright\arraybackslash}p{25.6pt}>{\raggedright\arraybackslash}p{64.6pt}@{}}
 \caption{Calibration and bootstrap variability of the decomposition (test data, means over 10 splits). ECE: expected calibration error (15 bins), overall and within the crisp group and its complement; bootstrap s.d.: over 1,000 test-set resamples for the fixed trained model.}\tabularnewline
@@ -1414,7 +1621,7 @@ COMPAS & rule-local & 0.600 & 0.683 & 0.28 \ensuremath{\pm}~0.06 & \ensuremath{-
 COMPAS & zero-order & 0.600 & 0.684 & --- & \ensuremath{-}0.117 / 0.000 & \ensuremath{-}0.117 / 0.000 & \ensuremath{-}0.117 / 0.000 \\
 \end{longtable}\endgroup
 
-\textbf{Sanity checks.} In the three audited models of Table 5 of the main article, the rule shares sum to the directly computed score-level gap to four decimals, and the bound of Proposition 3 held in all 980 synthetic runs (largest ratio of deviation to bound 0.67). Lemma 1, Proposition 3 and Corollary 2 were also checked numerically on 2,000 random instances without violation. These checks verify the code, not the results.
+\textbf{Sanity checks.} In the three audited models of Table 4 of the main article, the rule shares sum to the directly computed score-level gap to four decimals, and the bound of Proposition 3 held in all 980 synthetic runs (largest ratio of deviation to bound 0.67). Lemma 1, Proposition 3 and Corollary 2 were also checked numerically on 2,000 random instances without violation. These checks verify the code, not the results.
 
 \hypertarget{synthetic-study-design-and-alignment-of-theorem-2-with-training}{%
 \section{Synthetic study: design and alignment of Theorem 2 with training}\label{synthetic-study-design-and-alignment-of-theorem-2-with-training}}
@@ -1601,7 +1808,7 @@ nonlinear & 16 & regularised & 1.01 \ensuremath{\pm}~0.01 & 1.00 & 0.0060 & +0.0
 \end{longtable}\endgroup
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{39.5pt}>{\raggedright\arraybackslash}p{9.3pt}>{\raggedright\arraybackslash}p{45.1pt}>{\raggedright\arraybackslash}p{53.5pt}>{\raggedright\arraybackslash}p{48.8pt}>{\raggedright\arraybackslash}p{48.8pt}>{\raggedright\arraybackslash}p{39.5pt}@{}}
-\caption{What Corollary 3 guarantees for the runs of Table S35. Certificate as in Table S35 (mean over seeds); guaranteed gap and guaranteed routing: minimum--maximum over the seeds of the per-run lower bounds \([|\Delta_G(\eta)| - \text{certificate}]_+\) on \(|\Delta_G(\hat f)|\) and \([|\Delta_G(\eta)| - \text{certificate} - \sqrt{\tilde\varepsilon/\lambda}]_+\) on \(|\mathcal R(\hat f)|\) (Corollary 3 with Theorem 2(ii) and (iv)); 0 means that the bound is vacuous. Observed \(\mathcal R\): routing term after training, mean over seeds (\(|\Delta_G(\eta)| = 0.22\) in the linear and 0.20 in the nonlinear scenario).}\tabularnewline
+\caption{What Corollary 3 guarantees for the runs of Table S40. Certificate as in Table S40 (mean over seeds); guaranteed gap and guaranteed routing: minimum--maximum over the seeds of the per-run lower bounds \([|\Delta_G(\eta)| - \text{certificate}]_+\) on \(|\Delta_G(\hat f)|\) and \([|\Delta_G(\eta)| - \text{certificate} - \sqrt{\tilde\varepsilon/\lambda}]_+\) on \(|\mathcal R(\hat f)|\) (Corollary 3 with Theorem 2(ii) and (iv)); 0 means that the bound is vacuous. Observed \(\mathcal R\): routing term after training, mean over seeds (\(|\Delta_G(\eta)| = 0.22\) in the linear and 0.20 in the nonlinear scenario).}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Scenario}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\(L\)
@@ -1644,11 +1851,59 @@ nonlinear & 8 & regularised & 0.181 & 0.012--0.028 & 0.000--0.017 & \ensuremath{
 nonlinear & 16 & regularised & 0.176 & 0.000--0.039 & 0.000--0.029 & \ensuremath{-}0.195 \\
 \end{longtable}\endgroup
 
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{39.5pt}>{\raggedright\arraybackslash}p{9.3pt}>{\raggedright\arraybackslash}p{45.1pt}>{\raggedright\arraybackslash}p{37.2pt}>{\raggedright\arraybackslash}p{55.1pt}>{\raggedright\arraybackslash}p{23.2pt}>{\raggedright\arraybackslash}p{32.5pt}>{\raggedright\arraybackslash}p{27.9pt}>{\raggedright\arraybackslash}p{27.9pt}@{}}
+\caption{Decision-level bound of Proposition 6 for the rule-local runs of Table S40 (threshold 0.5; test data regenerated with the seeds of the runs). Deviation: \(|\Delta_G(d_{0.5}(\hat f)) - \Delta_G(d_{0.5}(\eta))|\), mean and maximum over seeds; bound: the right-hand side of Proposition 6 with the measured excess risk, minimised over \(a\) (mean over seeds); margin term: \(P_G(|\eta - 0.5| < a) + P_{\neg G}(|\eta - 0.5| < a)\) at that \(a\); share within \(a\): fraction of the population with \(|\eta - 0.5| < a\). The bound holds in every run but is not informative.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Scenario}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\(L\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Protocol}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Bayes decision gap}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{deviation (mean / max)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{bound}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{optimal} \(a\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{margin term}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{share within} \(a\)
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Scenario}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\(L\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Protocol}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Bayes decision gap}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{deviation (mean / max)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{bound}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{optimal} \(a\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{margin term}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{share within} \(a\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+linear & 2 & plain & \ensuremath{-}0.276 & 0.006 / 0.011 & 0.463 & 0.111 & 0.300 & 0.17 \\
+linear & 4 & plain & \ensuremath{-}0.276 & 0.006 / 0.012 & 0.515 & 0.124 & 0.335 & 0.19 \\
+linear & 8 & plain & \ensuremath{-}0.276 & 0.007 / 0.015 & 0.608 & 0.148 & 0.405 & 0.23 \\
+linear & 16 & plain & \ensuremath{-}0.276 & 0.006 / 0.012 & 0.667 & 0.159 & 0.434 & 0.24 \\
+linear & 2 & regularised & \ensuremath{-}0.276 & 0.003 / 0.005 & 0.404 & 0.101 & 0.271 & 0.15 \\
+linear & 4 & regularised & \ensuremath{-}0.276 & 0.004 / 0.006 & 0.538 & 0.131 & 0.354 & 0.20 \\
+linear & 8 & regularised & \ensuremath{-}0.276 & 0.004 / 0.008 & 0.563 & 0.135 & 0.369 & 0.21 \\
+linear & 16 & regularised & \ensuremath{-}0.276 & 0.002 / 0.004 & 0.573 & 0.140 & 0.381 & 0.21 \\
+nonlinear & 2 & plain & \ensuremath{-}0.238 & 0.069 / 0.099 & 3.512 & 0.465 & 1.546 & 0.81 \\
+nonlinear & 4 & plain & \ensuremath{-}0.238 & 0.007 / 0.014 & 1.299 & 0.307 & 0.796 & 0.43 \\
+nonlinear & 8 & plain & \ensuremath{-}0.238 & 0.007 / 0.018 & 1.057 & 0.261 & 0.661 & 0.35 \\
+nonlinear & 16 & plain & \ensuremath{-}0.238 & 0.006 / 0.013 & 0.863 & 0.222 & 0.544 & 0.29 \\
+nonlinear & 2 & regularised & \ensuremath{-}0.238 & 0.081 / 0.121 & 3.617 & 0.466 & 1.556 & 0.81 \\
+nonlinear & 4 & regularised & \ensuremath{-}0.238 & 0.007 / 0.013 & 1.581 & 0.349 & 0.940 & 0.50 \\
+nonlinear & 8 & regularised & \ensuremath{-}0.238 & 0.003 / 0.006 & 0.917 & 0.236 & 0.583 & 0.31 \\
+nonlinear & 16 & regularised & \ensuremath{-}0.238 & 0.003 / 0.004 & 0.856 & 0.224 & 0.549 & 0.30 \\
+\end{longtable}\endgroup
+
 \hypertarget{compensation-under-the-total-share-and-split-share-penalties}{%
 \section{Compensation under the total, share and split-share penalties}\label{compensation-under-the-total-share-and-split-share-penalties}}
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{51.2pt}>{\raggedright\arraybackslash}p{34.9pt}>{\raggedright\arraybackslash}p{8.6pt}>{\raggedright\arraybackslash}p{51.1pt}>{\raggedright\arraybackslash}p{32.5pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{27.9pt}>{\raggedright\arraybackslash}p{46.4pt}@{}}
-\caption{Compensation with the centring of Section 4.4 (\(c = \mathbb E[f]\)) and the convention-free \(C_{\min} = \min_c \sum_l |s_l(c)| - |\Delta_G|\), FairTSK on Adult (sex) and Adult with \emph{young}, \(\lambda \in \{3, 10, 30\}\) (test data, means over 10 splits; the models are those of Table S38, retrained with the same seeds, which reproduces their \(C\) to \(10^{-7}\)).}\tabularnewline
+\caption{Compensation with the centring of Section 4.4 (\(c = \mathbb E[f]\)) and the convention-free \(C_{\min} = \min_c \sum_l |s_l(c)| - |\Delta_G|\), FairTSK on Adult (sex) and Adult with \emph{young}, \(\lambda \in \{3, 10, 30\}\) (test data, means over 10 splits; the models are those of Table S44, retrained with the same seeds, which reproduces their \(C\) to \(10^{-7}\)).}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Dataset}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Penalty}
@@ -1776,7 +2031,7 @@ Adult, \emph{young} & 30 & 0.125 & 0.014 & 0.000 & 0.001 (\textless{} 0.001) & 0
 Adult, \emph{young} & 100 & 0.063 & 0.000 & 0.000 & 0.000 (0.121) & 0.000 & 0.005 & 0.005 & 0.005 & 0.819 & 0.806 (0.151) & 0.087 & 0.059 (0.157) \\
 \end{longtable}\endgroup
 
-\begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{48.3pt}>{\raggedright\arraybackslash}p{58.5pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{48.3pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{51.0pt}>{\raggedright\arraybackslash}p{53.8pt}@{}}
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{40.2pt}>{\raggedright\arraybackslash}p{49.5pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{53.8pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{56.5pt}>{\raggedright\arraybackslash}p{59.9pt}@{}}
 \caption{Subgroup disparity on a partition that the model did not learn: 16 k-means cells fitted on the training inputs of each split. Subgroup mean: mean over cells of the absolute decision-level gap in the cell, weighted by the cell's share of the test data; subgroup max: largest product of a cell's share and its absolute gap, a cell-wise analogue of the \(\gamma\)-unfairness of Kearns et al.~\citeyearpar{kearns}, which compares a subgroup's rate with the overall rate. \(K\) and \(C_{RW}\) as in Section 6.6. T \ensuremath{-} RW: paired difference, total minus split-share penalty, with the Nadeau--Bengio corrected \(p\) (not adjusted for multiplicity). Test data, means over 10 splits.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Dataset}
@@ -1810,25 +2065,70 @@ Adult (sex) & total (10) & 0.833 & 0.015 & 0.043 & 0.064 & 0.233 & 0.0793 \\
 Adult (sex) & split-share (10) & 0.832 & 0.012 & 0.000 & 0.000 & 0.234 & 0.0781 \\
 Adult (sex) & total (30) & 0.826 & 0.011 & 0.020 & 0.030 & 0.245 & 0.0794 \\
 Adult (sex) & split-share (30) & 0.827 & 0.009 & 0.001 & 0.001 & 0.248 & 0.0793 \\
-& T \ensuremath{-} RW (10) & & +0.003 (0.537) & & & \ensuremath{-}0.001 (0.862) & +0.0012 (0.499) \\
-& T \ensuremath{-} RW (30) & & +0.002 (0.491) & & & \ensuremath{-}0.003 (0.512) & +0.0002 (0.931) \\
+& T \ensuremath{-} RW (10) & & +0.003 {[}\ensuremath{-}0.008, +0.015{]} (0.537) & & & \ensuremath{-}0.001 {[}\ensuremath{-}0.013, +0.011{]} (0.862) & +0.0012 {[}\ensuremath{-}0.0026, +0.0049{]} (0.499) \\
+& T \ensuremath{-} RW (30) & & +0.002 {[}\ensuremath{-}0.004, +0.008{]} (0.491) & & & \ensuremath{-}0.003 {[}\ensuremath{-}0.014, +0.007{]} (0.512) & 0.0002 {[}\ensuremath{-}0.0043, +0.0047{]} (0.931) \\
 Adult (\emph{young}) & none & 0.848 & 0.191 & 0.000 & 0.003 & 0.055 & 0.0132 \\
 Adult (\emph{young}) & rule-local (100) & 0.849 & 0.189 & 0.053 & 0.053 & 0.055 & 0.0121 \\
 Adult (\emph{young}) & total (10) & 0.838 & 0.127 & 0.116 & 0.161 & 0.040 & 0.0093 \\
 Adult (\emph{young}) & split-share (10) & 0.836 & 0.119 & 0.000 & 0.000 & 0.032 & 0.0080 \\
 Adult (\emph{young}) & total (30) & 0.835 & 0.116 & 0.125 & 0.159 & 0.041 & 0.0090 \\
 Adult (\emph{young}) & split-share (30) & 0.821 & 0.086 & 0.001 & 0.001 & 0.036 & 0.0095 \\
-& T \ensuremath{-} RW (10) & & +0.008 (0.072) & & & +0.008 (0.056) & +0.0013 (0.305) \\
-& T \ensuremath{-} RW (30) & & +0.030 (0.014) & & & +0.005 (0.475) & \ensuremath{-}0.0004 (0.891) \\
+& T \ensuremath{-} RW (10) & & +0.008 {[}\ensuremath{-}0.001, +0.016{]} (0.072) & & & +0.008 {[}0.000, +0.017{]} (0.056) & +0.0013 {[}\ensuremath{-}0.0014, +0.0041{]} (0.305) \\
+& T \ensuremath{-} RW (30) & & +0.030 {[}+0.008, +0.052{]} (0.014) & & & +0.005 {[}\ensuremath{-}0.010, +0.019{]} (0.475) & 0.0004 {[}\ensuremath{-}0.0073, +0.0064{]} (0.891) \\
 COMPAS & none & 0.681 & 0.227 & 0.000 & 0.001 & 0.067 & 0.0205 \\
 COMPAS & rule-local (100) & 0.683 & 0.237 & 0.001 & 0.002 & 0.071 & 0.0262 \\
 COMPAS & total (10) & 0.660 & 0.177 & 0.010 & 0.016 & 0.062 & 0.0162 \\
 COMPAS & split-share (10) & 0.659 & 0.178 & 0.000 & 0.000 & 0.052 & 0.0151 \\
 COMPAS & total (30) & 0.633 & 0.125 & 0.014 & 0.017 & 0.049 & 0.0134 \\
 COMPAS & split-share (30) & 0.617 & 0.110 & 0.000 & 0.000 & 0.036 & 0.0134 \\
-& T \ensuremath{-} RW (10) & & \ensuremath{-}0.001 (0.905) & & & +0.010 (0.159) & +0.0011 (0.677) \\
-& T \ensuremath{-} RW (30) & & +0.015 (0.481) & & & +0.013 (0.252) & 0.0000 (0.999) \\
+& T \ensuremath{-} RW (10) & & \ensuremath{-}0.001 {[}\ensuremath{-}0.023, +0.020{]} (0.905) & & & +0.010 {[}\ensuremath{-}0.004, +0.024{]} (0.159) & +0.0011 {[}\ensuremath{-}0.0046, +0.0067{]} (0.677) \\
+& T \ensuremath{-} RW (30) & & +0.015 {[}\ensuremath{-}0.030, +0.060{]} (0.481) & & & +0.013 {[}\ensuremath{-}0.011, +0.037{]} (0.252) & 0.0000 {[}\ensuremath{-}0.0102, +0.0102{]} (0.999) \\
 \end{longtable}\endgroup
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{55.3pt}>{\raggedright\arraybackslash}p{57.5pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{33.8pt}>{\raggedright\arraybackslash}p{64.2pt}>{\raggedright\arraybackslash}p{33.8pt}>{\raggedright\arraybackslash}p{64.2pt}@{}}
+\caption{Within-cell decision-level gap (cell-weighted mean of the absolute gap between \(G\) and \(\neg G\)) on k-means partitions with 8--64 cells fitted on training inputs and on predefined intersectional subgroups (Adult with sex: race, White or not, \ensuremath{\times} age band \ensuremath{\le} 30, 31--50, \textgreater{} 50; Adult with \emph{young}: sex \ensuremath{\times} race; COMPAS: sex \ensuremath{\times} age band \textless{} 25, 25--45, \textgreater{} 45), for the unconstrained model (U) and the total (T) and split-share (RW) penalties. T \ensuremath{-} RW: paired difference with Nadeau--Bengio 95\% interval and \(p\), not adjusted for multiplicity. Test data, 10 splits.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Dataset}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Partition}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{U}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{T10 / RW10}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{T \ensuremath{-} RW, \ensuremath{\lambda}=10} {[}95\% CI{]} (\(p\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{T30 / RW30}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{T \ensuremath{-} RW, \ensuremath{\lambda}=30} {[}95\% CI{]} (\(p\))
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Dataset}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Partition}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{U}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{T10 / RW10}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{T \ensuremath{-} RW, \ensuremath{\lambda}=10} {[}95\% CI{]} (\(p\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{T30 / RW30}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{T \ensuremath{-} RW, \ensuremath{\lambda}=30} {[}95\% CI{]} (\(p\))
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Adult (sex) & k-means, 8 & 0.124 & 0.165 / 0.162 & +0.003 {[}\ensuremath{-}0.005, +0.011{]} (0.413) & 0.166 / 0.166 & 0.000 {[}\ensuremath{-}0.010, +0.011{]} (0.946) \\
+Adult (sex) & k-means, 16 & 0.057 & 0.233 / 0.234 & \ensuremath{-}0.001 {[}\ensuremath{-}0.013, +0.011{]} (0.862) & 0.245 / 0.248 & \ensuremath{-}0.003 {[}\ensuremath{-}0.014, +0.007{]} (0.512) \\
+Adult (sex) & k-means, 32 & 0.072 & 0.189 / 0.191 & \ensuremath{-}0.002 {[}\ensuremath{-}0.014, +0.010{]} (0.745) & 0.203 / 0.205 & \ensuremath{-}0.002 {[}\ensuremath{-}0.012, +0.008{]} (0.602) \\
+Adult (sex) & k-means, 64 & 0.078 & 0.185 / 0.187 & \ensuremath{-}0.001 {[}\ensuremath{-}0.025, +0.022{]} (0.896) & 0.197 / 0.202 & \ensuremath{-}0.005 {[}\ensuremath{-}0.018, +0.008{]} (0.380) \\
+Adult (sex) & intersectional & 0.165 & 0.029 / 0.031 & \ensuremath{-}0.002 {[}\ensuremath{-}0.009, +0.005{]} (0.502) & 0.038 / 0.039 & \ensuremath{-}0.001 {[}\ensuremath{-}0.008, +0.006{]} (0.866) \\
+Adult (\emph{young}) & k-means, 8 & 0.110 & 0.082 / 0.064 & +0.018 {[}+0.003, +0.032{]} (0.021) & 0.079 / 0.044 & +0.036 {[}\ensuremath{-}0.004, +0.075{]} (0.071) \\
+Adult (\emph{young}) & k-means, 16 & 0.055 & 0.040 / 0.032 & +0.008 {[}0.000, +0.017{]} (0.056) & 0.041 / 0.036 & +0.005 {[}\ensuremath{-}0.010, +0.019{]} (0.475) \\
+Adult (\emph{young}) & k-means, 32 & 0.043 & 0.035 / 0.030 & +0.005 {[}+0.001, +0.010{]} (0.031) & 0.036 / 0.032 & +0.004 {[}\ensuremath{-}0.003, +0.010{]} (0.213) \\
+Adult (\emph{young}) & k-means, 64 & 0.041 & 0.035 / 0.035 & +0.001 {[}\ensuremath{-}0.005, +0.007{]} (0.820) & 0.036 / 0.035 & +0.001 {[}\ensuremath{-}0.006, +0.009{]} (0.710) \\
+Adult (\emph{young}) & intersectional & 0.179 & 0.120 / 0.113 & +0.008 {[}0.000, +0.015{]} (0.048) & 0.110 / 0.083 & +0.027 {[}+0.006, +0.048{]} (0.016) \\
+COMPAS & k-means, 8 & 0.096 & 0.079 / 0.070 & +0.009 {[}\ensuremath{-}0.013, +0.031{]} (0.375) & 0.062 / 0.045 & +0.017 {[}\ensuremath{-}0.007, +0.040{]} (0.148) \\
+COMPAS & k-means, 16 & 0.067 & 0.062 / 0.052 & +0.010 {[}\ensuremath{-}0.004, +0.024{]} (0.159) & 0.049 / 0.036 & +0.013 {[}\ensuremath{-}0.011, +0.037{]} (0.252) \\
+COMPAS & k-means, 32 & 0.056 & 0.062 / 0.047 & +0.015 {[}\ensuremath{-}0.004, +0.034{]} (0.116) & 0.052 / 0.035 & +0.017 {[}\ensuremath{-}0.008, +0.041{]} (0.165) \\
+COMPAS & k-means, 64 & 0.056 & 0.060 / 0.050 & +0.010 {[}\ensuremath{-}0.004, +0.024{]} (0.140) & 0.054 / 0.036 & +0.018 {[}0.000, +0.035{]} (0.045) \\
+COMPAS & intersectional & 0.193 & 0.154 / 0.156 & \ensuremath{-}0.002 {[}\ensuremath{-}0.029, +0.026{]} (0.899) & 0.106 / 0.101 & +0.005 {[}\ensuremath{-}0.035, +0.044{]} (0.789) \\
+\end{longtable}\endgroup
+
+\textbf{Max-share penalty.} \(\Omega_{RW}\) squares an \(\ell_1\) norm of the shares. Where it is differentiable and non-zero, a stationary point of \(\mathcal L_{\log} + \lambda\Omega_{RW}\) is a stationary point of \(\mathcal L_{\log} + \lambda'\sqrt{\Omega_{RW}}\) with \(\lambda' = 2\lambda\sqrt{\Omega_{RW}}\), and conversely, so as \(\lambda\) and \(\lambda'\) range over \((0, \infty)\) the two families of objectives have the same stationary points where \(\Omega_{RW} > 0\); the square changes how \(\lambda\) maps to solutions, and it makes the penalty comparable in scale with \(\lambda\Delta_G^2\). A max-share penalty \((\max_l \max(|\rho_l|,|\omega_l|))^2\) bounds every routing and within share but bounds \(C_{RW}\) only by \(2L\) times its square root. On the same three datasets (\(\lambda\) from \(10^2\) to \(3 \times 10^4\)) it also kept \(K \leq 0.002\) and traced about the same trade-off (Adult: accuracy 0.829 at FDP 0.013, against 0.832 at 0.012 for the split-share penalty at \(\lambda = 10\); Adult with \emph{young}: 0.831 at 0.112 against 0.836 at 0.119; Table S47), with \(\lambda\) two to three orders of magnitude larger.
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{55.3pt}>{\raggedright\arraybackslash}p{70.8pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{23.2pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{21.4pt}@{}}
 \caption{The max-share penalty \(\lambda(\max_l\max(|\rho_l|,|\omega_l|))^2\) against the split-share penalty (test and validation data, means over 10 splits). Abs. score gap: absolute score-level gap.}\tabularnewline
@@ -1957,7 +2257,7 @@ Census-KDD & 469 & 16.0 / 385.5 & 0.999 / 0.001 / 0.95 / 0.92 & 0.939 / 0.026 / 
 \textbf{Mean} & & & 0.983 / 0.004 / 0.86 / 0.82 & 0.880 / 0.022 / 0.53 / 0.52 \\
 \end{longtable}\endgroup
 
-Compact rule bases keep the decisions of first-order models (mean fidelity 0.983) and the total gap (mean absolute change 0.004), but not the rule-level attribution: the shares correlate at 0.86 (first-order) and 0.53 (zero-order), the four largest-share rules are preserved in 82\% and 52\% of cases, and for zero-order models on Bank and Adult the correlation is \ensuremath{-}0.01 and 0.12. Ranking antecedents by \(\varrho_{lj}\) instead of the non-identifiable gate leaves first-order fidelity unchanged (0.983 versus 0.984) and raises zero-order fidelity from 0.859 to 0.880. Compacting the consequents instead (the five terms with the largest \(|a_{lj}|\,\mathrm{sd}(x_j)\) per rule) is less faithful (fidelity 0.84, share correlation 0.69, top-4 overlap 0.61) than compacting the antecedents (0.98, 0.87, 0.78 on this comparison, which uses splits 0--4 and \(\lambda_f \in \{0, 10\}\), whereas Table S42 averages over its own runs: 0.983, 0.86, 0.82), and compacting both is worse still (0.83, 0.58, 0.53). Audits should therefore be computed on the full model.
+Compact rule bases keep the decisions of first-order models (mean fidelity 0.983) and the total gap (mean absolute change 0.004), but not the rule-level attribution: the shares correlate at 0.86 (first-order) and 0.53 (zero-order), the four largest-share rules are preserved in 82\% and 52\% of cases, and for zero-order models on Bank and Adult the correlation is \ensuremath{-}0.01 and 0.12. Ranking antecedents by \(\varrho_{lj}\) instead of the non-identifiable gate leaves first-order fidelity unchanged (0.983 versus 0.984) and raises zero-order fidelity from 0.859 to 0.880. Compacting the consequents instead (the five terms with the largest \(|a_{lj}|\,\mathrm{sd}(x_j)\) per rule) is less faithful (fidelity 0.84, share correlation 0.69, top-4 overlap 0.61) than compacting the antecedents (0.98, 0.87, 0.78 on this comparison, which uses splits 0--4 and \(\lambda_f \in \{0, 10\}\), whereas Table S49 averages over its own runs: 0.983, 0.86, 0.82), and compacting both is worse still (0.83, 0.58, 0.53). Audits should therefore be computed on the full model.
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{48.8pt}>{\raggedright\arraybackslash}p{13.0pt}>{\raggedright\arraybackslash}p{8.6pt}>{\raggedright\arraybackslash}p{46.7pt}>{\raggedright\arraybackslash}p{46.7pt}>{\raggedright\arraybackslash}p{46.4pt}>{\raggedright\arraybackslash}p{30.2pt}>{\raggedright\arraybackslash}p{83.6pt}@{}}
 \caption{Stability of the feature-level attribution. Each rule's centred share is distributed over its features in proportion to the normalised \(\varrho_{lj}\), giving a profile \(\phi_j\) that sums to the gap and does not depend on the numbering of the rules; for the fair tree, each leaf's share is distributed equally over the features on its path. Spearman: mean pairwise rank correlation of \(|\phi_j|\); top-5: mean pairwise overlap of the five features with the largest \(|\phi_j|\), across 5 splits (\(L = 16\)) and across \(L \in \{8,16,32\}\); chance top-5 \(= 5/d\). \(\lambda = 10\) for FairTSK corresponds to \(\theta = 0.3\) for the tree (depth 4).}\tabularnewline
@@ -2091,7 +2391,7 @@ The ACSIncome task of Folktables \citep{ding} was built with folktables 0.0.12 f
 \needspace{20\baselineskip}
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{25.6pt}>{\raggedright\arraybackslash}p{55.3pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{25.5pt}>{\raggedright\arraybackslash}p{25.5pt}>{\raggedright\arraybackslash}p{25.5pt}>{\raggedright\arraybackslash}p{37.2pt}>{\raggedright\arraybackslash}p{23.2pt}>{\raggedright\arraybackslash}p{41.8pt}@{}}
-\caption{Displacement on ACSIncome (FairTSK, test data, means over 10 splits). U: unconstrained; RL: rule-local penalty; T: total penalty. \(\mathcal R\), \(\mathcal W\) and the gap at score level; retained: score-level gap divided by that of U. Corr. with U and changed decisions: agreement with U of the same split, as in Table S24. Paired tests, including agreement relative to the reseeded model, are in Table S47.}\tabularnewline
+\caption{Displacement on ACSIncome (FairTSK, test data, means over 10 splits). U: unconstrained; RL: rule-local penalty; T: total penalty. \(\mathcal R\), \(\mathcal W\) and the gap at score level; retained: score-level gap divided by that of U. Corr. with U and changed decisions: agreement with U of the same split, as in Table S26. Paired tests, including agreement relative to the reseeded model, are in Table S54.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Group}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Model}
@@ -2137,7 +2437,7 @@ sex & T, \ensuremath{\lambda}=10 & 0.816 & 0.022 & \ensuremath{-}0.028 & +0.010 
 \needspace{18\baselineskip}
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{25.6pt}>{\raggedright\arraybackslash}p{38.6pt}>{\raggedright\arraybackslash}p{46.5pt}>{\raggedright\arraybackslash}p{46.1pt}>{\raggedright\arraybackslash}p{48.4pt}>{\raggedright\arraybackslash}p{18.6pt}>{\raggedright\arraybackslash}p{43.8pt}>{\raggedright\arraybackslash}p{56.4pt}@{}}
-\caption{Paired changes from U of the same split on ACSIncome (models as in Table S46), with the Nadeau--Bengio corrected \(p\). 90\% CI of \ensuremath{\Delta} score gap: corrected 90\% confidence interval of the change of the signed score-level gap; rel.: its largest absolute end divided by the absolute score-level gap of U. \ensuremath{\Delta} corr. and \ensuremath{\Delta} changed decisions vs U2: paired difference from the reseeded unconstrained model in the correlation with U and in the share of decisions that differ from U.}\tabularnewline
+\caption{Paired changes from U of the same split on ACSIncome (models as in Table S53), with the Nadeau--Bengio corrected \(p\). 90\% CI of \ensuremath{\Delta} score gap: corrected 90\% confidence interval of the change of the signed score-level gap; rel.: its largest absolute end divided by the absolute score-level gap of U. \ensuremath{\Delta} corr. and \ensuremath{\Delta} changed decisions vs U2: paired difference from the reseeded unconstrained model in the correlation with U and in the share of decisions that differ from U.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Group}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Model}
@@ -2177,7 +2477,7 @@ sex & T, \ensuremath{\lambda}=10 & +0.010 (\textless{} 0.001) & \ensuremath{-}0.
 \needspace{16\baselineskip}
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{25.6pt}>{\raggedright\arraybackslash}p{8.6pt}>{\raggedright\arraybackslash}p{51.6pt}>{\raggedright\arraybackslash}p{48.9pt}>{\raggedright\arraybackslash}p{44.6pt}>{\raggedright\arraybackslash}p{59.8pt}>{\raggedright\arraybackslash}p{21.4pt}>{\raggedright\arraybackslash}p{63.4pt}@{}}
-\caption{Total (T), share (S, \(\lambda = 10\) only) and split-share (RW) penalties on ACSIncome (FairTSK, test data, means over 10 splits). \(K\) and \(C_{RW}\) as in Section 6.6 of the main article; within-cell gap: mean over 16 k-means cells of the absolute decision-level gap, weighted by the cell's share, as in Table S39. \(p\): paired Nadeau--Bengio test, total minus split-share; not adjusted for multiplicity.}\tabularnewline
+\caption{Total (T), share (S, \(\lambda = 10\) only) and split-share (RW) penalties on ACSIncome (FairTSK, test data, means over 10 splits). \(K\) and \(C_{RW}\) as in Section 6.6 of the main article; within-cell gap: mean over 16 k-means cells of the absolute decision-level gap, weighted by the cell's share, as in Table S45. \(p\): paired Nadeau--Bengio test, total minus split-share; not adjusted for multiplicity.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Group}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\lambda}}
@@ -2210,6 +2510,128 @@ sex & 30 & 0.813 / 0.813 (0.480) & 0.011 / 0.010 (0.655) & 0.008 / --- / 0.008 &
 \emph{young} & 3 & 0.803 / 0.800 (0.116) & 0.189 / 0.179 (0.142) & 0.075 / --- / 0.083 & 0.072 / --- / 0.000 (\textless{} 0.001) & 0.000 & 0.065 / 0.062 (0.489) \\
 \emph{young} & 10 & 0.785 / 0.786 (0.936) & 0.127 / 0.130 (0.766) & 0.026 / 0.030 / 0.031 & 0.109 / 0.044 / 0.000 (\textless{} 0.001) & 0.000 & 0.062 / 0.053 (0.124) \\
 \emph{young} & 30 & 0.777 / 0.768 (\textless{} 0.001) & 0.099 / 0.081 (0.021) & 0.008 / --- / 0.010 & 0.140 / --- / 0.001 (\textless{} 0.001) & 0.001 & 0.063 / 0.053 (0.027) \\
+\end{longtable}\endgroup
+
+\textbf{Further Folktables settings.} ACSIncome for New York and Texas and ACSEmployment for California were built in the same way (data/README.md of the code archive) and run with the same protocol, with sex as protected group; the mixture of experts with a linear softmax gate of Table S35 (unconstrained, rule-local penalty \(\lambda = 100\), total penalty \(\lambda = 10\)) was run on all Folktables settings. ACSEmployment has no gap between the sexes (score level 0.005) and serves, like Diabetes, as a control.
+
+\needspace{20\baselineskip}
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{52.2pt}>{\raggedright\arraybackslash}p{44.5pt}>{\raggedright\arraybackslash}p{13.0pt}>{\raggedright\arraybackslash}p{44.5pt}>{\raggedright\arraybackslash}p{37.2pt}>{\raggedright\arraybackslash}p{49.5pt}>{\raggedright\arraybackslash}p{29.8pt}>{\raggedright\arraybackslash}p{53.4pt}@{}}
+\caption{Displacement on all Folktables settings (FairTSK, test data, means over 10 splits). U: unconstrained; RL: rule-local penalty at \(\lambda\); retained: score-level gap divided by that of U; 90\% CI of \ensuremath{\Delta} gap: Nadeau--Bengio corrected interval of the change of the signed score-level gap and, in parentheses, its largest absolute end relative to the absolute gap of U; changed decisions: share of decisions that differ from U for RL and for U trained with another seed (U2), with the paired corrected \(p\).}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Task, group}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{U:} \(\mathcal R\) / \(\mathcal W\) / \textbf{gap}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\lambda}}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{RL:} \(\mathcal R\) / \(\mathcal W\) / \textbf{gap}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{retained}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{90\% CI of \ensuremath{\Delta} gap (rel.)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{FDP U / RL}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{changed decisions RL / U2} (\(p\))
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Task, group}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{U:} \(\mathcal R\) / \(\mathcal W\) / \textbf{gap}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\lambda}}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{RL:} \(\mathcal R\) / \(\mathcal W\) / \textbf{gap}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{retained}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{90\% CI of \ensuremath{\Delta} gap (rel.)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{FDP U / RL}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{changed decisions RL / U2} (\(p\))
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Income CA, sex & \ensuremath{-}0.038 / \ensuremath{-}0.037 / \ensuremath{-}0.074 & 30 & \ensuremath{-}0.061 / 0.000 / \ensuremath{-}0.062 & 0.83 & {[}+0.008, +0.017{]} (0.23) & 0.088 / 0.074 & 3.4\% / 2.4\% (0.001) \\
+Income CA, sex & \ensuremath{-}0.038 / \ensuremath{-}0.037 / \ensuremath{-}0.074 & 100 & \ensuremath{-}0.072 / 0.000 / \ensuremath{-}0.072 & 0.97 & {[}0.000, +0.004{]} (0.06) & 0.088 / 0.088 & 3.9\% / 2.4\% (\textless{} 0.001) \\
+Income CA, \emph{young} & \ensuremath{-}0.071 / \ensuremath{-}0.191 / \ensuremath{-}0.261 & 30 & \ensuremath{-}0.255 / 0.000 / \ensuremath{-}0.255 & 0.98 & {[}0.000, +0.012{]} (0.05) & 0.296 / 0.297 & 4.0\% / 2.0\% (0.001) \\
+Income CA, \emph{young} & \ensuremath{-}0.071 / \ensuremath{-}0.191 / \ensuremath{-}0.261 & 100 & \ensuremath{-}0.256 / 0.000 / \ensuremath{-}0.255 & 0.98 & {[}+0.001, +0.011{]} (0.04) & 0.296 / 0.297 & 4.3\% / 2.0\% (\textless{} 0.001) \\
+Income NY, sex & \ensuremath{-}0.032 / \ensuremath{-}0.041 / \ensuremath{-}0.073 & 30 & \ensuremath{-}0.057 / \ensuremath{-}0.001 / \ensuremath{-}0.059 & 0.80 & {[}+0.008, +0.020{]} (0.28) & 0.086 / 0.070 & 3.9\% / 2.8\% (0.019) \\
+Income NY, sex & \ensuremath{-}0.032 / \ensuremath{-}0.041 / \ensuremath{-}0.073 & 100 & \ensuremath{-}0.070 / 0.000 / \ensuremath{-}0.070 & 0.96 & {[}\ensuremath{-}0.001, +0.007{]} (0.10) & 0.086 / 0.085 & 4.9\% / 2.8\% (0.001) \\
+Income TX, sex & \ensuremath{-}0.036 / \ensuremath{-}0.066 / \ensuremath{-}0.102 & 30 & \ensuremath{-}0.090 / \ensuremath{-}0.001 / \ensuremath{-}0.090 & 0.89 & {[}+0.008, +0.015{]} (0.15) & 0.125 / 0.113 & 4.5\% / 2.9\% (\textless{} 0.001) \\
+Income TX, sex & \ensuremath{-}0.036 / \ensuremath{-}0.066 / \ensuremath{-}0.102 & 100 & \ensuremath{-}0.098 / 0.000 / \ensuremath{-}0.098 & 0.97 & {[}0.000, +0.006{]} (0.06) & 0.125 / 0.122 & 5.1\% / 2.9\% (\textless{} 0.001) \\
+Employment CA, sex & +0.003 / +0.001 / +0.005 & 30 & +0.006 / 0.000 / +0.006 & 1.32 & {[}0.000, +0.003{]} (0.71) & 0.008 / 0.008 & 2.2\% / 2.0\% (0.237) \\
+Employment CA, sex & +0.003 / +0.001 / +0.005 & 100 & +0.005 / 0.000 / +0.005 & 1.14 & {[}\ensuremath{-}0.001, +0.002{]} (0.52) & 0.008 / 0.007 & 2.4\% / 2.0\% (0.033) \\
+\end{longtable}\endgroup
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{60.5pt}>{\raggedright\arraybackslash}p{8.6pt}>{\raggedright\arraybackslash}p{37.5pt}>{\raggedright\arraybackslash}p{37.5pt}>{\raggedright\arraybackslash}p{55.1pt}>{\raggedright\arraybackslash}p{61.8pt}>{\raggedright\arraybackslash}p{69.1pt}@{}}
+\caption{Total (T) and split-share (RW) penalties on all Folktables settings (FairTSK, test data, means over splits): accuracy, decision-level FDP, absolute score-level gap, compensation \(K\) (paired corrected \(p\), T minus RW) and within-cell gap on 16 k-means cells.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Task, group}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\lambda}}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{acc. T / RW}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{FDP T / RW}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{abs. score gap T / RW}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\(K\) \textbf{T / RW} (\(p\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{within-cell gap T / RW} (\(p\))
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Task, group}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\lambda}}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{acc. T / RW}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{FDP T / RW}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{abs. score gap T / RW}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\(K\) \textbf{T / RW} (\(p\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{within-cell gap T / RW} (\(p\))
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Income CA, sex & 3 & 0.820 / 0.821 & 0.047 / 0.050 & 0.039 / 0.042 & 0.020 / 0.000 (\textless{} 0.001) & 0.038 / 0.040 (0.225) \\
+Income CA, sex & 10 & 0.816 / 0.816 & 0.022 / 0.023 & 0.018 / 0.020 & 0.036 / 0.000 (\textless{} 0.001) & 0.031 / 0.030 (0.550) \\
+Income CA, sex & 30 & 0.813 / 0.813 & 0.011 / 0.010 & 0.008 / 0.008 & 0.031 / 0.000 (\textless{} 0.001) & 0.030 / 0.030 (0.663) \\
+Income CA, \emph{young} & 3 & 0.803 / 0.800 & 0.189 / 0.179 & 0.075 / 0.083 & 0.072 / 0.000 (\textless{} 0.001) & 0.065 / 0.062 (0.489) \\
+Income CA, \emph{young} & 10 & 0.785 / 0.786 & 0.127 / 0.130 & 0.026 / 0.031 & 0.109 / 0.000 (\textless{} 0.001) & 0.062 / 0.053 (0.124) \\
+Income CA, \emph{young} & 30 & 0.777 / 0.768 & 0.099 / 0.081 & 0.008 / 0.010 & 0.140 / 0.001 (\textless{} 0.001) & 0.063 / 0.053 (0.027) \\
+Income NY, sex & 3 & 0.803 / 0.804 & 0.042 / 0.044 & 0.036 / 0.039 & 0.025 / 0.000 (0.003) & 0.047 / 0.047 (0.917) \\
+Income NY, sex & 10 & 0.800 / 0.801 & 0.019 / 0.018 & 0.017 / 0.018 & 0.036 / 0.000 (\textless{} 0.001) & 0.034 / 0.033 (0.592) \\
+Income NY, sex & 30 & 0.799 / 0.798 & 0.007 / 0.006 & 0.007 / 0.008 & 0.037 / 0.001 (0.002) & 0.030 / 0.030 (0.802) \\
+Income TX, sex & 3 & 0.809 / 0.810 & 0.059 / 0.062 & 0.048 / 0.050 & 0.010 / 0.000 (0.006) & 0.045 / 0.048 (0.074) \\
+Income TX, sex & 10 & 0.804 / 0.804 & 0.026 / 0.027 & 0.021 / 0.023 & 0.022 / 0.000 (\textless{} 0.001) & 0.034 / 0.033 (0.752) \\
+Income TX, sex & 30 & 0.800 / 0.799 & 0.010 / 0.009 & 0.008 / 0.007 & 0.028 / 0.001 (\textless{} 0.001) & 0.033 / 0.033 (0.682) \\
+Employment CA, sex & 3 & 0.815 / 0.815 & 0.008 / 0.007 & 0.005 / 0.007 & 0.035 / 0.010 (\textless{} 0.001) & 0.043 / 0.044 (0.570) \\
+Employment CA, sex & 10 & 0.815 / 0.814 & 0.006 / 0.007 & 0.005 / 0.005 & 0.034 / 0.001 (\textless{} 0.001) & 0.044 / 0.044 (0.914) \\
+Employment CA, sex & 30 & 0.815 / 0.813 & 0.006 / 0.006 & 0.005 / 0.004 & 0.030 / 0.001 (\textless{} 0.001) & 0.044 / 0.045 (0.267) \\
+\end{longtable}\endgroup
+
+\needspace{15\baselineskip}
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{55.1pt}>{\raggedright\arraybackslash}p{50.4pt}>{\raggedright\arraybackslash}p{57.6pt}>{\raggedright\arraybackslash}p{37.2pt}>{\raggedright\arraybackslash}p{42.5pt}>{\raggedright\arraybackslash}p{43.6pt}>{\raggedright\arraybackslash}p{43.6pt}@{}}
+\caption{Mixture of experts with a linear softmax gate on the Folktables settings (test data, means over 10 splits): decomposition of the unconstrained model (U) and of the rule-local penalty (RL, \(\lambda = 100\)), retained score-level gap, shift of \(\mathcal R\) with the paired corrected \(p\), and FDP and accuracy of U, RL and the total penalty at \(\lambda = 10\).}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Task, group}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{MoE U:} \(\mathcal R\) / \(\mathcal W\) / \textbf{gap}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{MoE RL (\ensuremath{\lambda}=100):} \(\mathcal R\) / \(\mathcal W\) / \textbf{gap}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{retained}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\Delta}\(\mathcal R\)} (\(p\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{FDP U / RL / T10}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{acc. U / RL / T10}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{Task, group}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{MoE U:} \(\mathcal R\) / \(\mathcal W\) / \textbf{gap}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{MoE RL (\ensuremath{\lambda}=100):} \(\mathcal R\) / \(\mathcal W\) / \textbf{gap}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{retained}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{\ensuremath{\Delta}\(\mathcal R\)} (\(p\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{FDP U / RL / T10}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright\hspace{0pt}\textbf{acc. U / RL / T10}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Income CA, sex & \ensuremath{-}0.070 / \ensuremath{-}0.007 / \ensuremath{-}0.076 & \ensuremath{-}0.077 / 0.000 / \ensuremath{-}0.077 & 1.01 & \ensuremath{-}0.008 (0.006) & 0.088 / 0.089 / 0.026 & 0.821 / 0.820 / 0.815 \\
+Income CA, \emph{young} & \ensuremath{-}0.217 / \ensuremath{-}0.042 / \ensuremath{-}0.259 & \ensuremath{-}0.257 / 0.000 / \ensuremath{-}0.258 & 0.99 & \ensuremath{-}0.040 (\textless{} 0.001) & 0.292 / 0.293 / 0.147 & 0.817 / 0.817 / 0.791 \\
+Income NY, sex & \ensuremath{-}0.067 / \ensuremath{-}0.007 / \ensuremath{-}0.074 & \ensuremath{-}0.075 / 0.000 / \ensuremath{-}0.075 & 1.01 & \ensuremath{-}0.009 (\textless{} 0.001) & 0.086 / 0.086 / 0.016 & 0.804 / 0.803 / 0.799 \\
+Income TX, sex & \ensuremath{-}0.091 / \ensuremath{-}0.013 / \ensuremath{-}0.104 & \ensuremath{-}0.103 / 0.000 / \ensuremath{-}0.103 & 1.00 & \ensuremath{-}0.013 (\textless{} 0.001) & 0.126 / 0.126 / 0.024 & 0.812 / 0.812 / 0.802 \\
+Employment CA, sex & +0.006 / 0.000 / +0.006 & +0.006 / 0.000 / +0.006 & 1.01 & 0.000 (0.952) & 0.007 / 0.008 / 0.005 & 0.812 / 0.812 / 0.812 \\
 \end{longtable}\endgroup
 
 \begin{thebibliography}{99}
