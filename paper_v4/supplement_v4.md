@@ -1190,6 +1190,6 @@ The ACSIncome task of Folktables (Ding et al. 2021) was built with folktables 0.
 
 Ding F, Hardt M, Miller J, Schmidt L (2021) Retiring Adult: new datasets for fair machine learning. In: Advances in Neural Information Processing Systems 34, pp 6478–6490
 
-Imamguluyev R (2026) Code and results for: Disparity displacement and compensation: when within-component fairness constraints fail in Takagi–Sugeno–Kang and mixture-of-experts classifiers, v1.5 [software]. Zenodo. https://doi.org/10.5281/zenodo.25221062
+Imamguluyev R (2026) Code and results for: Disparity displacement and compensation: when within-component fairness constraints fail in Takagi–Sugeno–Kang and mixture-of-experts classifiers, v1.6 [software]. Zenodo. https://doi.org/10.5281/zenodo.25226420
 
 Kearns M, Neel S, Roth A, Wu ZS (2018) Preventing fairness gerrymandering: auditing and learning for subgroup fairness. In: Proceedings of the 35th International Conference on Machine Learning, PMLR 80, pp 2564–2572
