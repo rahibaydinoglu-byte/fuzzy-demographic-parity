@@ -4,7 +4,7 @@ Code and complete per-split results for the article
 
 > R. Imamguluyev, N. Abbasov, M. Abbasova, *Disparity displacement and compensation: when within-component fairness constraints fail in Takagi–Sugeno–Kang and mixture-of-experts classifiers* (submitted).
 
-The model called **FairTSK** in the article is the class `ZadehNet` in the code. Versions 1.1–1.4 add the experiments of the current article: recent in-processing baselines, a grid-extension sensitivity analysis, the share and split-share penalties and mixture-of-experts controls (scripts listed below).
+The model called **FairTSK** in the article is the class `ZadehNet` in the code. Versions 1.1–1.6 add the experiments of the current article: recent in-processing baselines, a grid-extension sensitivity analysis, the share and split-share penalties and mixture-of-experts controls (scripts listed below).
 
 The repository contains:
 
