@@ -383,7 +383,7 @@ The parity gap of a classifier that routes inputs through learned components spl
 
 **Data availability.** All datasets are publicly available: Adult, Statlog (German Credit), Bank Marketing, Default of Credit Card Clients, Student Performance, Diabetes 130-US Hospitals and Census-Income (KDD) from the UCI Machine Learning Repository, and COMPAS from the ProPublica repository (Angwin et al. 2016).
 
-**Code availability.** The model and preprocessing code, per-split results, the synthetic-study code and the scripts that generate every table and figure are archived on Zenodo (Imamguluyev 2026), https://doi.org/10.5281/zenodo.25133101 and developed at https://github.com/rahibaydinoglu-byte/fuzzy-demographic-parity; in the code, FairTSK is called ZadehNet.
+**Code availability.** The model and preprocessing code, per-split results, the synthetic-study code and the scripts that generate every table and figure are archived on Zenodo (Imamguluyev 2026), https://doi.org/10.5281/zenodo.25221062 and developed at https://github.com/rahibaydinoglu-byte/fuzzy-demographic-parity; in the code, FairTSK is called ZadehNet.
 
 **Use of generative AI.** The use of a large language model is described in Section 5 (Implementation and use of AI tools).
 
@@ -458,7 +458,7 @@ Hwang S (2026) Fairness-aware mixture-of-experts via subgroup reweighting and ga
 
 Imamguluyev R (2025) Integrating fuzzy logic with deep learning: a new approach to explainable artificial intelligence. In: Proceedings of the 6th International Conference on Mobile Computing and Sustainable Informatics (ICMCSI 2025), pp 1701–1706
 
-Imamguluyev R (2026) Code and results for: Disparity displacement and compensation: when within-component fairness constraints fail in Takagi–Sugeno–Kang and mixture-of-experts classifiers, v1.4 [software]. Zenodo. https://doi.org/10.5281/zenodo.25133101
+Imamguluyev R (2026) Code and results for: Disparity displacement and compensation: when within-component fairness constraints fail in Takagi–Sugeno–Kang and mixture-of-experts classifiers, v1.5 [software]. Zenodo. https://doi.org/10.5281/zenodo.25221062
 
 Jacobs RA, Jordan MI, Nowlan SJ, Hinton GE (1991) Adaptive mixtures of local experts. Neural Computation 3(1):79–87. https://doi.org/10.1162/neco.1991.3.1.79
 
