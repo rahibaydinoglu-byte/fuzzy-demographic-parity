@@ -16,7 +16,13 @@
 | Diabetes | 100 | −0.0001 | — | — | — | — | — | — |
 | Census-KDD | 30 | −0.0017 | 0.93 | complete | complete | partial | partial | complete |
 | Census-KDD | 100 | −0.0005 | 0.82 | partial | complete | partial | partial | partial |
-| ACSIncome (sex) | 30 | −0.0003 | 0.83 | partial | complete | partial | partial | partial |
-| ACSIncome (sex) | 100 | +0.0003 | 0.97 | complete | complete | complete | complete | complete |
-| ACSIncome (*young*) | 30 | −0.0001 | 0.98 | complete | complete | complete | complete | complete |
-| ACSIncome (*young*) | 100 | +0.0005 | 0.98 | complete | complete | complete | complete | complete |
+| ACSIncome CA (sex) | 30 | −0.0003 | 0.83 | partial | complete | partial | partial | partial |
+| ACSIncome CA (sex) | 100 | +0.0003 | 0.97 | complete | complete | complete | complete | complete |
+| ACSIncome CA (*young*) | 30 | −0.0001 | 0.98 | complete | complete | complete | complete | complete |
+| ACSIncome CA (*young*) | 100 | +0.0005 | 0.98 | complete | complete | complete | complete | complete |
+| ACSIncome NY (sex) | 30 | −0.0013 | 0.80 | partial | complete | partial | partial | partial |
+| ACSIncome NY (sex) | 100 | +0.0001 | 0.96 | complete | complete | complete | complete | complete |
+| ACSIncome TX (sex) | 30 | −0.0005 | 0.89 | partial | complete | partial | partial | partial |
+| ACSIncome TX (sex) | 100 | +0.0002 | 0.97 | complete | complete | complete | complete | complete |
+| ACSEmployment CA (sex) | 30 | −0.0001 | — | — | — | — | — | — |
+| ACSEmployment CA (sex) | 100 | 0.0000 | — | — | — | — | — | — |

@@ -525,10 +525,16 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 | Diabetes | 100 | −0.0001 | — | — | — | — | — | — |
 | Census-KDD | 30 | −0.0017 | 0.93 | complete | complete | partial | partial | complete |
 | Census-KDD | 100 | −0.0005 | 0.82 | partial | complete | partial | partial | partial |
-| ACSIncome (sex) | 30 | −0.0003 | 0.83 | partial | complete | partial | partial | partial |
-| ACSIncome (sex) | 100 | +0.0003 | 0.97 | complete | complete | complete | complete | complete |
-| ACSIncome (*young*) | 30 | −0.0001 | 0.98 | complete | complete | complete | complete | complete |
-| ACSIncome (*young*) | 100 | +0.0005 | 0.98 | complete | complete | complete | complete | complete |
+| ACSIncome CA (sex) | 30 | −0.0003 | 0.83 | partial | complete | partial | partial | partial |
+| ACSIncome CA (sex) | 100 | +0.0003 | 0.97 | complete | complete | complete | complete | complete |
+| ACSIncome CA (*young*) | 30 | −0.0001 | 0.98 | complete | complete | complete | complete | complete |
+| ACSIncome CA (*young*) | 100 | +0.0005 | 0.98 | complete | complete | complete | complete | complete |
+| ACSIncome NY (sex) | 30 | −0.0013 | 0.80 | partial | complete | partial | partial | partial |
+| ACSIncome NY (sex) | 100 | +0.0001 | 0.96 | complete | complete | complete | complete | complete |
+| ACSIncome TX (sex) | 30 | −0.0005 | 0.89 | partial | complete | partial | partial | partial |
+| ACSIncome TX (sex) | 100 | +0.0002 | 0.97 | complete | complete | complete | complete | complete |
+| ACSEmployment CA (sex) | 30 | −0.0001 | — | — | — | — | — | — |
+| ACSEmployment CA (sex) | 100 | 0.0000 | — | — | — | — | — | — |
 
 **Table S26** Agreement with the unconstrained FairTSK (U) of the same split on test data (Adult with sex and with *young*, COMPAS; 10 splits each, $L = 16$). U, other seed: unconstrained FairTSK with another initialisation and mini-batch order; rule-local, total and split-share penalties with $\lambda$ in parentheses. Corr.: Pearson correlation of the test scores; mean abs. score change: mean $|\hat y - \hat y_U|$; changed decisions: share of test instances whose decision at 0.5 differs from U. RL − U2: paired difference, rule-local minus other seed, with the Nadeau–Bengio corrected test.
 
@@ -578,7 +584,7 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 | Adult (sex) | 0.4 | −0.235 / −0.236 | −0.001 [−0.012, +0.010] | 3.3% / 2.5% | +0.7 [+0.2, +1.3] (0.018) |
 | Adult (sex) | 0.5 | −0.189 / −0.187 | +0.001 [−0.005, +0.008] | 2.7% / 2.1% | +0.6 [−0.1, +1.3] (0.066) |
 | Adult (sex) | 0.6 | −0.147 / −0.143 | +0.005 [−0.002, +0.011] | 2.4% / 1.9% | +0.5 [+0.2, +0.9] (0.007) |
-| Adult (sex) | 0.7 | −0.111 / −0.103 | +0.008 [+0.001, +0.015] | 2.1% / 1.7% | +0.5 [−0.0, +1.0] (0.063) |
+| Adult (sex) | 0.7 | −0.111 / −0.103 | +0.008 [+0.001, +0.015] | 2.1% / 1.7% | +0.5 [0.0, +1.0] (0.063) |
 | Adult (*young*) | 0.3 | −0.281 / −0.280 | +0.001 [−0.006, +0.007] | 3.0% / 2.3% | +0.7 [−0.6, +2.0] (0.248) |
 | Adult (*young*) | 0.4 | −0.233 / −0.229 | +0.003 [−0.006, +0.012] | 2.7% / 2.0% | +0.7 [−0.8, +2.1] (0.308) |
 | Adult (*young*) | 0.5 | −0.191 / −0.189 | +0.002 [−0.006, +0.009] | 2.4% / 1.8% | +0.5 [−0.5, +1.6] (0.266) |
@@ -911,7 +917,7 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 | Adult, *young* | 30 | 0.125 | 0.014 | 0.000 | 0.001 (< 0.001) | 0.001 | 0.010 | 0.011 | 0.010 | 0.835 | 0.821 (0.016) | 0.116 | 0.086 (0.014) |
 | Adult, *young* | 100 | 0.063 | 0.000 | 0.000 | 0.000 (0.121) | 0.000 | 0.005 | 0.005 | 0.005 | 0.819 | 0.806 (0.151) | 0.087 | 0.059 (0.157) |
 
-**Table S45** Subgroup disparity on a partition that the model did not learn: 16 k-means cells fitted on the training inputs of each split. Subgroup mean: mean over cells of the absolute decision-level gap in the cell, weighted by the cell's share of the test data; subgroup max: largest product of a cell's share and its absolute gap, a cell-wise analogue of the $\gamma$-unfairness of Kearns et al. [@kearns], which compares a subgroup's rate with the overall rate. $K$ and $C_{RW}$ as in Section 6.6. T − RW: paired difference, total minus split-share penalty, with the Nadeau–Bengio corrected $p$ (not adjusted for multiplicity). Test data, means over 10 splits.
+**Table S45** Subgroup disparity on a partition that the model did not learn: 16 k-means cells fitted on the training inputs of each split. Subgroup mean: mean over cells of the absolute decision-level gap in the cell, weighted by the cell's share of the test data; subgroup max: largest product of a cell's share and its absolute gap, a cell-wise analogue of the subgroup unfairness of Kearns et al. [@kearns], which compares a subgroup's rate with the overall rate. $K$ and $C_{RW}$ as in Section 6.6. T − RW: paired difference, total minus split-share penalty, with the Nadeau–Bengio corrected $p$ (not adjusted for multiplicity). Test data, means over 10 splits.
 
 | **Dataset** | **Penalty (λ)** | **acc.** | **FDP** | **$K$** | **$C_{RW}$** | **subgroup mean** | **subgroup max** |
 |---|---|---|---|---|---|---|---|
@@ -922,7 +928,7 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 | Adult (sex) | total (30) | 0.826 | 0.011 | 0.020 | 0.030 | 0.245 | 0.0794 |
 | Adult (sex) | split-share (30) | 0.827 | 0.009 | 0.001 | 0.001 | 0.248 | 0.0793 |
 | | T − RW (10) | | +0.003 [−0.008, +0.015] (0.537) | | | −0.001 [−0.013, +0.011] (0.862) | +0.0012 [−0.0026, +0.0049] (0.499) |
-| | T − RW (30) | | +0.002 [−0.004, +0.008] (0.491) | | | −0.003 [−0.014, +0.007] (0.512) | 0.0002 [−0.0043, +0.0047] (0.931) |
+| | T − RW (30) | | +0.002 [−0.004, +0.008] (0.491) | | | −0.003 [−0.014, +0.007] (0.512) | +0.0002 [−0.0043, +0.0047] (0.931) |
 | Adult (*young*) | none | 0.848 | 0.191 | 0.000 | 0.003 | 0.055 | 0.0132 |
 | Adult (*young*) | rule-local (100) | 0.849 | 0.189 | 0.053 | 0.053 | 0.055 | 0.0121 |
 | Adult (*young*) | total (10) | 0.838 | 0.127 | 0.116 | 0.161 | 0.040 | 0.0093 |
@@ -930,7 +936,7 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 | Adult (*young*) | total (30) | 0.835 | 0.116 | 0.125 | 0.159 | 0.041 | 0.0090 |
 | Adult (*young*) | split-share (30) | 0.821 | 0.086 | 0.001 | 0.001 | 0.036 | 0.0095 |
 | | T − RW (10) | | +0.008 [−0.001, +0.016] (0.072) | | | +0.008 [0.000, +0.017] (0.056) | +0.0013 [−0.0014, +0.0041] (0.305) |
-| | T − RW (30) | | +0.030 [+0.008, +0.052] (0.014) | | | +0.005 [−0.010, +0.019] (0.475) | 0.0004 [−0.0073, +0.0064] (0.891) |
+| | T − RW (30) | | +0.030 [+0.008, +0.052] (0.014) | | | +0.005 [−0.010, +0.019] (0.475) | −0.0004 [−0.0073, +0.0064] (0.891) |
 | COMPAS | none | 0.681 | 0.227 | 0.000 | 0.001 | 0.067 | 0.0205 |
 | COMPAS | rule-local (100) | 0.683 | 0.237 | 0.001 | 0.002 | 0.071 | 0.0262 |
 | COMPAS | total (10) | 0.660 | 0.177 | 0.010 | 0.016 | 0.062 | 0.0162 |
@@ -1073,7 +1079,7 @@ On Census-KDD ($d = 469$), the epoch time with 16 rules grows from 0.043 s at $n
 
 ![**Fig. S5** Training time per epoch versus the number of instances (Census-KDD, d = 469) and versus input dimension (synthetic, n = 20,000), log–log axes](figures/fig_scaling.png)
 
-# S10. Replication on Folktables ACSIncome
+# S10. Replication on Folktables ACSIncome and ACSEmployment
 
 The ACSIncome task of Folktables [@ding] was built with folktables 0.0.12 from the 2018 American Community Survey 1-year person file for California (195,665 persons; the Folktables filter keeps persons over 16 with income above 100 USD and positive working hours; favourable outcome: income above 50,000 USD, base rate 0.41). Inputs: age, class of worker, education, marital status, occupation, place of birth, relationship, hours worked per week, race and (for the group *young*) sex; categorical codes are one-hot encoded (about 780 encoded features). The protected group is sex (women; sex is then not an input) or the fuzzy group *young* of Section 3 (age is then not an input). The subsampling is that of Census-KDD, with 10 random splits instead of 5, each with stratified subsamples of 60,000 training, 20,000 validation and 20,000 test instances, FairTSK with $L = 16$ and the regularisers and early stopping of Section 5.
 
@@ -1116,7 +1122,7 @@ The ACSIncome task of Folktables [@ding] was built with folktables 0.0.12 from t
 | *young* | 10 | 0.785 / 0.786 (0.936) | 0.127 / 0.130 (0.766) | 0.026 / 0.030 / 0.031 | 0.109 / 0.044 / 0.000 (< 0.001) | 0.000 | 0.062 / 0.053 (0.124) |
 | *young* | 30 | 0.777 / 0.768 (< 0.001) | 0.099 / 0.081 (0.021) | 0.008 / — / 0.010 | 0.140 / — / 0.001 (< 0.001) | 0.001 | 0.063 / 0.053 (0.027) |
 
-**Further Folktables settings.** ACSIncome for New York and Texas and ACSEmployment for California were built in the same way (data/README.md of the code archive) and run with the same protocol, with sex as protected group; the mixture of experts with a linear softmax gate of Table S35 (unconstrained, rule-local penalty $\lambda = 100$, total penalty $\lambda = 10$) was run on all Folktables settings. ACSEmployment has no gap between the sexes (score level 0.005) and serves, like Diabetes, as a control.
+**Further Folktables settings.** ACSIncome for New York and Texas and ACSEmployment for California were built in the same way (data/README.md of the code archive) and run with the same protocol, with sex as protected group; the mixture of experts with a linear softmax gate of Table S35 (unconstrained, rule-local penalty $\lambda = 100$, total penalty $\lambda = 10$) was run on all Folktables settings. On ACSEmployment the favourable rates of women and men differ (0.42 and 0.49), but the score-level gap of the unconstrained model is only 0.005, so displacement is not defined there; the task is informative only about compensation.
 
 **Table S56** Displacement on all Folktables settings (FairTSK, test data, means over 10 splits). U: unconstrained; RL: rule-local penalty at $\lambda$; retained: score-level gap divided by that of U; 90% CI of Δ gap: Nadeau–Bengio corrected interval of the change of the signed score-level gap and, in parentheses, its largest absolute end relative to the absolute gap of U; changed decisions: share of decisions that differ from U for RL and for U trained with another seed (U2), with the paired corrected $p$.
 
@@ -1162,4 +1168,19 @@ The ACSIncome task of Folktables [@ding] was built with folktables 0.0.12 from t
 | Income NY, sex | −0.067 / −0.007 / −0.074 | −0.075 / 0.000 / −0.075 | 1.01 | −0.009 (< 0.001) | 0.086 / 0.086 / 0.016 | 0.804 / 0.803 / 0.799 |
 | Income TX, sex | −0.091 / −0.013 / −0.104 | −0.103 / 0.000 / −0.103 | 1.00 | −0.013 (< 0.001) | 0.126 / 0.126 / 0.024 | 0.812 / 0.812 / 0.802 |
 | Employment CA, sex | +0.006 / 0.000 / +0.006 | +0.006 / 0.000 / +0.006 | 1.01 | 0.000 (0.952) | 0.007 / 0.008 / 0.005 | 0.812 / 0.812 / 0.812 |
+
+**Table S59** Where the decisions change on the Folktables settings: rule-local (λ = 30, 100) minus unconstrained FairTSK of the same split, in accuracy, AUC and mean score of each group, and the share of decisions in each group that differ from the unconstrained model, for the rule-local model and for a reseeded unconstrained model (U2). Test data, means over 10 splits.
+
+| **Task, group** | **λ** | **Δ acc.** | **Δ AUC** | **Δ mean score** $G$ / $\neg G$ | **changed decisions** $G$ / $\neg G$ | **reseeded U2: changed decisions** $G$ / $\neg G$ |
+|---|---|---|---|---|---|---|
+| Income CA, sex | 30 | −0.0006 | −0.0007 | +0.0049 / −0.0075 | 3.3% / 3.5% | 2.2% / 2.5% |
+| Income CA, sex | 100 | −0.0012 | −0.0011 | −0.0005 / −0.0026 | 3.8% / 4.1% | 2.2% / 2.5% |
+| Income CA, *young* | 30 | −0.0012 | −0.0010 | +0.0004 / −0.0057 | 2.8% / 4.3% | 1.2% / 2.3% |
+| Income CA, *young* | 100 | −0.0025 | −0.0015 | −0.0022 / −0.0083 | 3.0% / 4.8% | 1.2% / 2.3% |
+| Income NY, sex | 30 | −0.0017 | −0.0015 | +0.0056 / −0.0087 | 3.6% / 4.2% | 2.6% / 3.0% |
+| Income NY, sex | 100 | −0.0015 | −0.0018 | +0.0025 / −0.0007 | 4.4% / 5.4% | 2.6% / 3.0% |
+| Income TX, sex | 30 | −0.0013 | −0.0009 | +0.0042 / −0.0073 | 4.1% / 4.8% | 2.6% / 3.2% |
+| Income TX, sex | 100 | −0.0021 | −0.0016 | −0.0006 / −0.0041 | 4.6% / 5.5% | 2.6% / 3.2% |
+| Employment CA, sex | 30 | +0.0005 | +0.0001 | +0.0017 / +0.0002 | 2.2% / 2.2% | 2.1% / 2.0% |
+| Employment CA, sex | 100 | +0.0001 | −0.0001 | −0.0023 / −0.0029 | 2.4% / 2.4% | 2.1% / 2.0% |
 

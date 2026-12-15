@@ -17,7 +17,8 @@ def nbp(x):
 def ci(x, lv=.90):
     x = np.asarray(x, float); k = len(x); se = np.sqrt((1 / k + RATIO) * x.var(ddof=1)); t = stats.t.ppf(0.5 + lv / 2, k - 1); return x.mean() - t * se, x.mean() + t * se
 def fp(p): return '< 0.001' if p < 0.001 else f'{p:.3f}'
-def z(v, f='{:+.3f}'): s = f.format(v); return s.replace('-0.000', '0.000').replace('+0.000', '0.000')
+def z(v, f='{:+.3f}'):
+    s = f.format(v); return s[1:] if re.fullmatch(r'[+-]0\.0*', s) else s
 def neg(s): return re.sub(r'(?<![A-Za-z0-9*])-(?=\d)', '−', s)
 avail = [(ds, lab) for ds, lab in SETS if len(per(ds, 'RL'))]
 rows = ['| **Task, group** | **U:** $\\mathcal R$ / $\\mathcal W$ / **gap** | **λ** | **RL:** $\\mathcal R$ / $\\mathcal W$ / **gap** | **retained** | **90% CI of Δ gap (rel.)** | **FDP U / RL** | **changed decisions RL / U2** ($p$) |', '|---|---|---|---|---|---|---|---|']
@@ -44,3 +45,12 @@ for ds, lab in SETS:
     rows.append(f'| {lab} | {z(u.routing.mean())} / {z(u.within.mean())} / {z(u.gap.mean())} | {z(r.routing.mean())} / {z(r.within.mean())} / {z(r.gap.mean())} | {r.gap.mean() / u.gap.mean():.2f} | '
                 f'{z((r.routing - u.routing).mean())} ({fp(nbp(r.routing - u.routing))}) | {u.te_fdp.mean():.3f} / {r.te_fdp.mean():.3f} / {t.te_fdp.mean():.3f} | {u.te_acc.mean():.3f} / {r.te_acc.mean():.3f} / {t.te_acc.mean():.3f} |')
 open(f'{OUT}/acsx_moe.md', 'w').write(neg('\n'.join(rows)) + '\n'); print('\n'.join(rows))
+# where the decisions change: rule-local model minus unconstrained model of the same split
+rows = ['| **Task, group** | **λ** | **Δ acc.** | **Δ AUC** | **Δ mean score** $G$ / $\\neg G$ | **changed decisions** $G$ / $\\neg G$ | **reseeded U2: changed decisions** $G$ / $\\neg G$ |', '|---|---|---|---|---|---|---|']
+for ds, lab in avail:
+    u, v = per(ds, 'U'), per(ds, 'U2')
+    for m, lam in (('RL30', 30), ('RL', 100)):
+        r = per(ds, m); idx = r.index.intersection(u.index); r, uu, vv = r.loc[idx], u.loc[idx], v.loc[idx]
+        rows.append(f'| {lab} | {lam} | {z((r.te_acc - uu.te_acc).mean(), "{:+.4f}")} | {z((r.te_auc - uu.te_auc).mean(), "{:+.4f}")} | {z(r.dscore_G.mean(), "{:+.4f}")} / {z(r.dscore_N.mean(), "{:+.4f}")} | '
+                    f'{100 * r.flip_U_G.mean():.1f}% / {100 * r.flip_U_N.mean():.1f}% | {100 * vv.flip_U_G.mean():.1f}% / {100 * vv.flip_U_N.mean():.1f}% |')
+open(f'{OUT}/acsx_shift.md', 'w').write(neg('\n'.join(rows)) + '\n'); print('\n'.join(rows))

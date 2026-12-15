@@ -17,7 +17,7 @@ def paired(ds, a, b, col):
     z = (x - y).dropna(); k = len(z); se = np.sqrt((1 / k + 0.2 / 0.6) * z.var(ddof=1)); t = stats.t.ppf(0.975, k - 1)
     return z.mean(), nb(z), k, z.mean() - t * se, z.mean() + t * se
 def cis(v, sc=1.0, fmt='{:+.3f}'):
-    m, p, k, lo, hi = v; z = lambda x: fmt.format(x).replace('-0.0000', '0.0000').replace('-0.000', '0.000').replace('+0.0000', '0.0000').replace('+0.000', '0.000')
+    m, p, k, lo, hi = v; z = lambda x: (lambda t: t[1:] if re.fullmatch(r'[+-]0\.0*', t) else t)(fmt.format(x))
     return f"{z(sc * m)} [{z(sc * lo)}, {z(sc * hi)}] ({fp(p)})"
 def neg(s): return re.sub(r'(?<![A-Za-z0-9*])-(?=\d)', '−', s)
 d.groupby(['dataset', 'model']).mean(numeric_only=True).to_csv(f'{R}/tables/r10_summary.csv')

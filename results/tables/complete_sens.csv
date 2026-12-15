@@ -19,3 +19,9 @@ ACSIncome,30,-0.0002848212461686,0.8324500592757362,partial,complete,partial,par
 ACSIncome,100,0.0003196077843313,0.9717279703623317,complete,complete,complete,complete,complete
 ACSIncomeAge,30,-0.00014949736651033996,0.9766561649362898,complete,complete,complete,complete,complete
 ACSIncomeAge,100,0.0004883478024566892,0.9767795727815255,complete,complete,complete,complete,complete
+ACSIncomeNY,30,-0.00125159053422974,0.8033773021896432,partial,complete,partial,partial,partial
+ACSIncomeNY,100,0.0001368057557556118,0.9561520478562529,complete,complete,complete,complete,complete
+ACSIncomeTX,30,-0.0005371971579734,0.8865449975961728,partial,complete,partial,partial,partial
+ACSIncomeTX,100,0.00018517388671171304,0.9662849488420774,complete,complete,complete,complete,complete
+ACSEmployment,30,-0.00013211488840170985,,—,—,—,—,—
+ACSEmployment,100,3.370715021445513e-05,,—,—,—,—,—

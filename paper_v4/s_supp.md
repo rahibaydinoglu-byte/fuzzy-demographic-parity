@@ -240,7 +240,7 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 
 {{TABLE:pen3_bylam}}
 
-**Table {#tbl:r10sub}.** Subgroup disparity on a partition that the model did not learn: 16 k-means cells fitted on the training inputs of each split. Subgroup mean: mean over cells of the absolute decision-level gap in the cell, weighted by the cell's share of the test data; subgroup max: largest product of a cell's share and its absolute gap, a cell-wise analogue of the $\gamma$-unfairness of Kearns et al. [@kearns], which compares a subgroup's rate with the overall rate. $K$ and $C_{RW}$ as in Section 6.6. T − RW: paired difference, total minus split-share penalty, with the Nadeau–Bengio corrected $p$ (not adjusted for multiplicity). Test data, means over 10 splits.
+**Table {#tbl:r10sub}.** Subgroup disparity on a partition that the model did not learn: 16 k-means cells fitted on the training inputs of each split. Subgroup mean: mean over cells of the absolute decision-level gap in the cell, weighted by the cell's share of the test data; subgroup max: largest product of a cell's share and its absolute gap, a cell-wise analogue of the subgroup unfairness of Kearns et al. [@kearns], which compares a subgroup's rate with the overall rate. $K$ and $C_{RW}$ as in Section 6.6. T − RW: paired difference, total minus split-share penalty, with the Nadeau–Bengio corrected $p$ (not adjusted for multiplicity). Test data, means over 10 splits.
 
 {{TABLE:r10_sub}}
 
@@ -290,7 +290,7 @@ On Census-KDD ($d = 469$), the epoch time with 16 rules grows from 0.043 s at $n
 
 ![Training time per epoch versus the number of instances (Census-KDD, d = 469) and versus input dimension (synthetic, n = 20,000), log–log axes.](figures/fig_scaling.png){#fig:scaling}
 
-# S10. Replication on Folktables ACSIncome
+# S10. Replication on Folktables ACSIncome and ACSEmployment
 
 The ACSIncome task of Folktables [@ding] was built with folktables 0.0.12 from the 2018 American Community Survey 1-year person file for California (195,665 persons; the Folktables filter keeps persons over 16 with income above 100 USD and positive working hours; favourable outcome: income above 50,000 USD, base rate 0.41). Inputs: age, class of worker, education, marital status, occupation, place of birth, relationship, hours worked per week, race and (for the group *young*) sex; categorical codes are one-hot encoded (about 780 encoded features). The protected group is sex (women; sex is then not an input) or the fuzzy group *young* of Section 3 (age is then not an input). The subsampling is that of Census-KDD, with 10 random splits instead of 5, each with stratified subsamples of 60,000 training, 20,000 validation and 20,000 test instances, FairTSK with $L = 16$ and the regularisers and early stopping of Section 5.
 
@@ -306,7 +306,7 @@ The ACSIncome task of Folktables [@ding] was built with folktables 0.0.12 from t
 
 {{TABLE:acs_comp}}
 
-**Further Folktables settings.** ACSIncome for New York and Texas and ACSEmployment for California were built in the same way (data/README.md of the code archive) and run with the same protocol, with sex as protected group; the mixture of experts with a linear softmax gate of @tbl:moe (unconstrained, rule-local penalty $\lambda = 100$, total penalty $\lambda = 10$) was run on all Folktables settings. ACSEmployment has no gap between the sexes (score level 0.005) and serves, like Diabetes, as a control.
+**Further Folktables settings.** ACSIncome for New York and Texas and ACSEmployment for California were built in the same way (data/README.md of the code archive) and run with the same protocol, with sex as protected group; the mixture of experts with a linear softmax gate of @tbl:moe (unconstrained, rule-local penalty $\lambda = 100$, total penalty $\lambda = 10$) was run on all Folktables settings. On ACSEmployment the favourable rates of women and men differ (0.42 and 0.49), but the score-level gap of the unconstrained model is only 0.005, so displacement is not defined there; the task is informative only about compensation.
 
 **Table {#tbl:acsxdisp}.** Displacement on all Folktables settings (FairTSK, test data, means over 10 splits). U: unconstrained; RL: rule-local penalty at $\lambda$; retained: score-level gap divided by that of U; 90% CI of Δ gap: Nadeau–Bengio corrected interval of the change of the signed score-level gap and, in parentheses, its largest absolute end relative to the absolute gap of U; changed decisions: share of decisions that differ from U for RL and for U trained with another seed (U2), with the paired corrected $p$.
 
@@ -319,4 +319,8 @@ The ACSIncome task of Folktables [@ding] was built with folktables 0.0.12 from t
 **Table {#tbl:acsxmoe}.** Mixture of experts with a linear softmax gate on the Folktables settings (test data, means over 10 splits): decomposition of the unconstrained model (U) and of the rule-local penalty (RL, $\lambda = 100$), retained score-level gap, shift of $\mathcal R$ with the paired corrected $p$, and FDP and accuracy of U, RL and the total penalty at $\lambda = 10$.
 
 {{TABLE:acsx_moe}}
+
+**Table {#tbl:acsxshift}.** Where the decisions change on the Folktables settings: rule-local (λ = 30, 100) minus unconstrained FairTSK of the same split, in accuracy, AUC and mean score of each group, and the share of decisions in each group that differ from the unconstrained model, for the rule-local model and for a reseeded unconstrained model (U2). Test data, means over 10 splits.
+
+{{TABLE:acsx_shift}}
 

@@ -1,4 +1,4 @@
-"""Decision-level bound (Proposition 5) on the synthetic alignment runs (results/align_synth_*.csv): for the rule-local
+"""Decision-level bound (Proposition 6) on the synthetic alignment runs (results/align_synth_*.csv): for the rule-local
 model, |Delta_G(d_t(f)) - Delta_G(d_t(eta))| <= P_G(|eta-t|<a) + P_notG(|eta-t|<a) + eps(f) / (2 a^2 min(pi, 1-pi)),
 minimised over a; the test data are regenerated with the seeds of align.py. Writes paper_v4/tables/decbound.md."""
 import os, glob, numpy as np, pandas as pd

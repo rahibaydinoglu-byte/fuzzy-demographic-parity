@@ -13,6 +13,7 @@ def ci(x):
     x = np.asarray(x, float); k = len(x); se = np.sqrt((1 / k + 0.2 / 0.6) * x.var(ddof=1)); t = stats.t.ppf(0.975, k - 1)
     p = 1.0 if se == 0 else float(2 * stats.t.sf(abs(x.mean() / se), k - 1)); return x.mean(), x.mean() - t * se, x.mean() + t * se, p
 def z(v, f='{:+.3f}'):
+    s = f.format(v); return s[1:] if re.fullmatch(r'[+-]0\.0*', s) else s
     s = f.format(v); return s.replace('-0.000', '0.000').replace('+0.000', '0.000')
 def fp(p): return '< 0.001' if p < 0.001 else f'{p:.3f}'
 def fci(x, f='{:+.3f}'): m, lo, hi, p = ci(x); return f'{z(m, f)} [{z(lo, f)}, {z(hi, f)}] ({fp(p)})'
