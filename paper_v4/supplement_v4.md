@@ -681,28 +681,28 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 | Adult | none | −0.087 | −0.099 | −0.186 | 0.183 | 0.851 |
 | Adult | rule-local, λ=100 | −0.183 | 0.000 | −0.183 | 0.177 | 0.853 |
 
-**Table S35** Mixtures of experts instead of fuzzy antecedents (16 experts; linear softmax gate with sigmoid-linear experts, or MLP experts with one hidden layer of 16 ReLU units and top-2 gating; load balancing, sparsity and training protocol of FairTSK; test data, means over splits). Each cell: $\mathcal R$ / $\mathcal W$ (score level) / decision-level FDP / compensation $K = \max(C, |\mathcal R| + |\mathcal W| - |\Delta_G|)$ (Section 6.6 of the main article). Under the rule-local penalty the shift of $\mathcal R$ is significant for both models on Adult, Adult with *young*, COMPAS and Census-KDD (paired Nadeau–Bengio $p \leq 0.013$; results/tables/moe_shift.csv in the code archive). With top-2 gating an expert can receive no members of a group; its group rate is then undefined and set to zero, which changes the split between $\mathcal R$ and $\mathcal W$ for that expert, its shares and the penalty values, but not the sum $\mathcal R + \mathcal W$ (Theorem 1 holds for any value of an undefined rate).
+**Table S35** Mixtures of experts instead of fuzzy antecedents (16 experts; linear softmax gate with sigmoid-linear experts, or MLP experts with one hidden layer of 16 ReLU units and top-2 gating; load balancing, sparsity and training protocol of FairTSK; test data, means over splits). Each cell: $\mathcal R$ / $\mathcal W$ (score level) / decision-level FDP / total compensation $C_{RW}$ (Section 6.6 of the main article). Under the rule-local penalty the shift of $\mathcal R$ is significant for both models on Adult, Adult with *young*, COMPAS and Census-KDD (paired Nadeau–Bengio $p \leq 0.013$; results/tables/moe_shift.csv in the code archive). With top-2 gating an expert can receive no members of a group; its group rate is then undefined and set to zero, which changes the split between $\mathcal R$ and $\mathcal W$ for that expert, its shares and the penalty values, but not the sum $\mathcal R + \mathcal W$ (Theorem 1 holds for any value of an undefined rate).
 
 | **Dataset** | **Model** | **unconstrained** | **rule-local, λ=100** | **total, λ=10** | **share, λ=10** | **split-share, λ=10** |
 |---|---|---|---|---|---|---|
-| German | linear gate | −0.048 / −0.011 / 0.056 / 0.040 | −0.056 / 0.000 / 0.061 / 0.044 | −0.017 / −0.003 / 0.047 / 0.047 | −0.011 / −0.007 / 0.027 / 0.023 | −0.005 / −0.010 / 0.024 / 0.019 |
-| German | MLP experts, top-2 | −0.024 / −0.025 / 0.055 / 0.049 | −0.027 / −0.002 / 0.046 / 0.027 | −0.013 / −0.011 / 0.036 / 0.054 | −0.001 / −0.015 / 0.021 / 0.030 | −0.001 / −0.012 / 0.017 / 0.012 |
-| Student | linear gate | −0.028 / −0.002 / 0.039 / 0.039 | −0.024 / −0.001 / 0.025 / 0.033 | −0.018 / 0.001 / 0.031 / 0.042 | −0.013 / −0.002 / 0.014 / 0.023 | −0.010 / −0.002 / 0.008 / 0.019 |
-| Student | MLP experts, top-2 | −0.014 / −0.013 / 0.020 / 0.047 | 0.002 / 0.000 / 0.017 / 0.018 | 0.001 / −0.012 / 0.028 / 0.049 | −0.005 / −0.003 / 0.007 / 0.023 | −0.006 / 0.004 / 0.005 / 0.021 |
-| COMPAS | linear gate | −0.081 / −0.037 / 0.228 / 0.000 | −0.118 / 0.000 / 0.231 / 0.001 | −0.022 / −0.017 / 0.168 / 0.002 | −0.019 / −0.020 / 0.172 / 0.000 | −0.015 / −0.024 / 0.172 / 0.000 |
-| COMPAS | MLP experts, top-2 | −0.078 / −0.039 / 0.227 / 0.001 | −0.120 / 0.000 / 0.217 / 0.002 | −0.027 / −0.013 / 0.165 / 0.003 | −0.023 / −0.011 / 0.156 / 0.000 | −0.020 / −0.016 / 0.176 / 0.000 |
-| Default | linear gate | 0.012 / 0.006 / 0.021 / 0.009 | 0.019 / 0.000 / 0.025 / 0.012 | 0.009 / 0.002 / 0.018 / 0.012 | 0.007 / 0.005 / 0.016 / 0.002 | 0.005 / 0.008 / 0.016 / 0.001 |
-| Default | MLP experts, top-2 | 0.012 / 0.007 / 0.024 / 0.006 | 0.018 / 0.000 / 0.021 / 0.008 | 0.011 / 0.002 / 0.019 / 0.009 | 0.011 / 0.002 / 0.014 / 0.004 | 0.009 / 0.004 / 0.016 / 0.003 |
-| Bank | linear gate | 0.019 / 0.014 / 0.020 / 0.006 | 0.034 / 0.000 / 0.025 / 0.008 | 0.006 / 0.002 / 0.004 / 0.016 | 0.006 / 0.004 / 0.004 / 0.002 | 0.005 / 0.005 / 0.005 / 0.001 |
-| Bank | MLP experts, top-2 | 0.006 / 0.026 / 0.021 / 0.006 | 0.029 / 0.000 / 0.018 / 0.009 | 0.001 / 0.009 / 0.004 / 0.014 | 0.002 / 0.008 / 0.003 / 0.003 | 0.003 / 0.007 / 0.004 / 0.002 |
-| Adult | linear gate | −0.153 / −0.032 / 0.185 / 0.018 | −0.185 / 0.000 / 0.184 / 0.040 | −0.039 / 0.012 / 0.027 / 0.070 | −0.025 / −0.006 / 0.020 / 0.003 | −0.020 / −0.012 / 0.016 / 0.000 |
-| Adult | MLP experts, top-2 | −0.102 / −0.083 / 0.184 / 0.004 | −0.188 / 0.000 / 0.185 / 0.018 | −0.030 / 0.003 / 0.018 / 0.077 | −0.024 / −0.012 / 0.030 / 0.007 | −0.013 / −0.021 / 0.028 / 0.001 |
-| Diabetes | linear gate | 0.001 / −0.002 / 0.001 / 0.008 | −0.004 / 0.000 / 0.000 / 0.009 | 0.001 / −0.001 / 0.001 / 0.008 | 0.001 / 0.000 / 0.000 / 0.004 | 0.000 / 0.000 / 0.000 / 0.004 |
-| Diabetes | MLP experts, top-2 | 0.000 / −0.002 / 0.001 / 0.007 | −0.001 / 0.000 / 0.000 / 0.009 | 0.000 / −0.001 / 0.000 / 0.007 | 0.000 / 0.000 / 0.000 / 0.004 | 0.000 / 0.000 / 0.000 / 0.004 |
-| Census-KDD | linear gate | −0.039 / −0.021 / 0.052 / 0.003 | −0.060 / 0.000 / 0.054 / 0.005 | −0.010 / −0.012 / 0.022 / 0.005 | −0.012 / −0.012 / 0.021 / 0.000 | −0.013 / −0.011 / 0.021 / 0.000 |
-| Census-KDD | MLP experts, top-2 | −0.015 / −0.039 / 0.044 / 0.002 | −0.054 / −0.001 / 0.053 / 0.004 | −0.008 / −0.015 / 0.021 / 0.004 | −0.007 / −0.016 / 0.019 / 0.001 | −0.009 / −0.015 / 0.019 / 0.001 |
-| Adult, *young* | linear gate | −0.173 / −0.026 / 0.191 / 0.017 | −0.198 / −0.001 / 0.189 / 0.044 | −0.024 / −0.004 / 0.120 / 0.139 | −0.002 / −0.033 / 0.129 / 0.012 | −0.018 / −0.016 / 0.126 / 0.001 |
-| Adult, *young* | MLP experts, top-2 | −0.124 / −0.076 / 0.193 / 0.006 | −0.195 / −0.001 / 0.186 / 0.031 | −0.011 / −0.016 / 0.134 / 0.096 | −0.006 / −0.032 / 0.121 / 0.010 | −0.015 / −0.026 / 0.116 / 0.000 |
+| German | linear gate | −0.048 / −0.011 / 0.056 / 0.053 | −0.056 / 0.000 / 0.061 / 0.048 | −0.017 / −0.003 / 0.047 / 0.063 | −0.011 / −0.007 / 0.027 / 0.042 | −0.005 / −0.010 / 0.024 / 0.024 |
+| German | MLP experts, top-2 | −0.024 / −0.025 / 0.055 / 0.077 | −0.027 / −0.002 / 0.046 / 0.031 | −0.013 / −0.011 / 0.036 / 0.080 | −0.001 / −0.015 / 0.021 / 0.049 | −0.001 / −0.012 / 0.017 / 0.019 |
+| Student | linear gate | −0.028 / −0.002 / 0.039 / 0.051 | −0.024 / −0.001 / 0.025 / 0.038 | −0.018 / 0.001 / 0.031 / 0.057 | −0.013 / −0.002 / 0.014 / 0.035 | −0.010 / −0.002 / 0.008 / 0.027 |
+| Student | MLP experts, top-2 | −0.014 / −0.013 / 0.020 / 0.082 | 0.002 / 0.000 / 0.017 / 0.024 | 0.001 / −0.012 / 0.028 / 0.086 | −0.005 / −0.003 / 0.007 / 0.047 | −0.006 / 0.004 / 0.005 / 0.030 |
+| COMPAS | linear gate | −0.081 / −0.037 / 0.228 / 0.000 | −0.118 / 0.000 / 0.231 / 0.001 | −0.022 / −0.017 / 0.168 / 0.007 | −0.019 / −0.020 / 0.172 / 0.002 | −0.015 / −0.024 / 0.172 / 0.000 |
+| COMPAS | MLP experts, top-2 | −0.078 / −0.039 / 0.227 / 0.003 | −0.120 / 0.000 / 0.217 / 0.003 | −0.027 / −0.013 / 0.165 / 0.009 | −0.023 / −0.011 / 0.156 / 0.003 | −0.020 / −0.016 / 0.176 / 0.000 |
+| Default | linear gate | 0.012 / 0.006 / 0.021 / 0.014 | 0.019 / 0.000 / 0.025 / 0.013 | 0.009 / 0.002 / 0.018 / 0.016 | 0.007 / 0.005 / 0.016 / 0.007 | 0.005 / 0.008 / 0.016 / 0.002 |
+| Default | MLP experts, top-2 | 0.012 / 0.007 / 0.024 / 0.011 | 0.018 / 0.000 / 0.021 / 0.009 | 0.011 / 0.002 / 0.019 / 0.015 | 0.011 / 0.002 / 0.014 / 0.010 | 0.009 / 0.004 / 0.016 / 0.005 |
+| Bank | linear gate | 0.019 / 0.014 / 0.020 / 0.012 | 0.034 / 0.000 / 0.025 / 0.009 | 0.006 / 0.002 / 0.004 / 0.025 | 0.006 / 0.004 / 0.004 / 0.012 | 0.005 / 0.005 / 0.005 / 0.001 |
+| Bank | MLP experts, top-2 | 0.006 / 0.026 / 0.021 / 0.017 | 0.029 / 0.000 / 0.018 / 0.011 | 0.001 / 0.009 / 0.004 / 0.023 | 0.002 / 0.008 / 0.003 / 0.014 | 0.003 / 0.007 / 0.004 / 0.005 |
+| Adult | linear gate | −0.153 / −0.032 / 0.185 / 0.027 | −0.185 / 0.000 / 0.184 / 0.040 | −0.039 / 0.012 / 0.027 / 0.095 | −0.025 / −0.006 / 0.020 / 0.036 | −0.020 / −0.012 / 0.016 / 0.000 |
+| Adult | MLP experts, top-2 | −0.102 / −0.083 / 0.184 / 0.029 | −0.188 / 0.000 / 0.185 / 0.020 | −0.030 / 0.003 / 0.018 / 0.124 | −0.024 / −0.012 / 0.030 / 0.054 | −0.013 / −0.021 / 0.028 / 0.003 |
+| Diabetes | linear gate | 0.001 / −0.002 / 0.001 / 0.011 | −0.004 / 0.000 / 0.000 / 0.010 | 0.001 / −0.001 / 0.001 / 0.011 | 0.001 / 0.000 / 0.000 / 0.007 | 0.000 / 0.000 / 0.000 / 0.005 |
+| Diabetes | MLP experts, top-2 | 0.000 / −0.002 / 0.001 / 0.009 | −0.001 / 0.000 / 0.000 / 0.010 | 0.000 / −0.001 / 0.000 / 0.009 | 0.000 / 0.000 / 0.000 / 0.006 | 0.000 / 0.000 / 0.000 / 0.005 |
+| Census-KDD | linear gate | −0.039 / −0.021 / 0.052 / 0.004 | −0.060 / 0.000 / 0.054 / 0.006 | −0.010 / −0.012 / 0.022 / 0.008 | −0.012 / −0.012 / 0.021 / 0.002 | −0.013 / −0.011 / 0.021 / 0.000 |
+| Census-KDD | MLP experts, top-2 | −0.015 / −0.039 / 0.044 / 0.004 | −0.054 / −0.001 / 0.053 / 0.005 | −0.008 / −0.015 / 0.021 / 0.007 | −0.007 / −0.016 / 0.019 / 0.004 | −0.009 / −0.015 / 0.019 / 0.001 |
+| Adult, *young* | linear gate | −0.173 / −0.026 / 0.191 / 0.026 | −0.198 / −0.001 / 0.189 / 0.044 | −0.024 / −0.004 / 0.120 / 0.149 | −0.002 / −0.033 / 0.129 / 0.066 | −0.018 / −0.016 / 0.126 / 0.001 |
+| Adult, *young* | MLP experts, top-2 | −0.124 / −0.076 / 0.193 / 0.014 | −0.195 / −0.001 / 0.186 / 0.033 | −0.011 / −0.016 / 0.134 / 0.122 | −0.006 / −0.032 / 0.121 / 0.056 | −0.015 / −0.026 / 0.116 / 0.002 |
 
 **Table S36** Fit and decomposition of first-order (FairTSK, $\lambda_f = 0$), rule-local (FairTSK-rule, $\lambda = 100$) and zero-order (FairTSK-0, $\lambda_f = 0$) rule bases (test data, means over 10 splits; s.d. of the log-loss at most 0.007). Cons. norm (mean ± s.d.): usage-weighted Euclidean norm of the consequent slopes per standard deviation of each input. $\mathcal R$ / $\mathcal W$ at score level with the midpoint weights of (4); reference ¬G: rates of ¬G in $\mathcal R$ and coverage of G in $\mathcal W$; reference G: the converse. All three sum to the gap.
 
@@ -867,86 +867,88 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 | Adult, *young* | total | 10 | 0.028 | 0.116 | 0.063 | 0.261 | 0.516 |
 | Adult, *young* | total | 30 | 0.010 | 0.125 | 0.057 | 0.265 | 0.533 |
 
-**Table S44** FairTSK with the total penalty $\lambda\Delta_G^2$ (T), the share penalty $\lambda\Omega_S$ (S) and the split-share penalty $\lambda\Omega_{RW}$ (RW) at each grid value (test data, means over splits). $K = \max(C, |\mathcal R| + |\mathcal W| - |\Delta_G|)$; $C$ S: compensation between rules (7) under the share penalty; $C_{RW}$ RW: total compensation (7) under the split-share penalty; gap: absolute score-level gap. $p$: paired Nadeau–Bengio test over splits, total minus split-share; not adjusted for multiplicity.
+**Table S44** FairTSK with the total penalty $\lambda\Delta_G^2$ (T), the share penalty $\lambda\Omega_S$ (S) and the split-share penalty $\lambda\Omega_{RW}$ (RW) at each grid value (test data, means over splits). $C_{RW}$: total compensation (7); $C$ S: compensation between rules (7) under the share penalty; $E$ S: $|\mathcal R| + |\mathcal W| - |\Delta_G|$, the compensation between the routing and the within-rule term, under the share penalty; gap: absolute score-level gap. $p$: paired Nadeau–Bengio test over splits, total minus split-share; not adjusted for multiplicity.
 
-| **Dataset** | **λ** | $K$ **T** | $K$ **S** | $C$ **S** | $K$ **RW** ($p$) | $C_{RW}$ **RW** | **gap T** | **gap S** | **gap RW** | **acc T** | **acc RW** ($p$) | **FDP T** | **FDP RW** ($p$) |
+| **Dataset** | **λ** | $C_{RW}$ **T** | $C_{RW}$ **S** | $C$ **S** | $E$ **S** | $C_{RW}$ **RW** ($p$) | **gap T** | **gap S** | **gap RW** | **acc T** | **acc RW** ($p$) | **FDP T** | **FDP RW** ($p$) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| German | 1 | 0.002 | 0.002 | 0.002 | 0.003 (0.689) | 0.005 | 0.038 | 0.038 | 0.038 | 0.750 | 0.750 (0.866) | 0.053 | 0.054 (0.828) |
-| German | 3 | 0.001 | 0.001 | 0.000 | 0.004 (0.654) | 0.005 | 0.028 | 0.028 | 0.028 | 0.752 | 0.753 (0.795) | 0.034 | 0.038 (0.606) |
-| German | 10 | 0.003 | 0.001 | 0.001 | 0.000 (0.603) | 0.000 | 0.021 | 0.021 | 0.021 | 0.749 | 0.747 (0.817) | 0.032 | 0.027 (0.645) |
-| German | 30 | 0.000 | 0.000 | 0.000 | 0.000 (0.536) | 0.000 | 0.015 | 0.015 | 0.015 | 0.736 | 0.737 (0.489) | 0.036 | 0.037 (0.640) |
-| German | 100 | 0.000 | 0.000 | 0.000 | 0.000 (0.470) | 0.000 | 0.010 | 0.010 | 0.010 | 0.709 | 0.709 (0.642) | 0.014 | 0.015 (0.642) |
-| Student | 1 | 0.013 | 0.013 | 0.013 | 0.013 (0.603) | 0.016 | 0.022 | 0.022 | 0.023 | 0.855 | 0.853 (0.370) | 0.042 | 0.039 (0.800) |
-| Student | 3 | 0.016 | 0.011 | 0.011 | 0.011 (0.458) | 0.013 | 0.019 | 0.019 | 0.019 | 0.855 | 0.856 (0.709) | 0.040 | 0.041 (0.798) |
-| Student | 10 | 0.012 | 0.008 | 0.008 | 0.006 (0.375) | 0.007 | 0.016 | 0.016 | 0.017 | 0.852 | 0.852 (1.000) | 0.030 | 0.034 (0.720) |
-| Student | 30 | 0.007 | 0.003 | 0.003 | 0.002 (0.413) | 0.002 | 0.014 | 0.014 | 0.015 | 0.851 | 0.851 (1.000) | 0.024 | 0.029 (0.636) |
-| Student | 100 | 0.001 | 0.000 | 0.000 | 0.000 (0.537) | 0.000 | 0.011 | 0.011 | 0.011 | 0.846 | 0.846 (1.000) | 0.003 | 0.003 (1.000) |
-| COMPAS | 1 | 0.000 | 0.000 | 0.000 | 0.000 (0.642) | 0.000 | 0.099 | 0.099 | 0.101 | 0.678 | 0.677 (0.852) | 0.220 | 0.222 (0.710) |
-| COMPAS | 3 | 0.001 | 0.000 | 0.000 | 0.000 (0.253) | 0.000 | 0.075 | 0.075 | 0.075 | 0.675 | 0.676 (0.817) | 0.208 | 0.210 (0.773) |
-| COMPAS | 10 | 0.010 | 0.000 | 0.000 | 0.000 (0.045) | 0.000 | 0.038 | 0.039 | 0.039 | 0.660 | 0.659 (0.897) | 0.177 | 0.178 (0.905) |
-| COMPAS | 30 | 0.014 | 0.000 | 0.000 | 0.000 (0.017) | 0.000 | 0.017 | 0.017 | 0.017 | 0.633 | 0.617 (0.160) | 0.125 | 0.110 (0.481) |
-| COMPAS | 100 | 0.010 | 0.000 | 0.000 | 0.000 (0.017) | 0.000 | 0.006 | 0.005 | 0.005 | 0.565 | 0.561 (0.643) | 0.020 | 0.017 (0.777) |
-| Default | 1 | 0.006 | 0.002 | 0.002 | 0.002 (0.003) | 0.004 | 0.017 | 0.018 | 0.018 | 0.819 | 0.819 (0.810) | 0.020 | 0.020 (0.848) |
-| Default | 3 | 0.006 | 0.001 | 0.001 | 0.001 (< 0.001) | 0.002 | 0.016 | 0.016 | 0.015 | 0.819 | 0.819 (0.932) | 0.019 | 0.017 (0.649) |
-| Default | 10 | 0.010 | 0.000 | 0.000 | 0.000 (< 0.001) | 0.000 | 0.012 | 0.012 | 0.013 | 0.819 | 0.819 (0.715) | 0.018 | 0.016 (0.552) |
-| Default | 30 | 0.012 | 0.000 | 0.000 | 0.000 (0.001) | 0.001 | 0.008 | 0.009 | 0.009 | 0.819 | 0.818 (0.948) | 0.012 | 0.013 (0.733) |
-| Default | 100 | 0.015 | 0.001 | 0.001 | 0.001 (< 0.001) | 0.001 | 0.004 | 0.005 | 0.005 | 0.803 | 0.800 (0.159) | 0.005 | 0.003 (0.423) |
-| Bank | 1 | 0.003 | 0.000 | 0.000 | 0.000 (0.024) | 0.001 | 0.025 | 0.026 | 0.026 | 0.894 | 0.893 (0.670) | 0.012 | 0.012 (0.994) |
-| Bank | 3 | 0.004 | 0.000 | 0.000 | 0.000 (0.029) | 0.000 | 0.017 | 0.018 | 0.019 | 0.894 | 0.893 (0.804) | 0.005 | 0.006 (0.548) |
-| Bank | 10 | 0.008 | 0.001 | 0.000 | 0.000 (< 0.001) | 0.001 | 0.009 | 0.010 | 0.010 | 0.893 | 0.893 (0.693) | 0.004 | 0.004 (0.924) |
-| Bank | 30 | 0.009 | 0.002 | 0.001 | 0.001 (0.005) | 0.001 | 0.004 | 0.005 | 0.005 | 0.892 | 0.893 (0.677) | 0.005 | 0.004 (0.277) |
-| Bank | 100 | 0.007 | 0.001 | 0.001 | 0.001 (0.007) | 0.001 | 0.002 | 0.003 | 0.003 | 0.892 | 0.892 (0.796) | 0.006 | 0.003 (0.092) |
-| Adult | 1 | 0.001 | 0.000 | 0.000 | 0.000 (0.358) | 0.000 | 0.120 | 0.121 | 0.120 | 0.848 | 0.848 (0.765) | 0.106 | 0.106 (0.853) |
-| Adult | 3 | 0.015 | 0.000 | 0.000 | 0.000 (0.049) | 0.000 | 0.067 | 0.070 | 0.070 | 0.841 | 0.841 (0.446) | 0.052 | 0.051 (0.968) |
-| Adult | 10 | 0.043 | 0.009 | 0.000 | 0.000 (0.004) | 0.000 | 0.027 | 0.029 | 0.029 | 0.833 | 0.832 (0.944) | 0.015 | 0.012 (0.537) |
-| Adult | 30 | 0.020 | 0.001 | 0.000 | 0.001 (0.004) | 0.001 | 0.012 | 0.012 | 0.012 | 0.826 | 0.827 (0.281) | 0.011 | 0.009 (0.491) |
-| Adult | 100 | 0.009 | 0.001 | 0.000 | 0.000 (0.041) | 0.000 | 0.007 | 0.008 | 0.008 | 0.824 | 0.823 (0.598) | 0.013 | 0.014 (0.833) |
-| Diabetes | 1 | 0.004 | 0.003 | 0.003 | 0.003 (0.255) | 0.004 | 0.001 | 0.001 | 0.001 | 0.889 | 0.889 (0.763) | 0.001 | 0.001 (0.926) |
-| Diabetes | 3 | 0.005 | 0.002 | 0.002 | 0.002 (0.258) | 0.003 | 0.001 | 0.001 | 0.001 | 0.889 | 0.889 (0.410) | 0.001 | 0.001 (0.362) |
-| Diabetes | 10 | 0.004 | 0.002 | 0.002 | 0.002 (0.155) | 0.002 | 0.001 | 0.001 | 0.001 | 0.889 | 0.889 (0.914) | 0.001 | 0.001 (0.586) |
-| Diabetes | 30 | 0.004 | 0.001 | 0.001 | 0.001 (0.088) | 0.001 | 0.001 | 0.002 | 0.002 | 0.889 | 0.890 (0.251) | 0.001 | 0.000 (0.457) |
-| Diabetes | 100 | 0.003 | 0.001 | 0.001 | 0.000 (0.086) | 0.000 | 0.002 | 0.002 | 0.001 | 0.890 | 0.890 (0.858) | 0.000 | 0.000 (0.676) |
-| Census-KDD | 1 | 0.000 | 0.000 | 0.000 | 0.000 (1.000) | 0.000 | 0.051 | 0.051 | 0.051 | 0.953 | 0.953 (0.343) | 0.042 | 0.042 (0.873) |
-| Census-KDD | 3 | 0.000 | 0.000 | 0.000 | 0.000 (0.573) | 0.000 | 0.040 | 0.040 | 0.040 | 0.952 | 0.952 (0.529) | 0.034 | 0.034 (0.718) |
-| Census-KDD | 10 | 0.003 | 0.003 | 0.000 | 0.000 (0.335) | 0.000 | 0.023 | 0.023 | 0.023 | 0.950 | 0.950 (0.944) | 0.022 | 0.022 (0.670) |
-| Census-KDD | 30 | 0.003 | 0.001 | 0.000 | 0.000 (0.183) | 0.000 | 0.009 | 0.009 | 0.009 | 0.949 | 0.949 (0.880) | 0.015 | 0.016 (0.300) |
-| Census-KDD | 100 | 0.002 | 0.000 | 0.000 | 0.000 (0.011) | 0.000 | 0.004 | 0.004 | 0.004 | 0.947 | 0.947 (0.955) | 0.011 | 0.012 (0.209) |
-| Adult, *young* | 1 | 0.000 | 0.000 | 0.000 | 0.000 (1.000) | 0.000 | 0.170 | 0.170 | 0.170 | 0.848 | 0.848 (0.983) | 0.164 | 0.163 (0.672) |
-| Adult, *young* | 3 | 0.074 | 0.000 | 0.000 | 0.000 (< 0.001) | 0.000 | 0.082 | 0.088 | 0.091 | 0.845 | 0.843 (0.054) | 0.149 | 0.142 (0.046) |
-| Adult, *young* | 10 | 0.116 | 0.006 | 0.000 | 0.000 (< 0.001) | 0.000 | 0.028 | 0.030 | 0.032 | 0.838 | 0.836 (0.148) | 0.127 | 0.119 (0.072) |
-| Adult, *young* | 30 | 0.125 | 0.014 | 0.000 | 0.001 (< 0.001) | 0.001 | 0.010 | 0.011 | 0.010 | 0.835 | 0.821 (0.016) | 0.116 | 0.086 (0.014) |
-| Adult, *young* | 100 | 0.063 | 0.000 | 0.000 | 0.000 (0.121) | 0.000 | 0.005 | 0.005 | 0.005 | 0.819 | 0.806 (0.151) | 0.087 | 0.059 (0.157) |
+| German | 1 | 0.005 | 0.005 | 0.002 | 0.001 | 0.005 (0.766) | 0.038 | 0.038 | 0.038 | 0.750 | 0.750 (0.866) | 0.053 | 0.054 (0.828) |
+| German | 3 | 0.003 | 0.003 | 0.000 | 0.000 | 0.005 (0.758) | 0.028 | 0.028 | 0.028 | 0.752 | 0.753 (0.795) | 0.034 | 0.038 (0.606) |
+| German | 10 | 0.005 | 0.003 | 0.001 | 0.000 | 0.000 (0.522) | 0.021 | 0.021 | 0.021 | 0.749 | 0.747 (0.817) | 0.032 | 0.027 (0.645) |
+| German | 30 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 (0.356) | 0.015 | 0.015 | 0.015 | 0.736 | 0.737 (0.489) | 0.036 | 0.037 (0.640) |
+| German | 100 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 (0.032) | 0.010 | 0.010 | 0.010 | 0.709 | 0.709 (0.642) | 0.014 | 0.015 (0.642) |
+| Student | 1 | 0.018 | 0.017 | 0.013 | 0.003 | 0.016 (0.453) | 0.022 | 0.022 | 0.023 | 0.855 | 0.853 (0.370) | 0.042 | 0.039 (0.800) |
+| Student | 3 | 0.021 | 0.014 | 0.011 | 0.002 | 0.013 (0.329) | 0.019 | 0.019 | 0.019 | 0.855 | 0.856 (0.709) | 0.040 | 0.041 (0.798) |
+| Student | 10 | 0.015 | 0.010 | 0.008 | 0.001 | 0.007 (0.262) | 0.016 | 0.016 | 0.017 | 0.852 | 0.852 (1.000) | 0.030 | 0.034 (0.720) |
+| Student | 30 | 0.008 | 0.003 | 0.003 | 0.000 | 0.002 (0.365) | 0.014 | 0.014 | 0.015 | 0.851 | 0.851 (1.000) | 0.024 | 0.029 (0.636) |
+| Student | 100 | 0.001 | 0.000 | 0.000 | 0.000 | 0.000 (0.523) | 0.011 | 0.011 | 0.011 | 0.846 | 0.846 (1.000) | 0.003 | 0.003 (1.000) |
+| COMPAS | 1 | 0.003 | 0.000 | 0.000 | 0.000 | 0.000 (0.102) | 0.099 | 0.099 | 0.101 | 0.678 | 0.677 (0.852) | 0.220 | 0.222 (0.710) |
+| COMPAS | 3 | 0.006 | 0.000 | 0.000 | 0.000 | 0.000 (0.022) | 0.075 | 0.075 | 0.075 | 0.675 | 0.676 (0.817) | 0.208 | 0.210 (0.773) |
+| COMPAS | 10 | 0.016 | 0.002 | 0.000 | 0.000 | 0.000 (0.014) | 0.038 | 0.039 | 0.039 | 0.660 | 0.659 (0.897) | 0.177 | 0.178 (0.905) |
+| COMPAS | 30 | 0.017 | 0.001 | 0.000 | 0.000 | 0.000 (0.005) | 0.017 | 0.017 | 0.017 | 0.633 | 0.617 (0.160) | 0.125 | 0.110 (0.481) |
+| COMPAS | 100 | 0.011 | 0.000 | 0.000 | 0.000 | 0.000 (0.015) | 0.006 | 0.005 | 0.005 | 0.565 | 0.561 (0.643) | 0.020 | 0.017 (0.777) |
+| Default | 1 | 0.009 | 0.006 | 0.002 | 0.000 | 0.004 (< 0.001) | 0.017 | 0.018 | 0.018 | 0.819 | 0.819 (0.810) | 0.020 | 0.020 (0.848) |
+| Default | 3 | 0.009 | 0.005 | 0.001 | 0.000 | 0.002 (< 0.001) | 0.016 | 0.016 | 0.015 | 0.819 | 0.819 (0.932) | 0.019 | 0.017 (0.649) |
+| Default | 10 | 0.013 | 0.005 | 0.000 | 0.000 | 0.000 (< 0.001) | 0.012 | 0.012 | 0.013 | 0.819 | 0.819 (0.715) | 0.018 | 0.016 (0.552) |
+| Default | 30 | 0.014 | 0.003 | 0.000 | 0.000 | 0.001 (< 0.001) | 0.008 | 0.009 | 0.009 | 0.819 | 0.818 (0.948) | 0.012 | 0.013 (0.733) |
+| Default | 100 | 0.017 | 0.004 | 0.001 | 0.001 | 0.001 (< 0.001) | 0.004 | 0.005 | 0.005 | 0.803 | 0.800 (0.159) | 0.005 | 0.003 (0.423) |
+| Bank | 1 | 0.006 | 0.004 | 0.000 | 0.000 | 0.001 (0.006) | 0.025 | 0.026 | 0.026 | 0.894 | 0.893 (0.670) | 0.012 | 0.012 (0.994) |
+| Bank | 3 | 0.009 | 0.005 | 0.000 | 0.000 | 0.000 (0.002) | 0.017 | 0.018 | 0.019 | 0.894 | 0.893 (0.804) | 0.005 | 0.006 (0.548) |
+| Bank | 10 | 0.013 | 0.007 | 0.000 | 0.000 | 0.001 (< 0.001) | 0.009 | 0.010 | 0.010 | 0.893 | 0.893 (0.693) | 0.004 | 0.004 (0.924) |
+| Bank | 30 | 0.014 | 0.008 | 0.001 | 0.002 | 0.001 (0.001) | 0.004 | 0.005 | 0.005 | 0.892 | 0.893 (0.677) | 0.005 | 0.004 (0.277) |
+| Bank | 100 | 0.009 | 0.003 | 0.001 | 0.001 | 0.001 (0.002) | 0.002 | 0.003 | 0.003 | 0.892 | 0.892 (0.796) | 0.006 | 0.003 (0.092) |
+| Adult | 1 | 0.015 | 0.013 | 0.000 | 0.000 | 0.000 (0.094) | 0.120 | 0.121 | 0.120 | 0.848 | 0.848 (0.765) | 0.106 | 0.106 (0.853) |
+| Adult | 3 | 0.030 | 0.022 | 0.000 | 0.000 | 0.000 (0.001) | 0.067 | 0.070 | 0.070 | 0.841 | 0.841 (0.446) | 0.052 | 0.051 (0.968) |
+| Adult | 10 | 0.064 | 0.038 | 0.000 | 0.009 | 0.000 (0.002) | 0.027 | 0.029 | 0.029 | 0.833 | 0.832 (0.944) | 0.015 | 0.012 (0.537) |
+| Adult | 30 | 0.030 | 0.008 | 0.000 | 0.001 | 0.001 (0.002) | 0.012 | 0.012 | 0.012 | 0.826 | 0.827 (0.281) | 0.011 | 0.009 (0.491) |
+| Adult | 100 | 0.014 | 0.004 | 0.000 | 0.000 | 0.000 (0.017) | 0.007 | 0.008 | 0.008 | 0.824 | 0.823 (0.598) | 0.013 | 0.014 (0.833) |
+| Diabetes | 1 | 0.006 | 0.004 | 0.003 | 0.000 | 0.004 (0.178) | 0.001 | 0.001 | 0.001 | 0.889 | 0.889 (0.763) | 0.001 | 0.001 (0.926) |
+| Diabetes | 3 | 0.006 | 0.004 | 0.002 | 0.000 | 0.003 (0.115) | 0.001 | 0.001 | 0.001 | 0.889 | 0.889 (0.410) | 0.001 | 0.001 (0.362) |
+| Diabetes | 10 | 0.005 | 0.003 | 0.002 | 0.000 | 0.002 (0.043) | 0.001 | 0.001 | 0.001 | 0.889 | 0.889 (0.914) | 0.001 | 0.001 (0.586) |
+| Diabetes | 30 | 0.005 | 0.003 | 0.001 | 0.001 | 0.001 (0.035) | 0.001 | 0.002 | 0.002 | 0.889 | 0.890 (0.251) | 0.001 | 0.000 (0.457) |
+| Diabetes | 100 | 0.003 | 0.001 | 0.001 | 0.000 | 0.000 (0.080) | 0.002 | 0.002 | 0.001 | 0.890 | 0.890 (0.858) | 0.000 | 0.000 (0.676) |
+| Census-KDD | 1 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 (0.208) | 0.051 | 0.051 | 0.051 | 0.953 | 0.953 (0.343) | 0.042 | 0.042 (0.873) |
+| Census-KDD | 3 | 0.001 | 0.001 | 0.000 | 0.000 | 0.000 (0.364) | 0.040 | 0.040 | 0.040 | 0.952 | 0.952 (0.529) | 0.034 | 0.034 (0.718) |
+| Census-KDD | 10 | 0.004 | 0.003 | 0.000 | 0.003 | 0.000 (0.248) | 0.023 | 0.023 | 0.023 | 0.950 | 0.950 (0.944) | 0.022 | 0.022 (0.670) |
+| Census-KDD | 30 | 0.004 | 0.002 | 0.000 | 0.001 | 0.000 (0.110) | 0.009 | 0.009 | 0.009 | 0.949 | 0.949 (0.880) | 0.015 | 0.016 (0.300) |
+| Census-KDD | 100 | 0.002 | 0.000 | 0.000 | 0.000 | 0.000 (0.003) | 0.004 | 0.004 | 0.004 | 0.947 | 0.947 (0.955) | 0.011 | 0.012 (0.209) |
+| Adult, *young* | 1 | 0.001 | 0.001 | 0.000 | 0.000 | 0.000 (0.305) | 0.170 | 0.170 | 0.170 | 0.848 | 0.848 (0.983) | 0.164 | 0.163 (0.672) |
+| Adult, *young* | 3 | 0.090 | 0.056 | 0.000 | 0.000 | 0.000 (< 0.001) | 0.082 | 0.088 | 0.091 | 0.845 | 0.843 (0.054) | 0.149 | 0.142 (0.046) |
+| Adult, *young* | 10 | 0.161 | 0.060 | 0.000 | 0.006 | 0.000 (< 0.001) | 0.028 | 0.030 | 0.032 | 0.838 | 0.836 (0.148) | 0.127 | 0.119 (0.072) |
+| Adult, *young* | 30 | 0.159 | 0.051 | 0.000 | 0.014 | 0.001 (< 0.001) | 0.010 | 0.011 | 0.010 | 0.835 | 0.821 (0.016) | 0.116 | 0.086 (0.014) |
+| Adult, *young* | 100 | 0.065 | 0.001 | 0.000 | 0.000 | 0.000 (0.118) | 0.005 | 0.005 | 0.005 | 0.819 | 0.806 (0.151) | 0.087 | 0.059 (0.157) |
 
-**Table S45** Subgroup disparity on a partition that the model did not learn: 16 k-means cells fitted on the training inputs of each split. Subgroup mean: mean over cells of the absolute decision-level gap in the cell, weighted by the cell's share of the test data; subgroup max: largest product of a cell's share and its absolute gap, a cell-wise analogue of the subgroup unfairness of Kearns et al. (2018), which compares a subgroup's rate with the overall rate. $K$ and $C_{RW}$ as in Section 6.6. T − RW: paired difference, total minus split-share penalty, with the Nadeau–Bengio corrected $p$ (not adjusted for multiplicity). Test data, means over 10 splits.
+**Table S45** Split-share minus total penalty on FairTSK, per dataset (test data; the operating point at $\epsilon = 0.05$ as in Table 5 of the main article): mean paired difference over splits with its Nadeau–Bengio corrected 95% confidence interval for the HV of the test front, the HV of the validation-selected front, accuracy and decision-level FDP at the operating point; rel.: difference in test-front HV divided by the HV of the total penalty. No margin was fixed in advance, so the intervals state which differences the data do and do not exclude; they are not tests of equivalence or non-inferiority.
 
-| **Dataset** | **Penalty (λ)** | **acc.** | **FDP** | **$K$** | **$C_{RW}$** | **subgroup mean** | **subgroup max** |
-|---|---|---|---|---|---|---|---|
-| Adult (sex) | none | 0.852 | 0.189 | 0.001 | 0.013 | 0.057 | 0.0170 |
-| Adult (sex) | rule-local (100) | 0.853 | 0.187 | 0.064 | 0.065 | 0.056 | 0.0168 |
-| Adult (sex) | total (10) | 0.833 | 0.015 | 0.043 | 0.064 | 0.233 | 0.0793 |
-| Adult (sex) | split-share (10) | 0.832 | 0.012 | 0.000 | 0.000 | 0.234 | 0.0781 |
-| Adult (sex) | total (30) | 0.826 | 0.011 | 0.020 | 0.030 | 0.245 | 0.0794 |
-| Adult (sex) | split-share (30) | 0.827 | 0.009 | 0.001 | 0.001 | 0.248 | 0.0793 |
-| | T − RW (10) | | +0.003 [−0.008, +0.015] (0.537) | | | −0.001 [−0.013, +0.011] (0.862) | +0.0012 [−0.0026, +0.0049] (0.499) |
-| | T − RW (30) | | +0.002 [−0.004, +0.008] (0.491) | | | −0.003 [−0.014, +0.007] (0.512) | +0.0002 [−0.0043, +0.0047] (0.931) |
-| Adult (*young*) | none | 0.848 | 0.191 | 0.000 | 0.003 | 0.055 | 0.0132 |
-| Adult (*young*) | rule-local (100) | 0.849 | 0.189 | 0.053 | 0.053 | 0.055 | 0.0121 |
-| Adult (*young*) | total (10) | 0.838 | 0.127 | 0.116 | 0.161 | 0.040 | 0.0093 |
-| Adult (*young*) | split-share (10) | 0.836 | 0.119 | 0.000 | 0.000 | 0.032 | 0.0080 |
-| Adult (*young*) | total (30) | 0.835 | 0.116 | 0.125 | 0.159 | 0.041 | 0.0090 |
-| Adult (*young*) | split-share (30) | 0.821 | 0.086 | 0.001 | 0.001 | 0.036 | 0.0095 |
-| | T − RW (10) | | +0.008 [−0.001, +0.016] (0.072) | | | +0.008 [0.000, +0.017] (0.056) | +0.0013 [−0.0014, +0.0041] (0.305) |
-| | T − RW (30) | | +0.030 [+0.008, +0.052] (0.014) | | | +0.005 [−0.010, +0.019] (0.475) | −0.0004 [−0.0073, +0.0064] (0.891) |
-| COMPAS | none | 0.681 | 0.227 | 0.000 | 0.001 | 0.067 | 0.0205 |
-| COMPAS | rule-local (100) | 0.683 | 0.237 | 0.001 | 0.002 | 0.071 | 0.0262 |
-| COMPAS | total (10) | 0.660 | 0.177 | 0.010 | 0.016 | 0.062 | 0.0162 |
-| COMPAS | split-share (10) | 0.659 | 0.178 | 0.000 | 0.000 | 0.052 | 0.0151 |
-| COMPAS | total (30) | 0.633 | 0.125 | 0.014 | 0.017 | 0.049 | 0.0134 |
-| COMPAS | split-share (30) | 0.617 | 0.110 | 0.000 | 0.000 | 0.036 | 0.0134 |
-| | T − RW (10) | | −0.001 [−0.023, +0.020] (0.905) | | | +0.010 [−0.004, +0.024] (0.159) | +0.0011 [−0.0046, +0.0067] (0.677) |
-| | T − RW (30) | | +0.015 [−0.030, +0.060] (0.481) | | | +0.013 [−0.011, +0.037] (0.252) | 0.0000 [−0.0102, +0.0102] (0.999) |
+**Table S46** Subgroup disparity on a partition that the model did not learn: 16 k-means cells fitted on the training inputs of each split. Subgroup mean: mean over cells of the absolute decision-level gap in the cell, weighted by the cell's share of the test data; subgroup max: largest product of a cell's share and its absolute gap, a cell-wise analogue of the subgroup unfairness of Kearns et al. (2018), which compares a subgroup's rate with the overall rate. $C_{RW}$ as in Section 6.6. T − RW: paired difference, total minus split-share penalty, with the Nadeau–Bengio corrected $p$ (not adjusted for multiplicity). Test data, means over 10 splits.
 
-**Table S46** Within-cell decision-level gap (cell-weighted mean of the absolute gap between $G$ and $\neg G$) on k-means partitions with 8–64 cells fitted on training inputs and on predefined intersectional subgroups (Adult with sex: race, White or not, × age band ≤ 30, 31–50, > 50; Adult with *young*: sex × race; COMPAS: sex × age band < 25, 25–45, > 45), for the unconstrained model (U) and the total (T) and split-share (RW) penalties. T − RW: paired difference with Nadeau–Bengio 95% interval and $p$, not adjusted for multiplicity. Test data, 10 splits.
+| **Dataset** | **Penalty (λ)** | **acc.** | **FDP** | **$C_{RW}$** | **subgroup mean** | **subgroup max** |
+|---|---|---|---|---|---|---|
+| Adult (sex) | none | 0.852 | 0.189 | 0.013 | 0.057 | 0.0170 |
+| Adult (sex) | rule-local (100) | 0.853 | 0.187 | 0.065 | 0.056 | 0.0168 |
+| Adult (sex) | total (10) | 0.833 | 0.015 | 0.064 | 0.233 | 0.0793 |
+| Adult (sex) | split-share (10) | 0.832 | 0.012 | 0.000 | 0.234 | 0.0781 |
+| Adult (sex) | total (30) | 0.826 | 0.011 | 0.030 | 0.245 | 0.0794 |
+| Adult (sex) | split-share (30) | 0.827 | 0.009 | 0.001 | 0.248 | 0.0793 |
+| | T − RW (10) | | +0.003 [−0.008, +0.015] (0.537) | | −0.001 [−0.013, +0.011] (0.862) | +0.0012 [−0.0026, +0.0049] (0.499) |
+| | T − RW (30) | | +0.002 [−0.004, +0.008] (0.491) | | −0.003 [−0.014, +0.007] (0.512) | +0.0002 [−0.0043, +0.0047] (0.931) |
+| Adult (*young*) | none | 0.848 | 0.191 | 0.003 | 0.055 | 0.0132 |
+| Adult (*young*) | rule-local (100) | 0.849 | 0.189 | 0.053 | 0.055 | 0.0121 |
+| Adult (*young*) | total (10) | 0.838 | 0.127 | 0.161 | 0.040 | 0.0093 |
+| Adult (*young*) | split-share (10) | 0.836 | 0.119 | 0.000 | 0.032 | 0.0080 |
+| Adult (*young*) | total (30) | 0.835 | 0.116 | 0.159 | 0.041 | 0.0090 |
+| Adult (*young*) | split-share (30) | 0.821 | 0.086 | 0.001 | 0.036 | 0.0095 |
+| | T − RW (10) | | +0.008 [−0.001, +0.016] (0.072) | | +0.008 [0.000, +0.017] (0.056) | +0.0013 [−0.0014, +0.0041] (0.305) |
+| | T − RW (30) | | +0.030 [+0.008, +0.052] (0.014) | | +0.005 [−0.010, +0.019] (0.475) | −0.0004 [−0.0073, +0.0064] (0.891) |
+| COMPAS | none | 0.681 | 0.227 | 0.001 | 0.067 | 0.0205 |
+| COMPAS | rule-local (100) | 0.683 | 0.237 | 0.002 | 0.071 | 0.0262 |
+| COMPAS | total (10) | 0.660 | 0.177 | 0.016 | 0.062 | 0.0162 |
+| COMPAS | split-share (10) | 0.659 | 0.178 | 0.000 | 0.052 | 0.0151 |
+| COMPAS | total (30) | 0.633 | 0.125 | 0.017 | 0.049 | 0.0134 |
+| COMPAS | split-share (30) | 0.617 | 0.110 | 0.000 | 0.036 | 0.0134 |
+| | T − RW (10) | | −0.001 [−0.023, +0.020] (0.905) | | +0.010 [−0.004, +0.024] (0.159) | +0.0011 [−0.0046, +0.0067] (0.677) |
+| | T − RW (30) | | +0.015 [−0.030, +0.060] (0.481) | | +0.013 [−0.011, +0.037] (0.252) | 0.0000 [−0.0102, +0.0102] (0.999) |
+
+**Table S47** Within-cell decision-level gap (cell-weighted mean of the absolute gap between $G$ and $\neg G$) on k-means partitions with 8–64 cells fitted on training inputs and on predefined intersectional subgroups (Adult with sex: race, White or not, × age band ≤ 30, 31–50, > 50; Adult with *young*: sex × race; COMPAS: sex × age band < 25, 25–45, > 45), for the unconstrained model (U) and the total (T) and split-share (RW) penalties. T − RW: paired difference with Nadeau–Bengio 95% interval and $p$, not adjusted for multiplicity. Test data, 10 splits.
 
 | **Dataset** | **Partition** | **U** | **T10 / RW10** | **T − RW, λ=10** [95% CI] ($p$) | **T30 / RW30** | **T − RW, λ=30** [95% CI] ($p$) |
 |---|---|---|---|---|---|---|
@@ -966,37 +968,37 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 | COMPAS | k-means, 64 | 0.056 | 0.060 / 0.050 | +0.010 [−0.004, +0.024] (0.140) | 0.054 / 0.036 | +0.018 [0.000, +0.035] (0.045) |
 | COMPAS | intersectional | 0.193 | 0.154 / 0.156 | −0.002 [−0.029, +0.026] (0.899) | 0.106 / 0.101 | +0.005 [−0.035, +0.044] (0.789) |
 
-**Max-share penalty.** $\Omega_{RW}$ squares an $\ell_1$ norm of the shares. Where it is differentiable and non-zero, a stationary point of $\mathcal L_{\log} + \lambda\Omega_{RW}$ is a stationary point of $\mathcal L_{\log} + \lambda'\sqrt{\Omega_{RW}}$ with $\lambda' = 2\lambda\sqrt{\Omega_{RW}}$, and conversely, so as $\lambda$ and $\lambda'$ range over $(0, \infty)$ the two families of objectives have the same stationary points where $\Omega_{RW} > 0$; the square changes how $\lambda$ maps to solutions, and it makes the penalty comparable in scale with $\lambda\Delta_G^2$. A max-share penalty $(\max_l \max(|\rho_l|,|\omega_l|))^2$ bounds every routing and within share but bounds $C_{RW}$ only by $2L$ times its square root. On the same three datasets ($\lambda$ from $10^2$ to $3 \times 10^4$) it also kept $K \leq 0.002$ and traced about the same trade-off (Adult: accuracy 0.829 at FDP 0.013, against 0.832 at 0.012 for the split-share penalty at $\lambda = 10$; Adult with *young*: 0.831 at 0.112 against 0.836 at 0.119; Table S47), with $\lambda$ two to three orders of magnitude larger.
+**Max-share penalty.** $\Omega_{RW}$ squares an $\ell_1$ norm of the shares. Where it is differentiable and non-zero, a stationary point of $\mathcal L_{\log} + \lambda\Omega_{RW}$ is a stationary point of $\mathcal L_{\log} + \lambda'\sqrt{\Omega_{RW}}$ with $\lambda' = 2\lambda\sqrt{\Omega_{RW}}$, and conversely, so as $\lambda$ and $\lambda'$ range over $(0, \infty)$ the two families of objectives have the same stationary points where $\Omega_{RW} > 0$; the square changes how $\lambda$ maps to solutions, and it makes the penalty comparable in scale with $\lambda\Delta_G^2$. A max-share penalty $(\max_l \max(|\rho_l|,|\omega_l|))^2$ bounds every routing and within share but bounds $C_{RW}$ only by $2L$ times its square root. On the same three datasets ($\lambda$ from $10^2$ to $3 \times 10^4$) it also kept $C_{RW} \leq 0.002$ and traced about the same trade-off (Adult: accuracy 0.829 at FDP 0.013, against 0.832 at 0.012 for the split-share penalty at $\lambda = 10$; Adult with *young*: 0.831 at 0.112 against 0.836 at 0.119; Table S48), with $\lambda$ two to three orders of magnitude larger.
 
-**Table S47** The max-share penalty $\lambda(\max_l\max(|\rho_l|,|\omega_l|))^2$ against the split-share penalty (test and validation data, means over 10 splits). Abs. score gap: absolute score-level gap.
+**Table S48** The max-share penalty $\lambda(\max_l\max(|\rho_l|,|\omega_l|))^2$ against the split-share penalty (test and validation data, means over 10 splits). Abs. score gap: absolute score-level gap.
 
-| **Dataset** | **Penalty (λ)** | **acc.** | **FDP** | **abs. score gap** | **$K$** | **$C_{RW}$** | **val. acc.** | **val. FDP** |
-|---|---|---|---|---|---|---|---|---|
-| Adult (sex) | split-share (10) | 0.832 | 0.012 | 0.029 | 0.000 | 0.000 | 0.831 | 0.006 |
-| Adult (sex) | split-share (30) | 0.827 | 0.009 | 0.012 | 0.001 | 0.001 | 0.826 | 0.011 |
-| Adult (sex) | max-share (100) | 0.849 | 0.146 | 0.154 | 0.000 | 0.001 | 0.850 | 0.142 |
-| Adult (sex) | max-share (1000) | 0.839 | 0.055 | 0.067 | 0.000 | 0.000 | 0.837 | 0.052 |
-| Adult (sex) | max-share (3000) | 0.829 | 0.013 | 0.025 | 0.000 | 0.000 | 0.827 | 0.010 |
-| Adult (sex) | max-share (10000) | 0.823 | 0.008 | 0.008 | 0.001 | 0.001 | 0.820 | 0.007 |
-| Adult (sex) | max-share (30000) | 0.804 | 0.012 | 0.004 | 0.001 | 0.001 | 0.804 | 0.008 |
-| Adult (*young*) | split-share (10) | 0.836 | 0.119 | 0.032 | 0.000 | 0.000 | 0.836 | 0.119 |
-| Adult (*young*) | split-share (30) | 0.821 | 0.086 | 0.010 | 0.001 | 0.001 | 0.821 | 0.085 |
-| Adult (*young*) | max-share (100) | 0.847 | 0.178 | 0.186 | 0.001 | 0.001 | 0.847 | 0.177 |
-| Adult (*young*) | max-share (1000) | 0.834 | 0.122 | 0.077 | 0.000 | 0.000 | 0.834 | 0.122 |
-| Adult (*young*) | max-share (3000) | 0.831 | 0.112 | 0.054 | 0.000 | 0.000 | 0.831 | 0.113 |
-| Adult (*young*) | max-share (10000) | 0.808 | 0.066 | 0.010 | 0.001 | 0.001 | 0.807 | 0.067 |
-| Adult (*young*) | max-share (30000) | 0.787 | 0.041 | 0.003 | 0.002 | 0.002 | 0.787 | 0.044 |
-| COMPAS | split-share (10) | 0.659 | 0.178 | 0.039 | 0.000 | 0.000 | 0.671 | 0.192 |
-| COMPAS | split-share (30) | 0.617 | 0.110 | 0.017 | 0.000 | 0.000 | 0.620 | 0.115 |
-| COMPAS | max-share (100) | 0.681 | 0.230 | 0.114 | 0.000 | 0.000 | 0.691 | 0.243 |
-| COMPAS | max-share (1000) | 0.677 | 0.210 | 0.092 | 0.000 | 0.000 | 0.685 | 0.224 |
-| COMPAS | max-share (3000) | 0.668 | 0.191 | 0.066 | 0.000 | 0.000 | 0.671 | 0.202 |
-| COMPAS | max-share (10000) | 0.629 | 0.141 | 0.028 | 0.000 | 0.000 | 0.626 | 0.142 |
-| COMPAS | max-share (30000) | 0.573 | 0.038 | 0.009 | 0.000 | 0.000 | 0.571 | 0.041 |
+| **Dataset** | **Penalty (λ)** | **acc.** | **FDP** | **abs. score gap** | **$C_{RW}$** | **val. acc.** | **val. FDP** |
+|---|---|---|---|---|---|---|---|
+| Adult (sex) | split-share (10) | 0.832 | 0.012 | 0.029 | 0.000 | 0.831 | 0.006 |
+| Adult (sex) | split-share (30) | 0.827 | 0.009 | 0.012 | 0.001 | 0.826 | 0.011 |
+| Adult (sex) | max-share (100) | 0.849 | 0.146 | 0.154 | 0.001 | 0.850 | 0.142 |
+| Adult (sex) | max-share (1000) | 0.839 | 0.055 | 0.067 | 0.000 | 0.837 | 0.052 |
+| Adult (sex) | max-share (3000) | 0.829 | 0.013 | 0.025 | 0.000 | 0.827 | 0.010 |
+| Adult (sex) | max-share (10000) | 0.823 | 0.008 | 0.008 | 0.001 | 0.820 | 0.007 |
+| Adult (sex) | max-share (30000) | 0.804 | 0.012 | 0.004 | 0.001 | 0.804 | 0.008 |
+| Adult (*young*) | split-share (10) | 0.836 | 0.119 | 0.032 | 0.000 | 0.836 | 0.119 |
+| Adult (*young*) | split-share (30) | 0.821 | 0.086 | 0.010 | 0.001 | 0.821 | 0.085 |
+| Adult (*young*) | max-share (100) | 0.847 | 0.178 | 0.186 | 0.001 | 0.847 | 0.177 |
+| Adult (*young*) | max-share (1000) | 0.834 | 0.122 | 0.077 | 0.000 | 0.834 | 0.122 |
+| Adult (*young*) | max-share (3000) | 0.831 | 0.112 | 0.054 | 0.000 | 0.831 | 0.113 |
+| Adult (*young*) | max-share (10000) | 0.808 | 0.066 | 0.010 | 0.001 | 0.807 | 0.067 |
+| Adult (*young*) | max-share (30000) | 0.787 | 0.041 | 0.003 | 0.002 | 0.787 | 0.044 |
+| COMPAS | split-share (10) | 0.659 | 0.178 | 0.039 | 0.000 | 0.671 | 0.192 |
+| COMPAS | split-share (30) | 0.617 | 0.110 | 0.017 | 0.000 | 0.620 | 0.115 |
+| COMPAS | max-share (100) | 0.681 | 0.230 | 0.114 | 0.000 | 0.691 | 0.243 |
+| COMPAS | max-share (1000) | 0.677 | 0.210 | 0.092 | 0.000 | 0.685 | 0.224 |
+| COMPAS | max-share (3000) | 0.668 | 0.191 | 0.066 | 0.000 | 0.671 | 0.202 |
+| COMPAS | max-share (10000) | 0.629 | 0.141 | 0.028 | 0.000 | 0.626 | 0.142 |
+| COMPAS | max-share (30000) | 0.573 | 0.038 | 0.009 | 0.000 | 0.571 | 0.041 |
 
 # S8. Rule-level audit: proxy removal, compaction and stability
 
-**Table S48** Adult with and without marital status and relationship (first-order FairTSK, test data, means over 10 splits, all s.d. below 0.01). Last columns: AUC for sex of the normalised firing of the four rules with the largest absolute share (selected on validation data; AUC on test data) versus the other twelve, and single-feature AUC for sex of the three most relevant features of those four rules versus all features.
+**Table S49** Adult with and without marital status and relationship (first-order FairTSK, test data, means over 10 splits, all s.d. below 0.01). Last columns: AUC for sex of the normalised firing of the four rules with the largest absolute share (selected on validation data; AUC on test data) versus the other twelve, and single-feature AUC for sex of the three most relevant features of those four rules versus all features.
 
 | **Inputs** | **Model** | **Accuracy** | **FDP** | $\mathcal R$ / $\mathcal W$ | **Sex AUC of firing: top-4 / other rules** | **Sex AUC of features: top-4 rules / all** |
 |---|---|---|---|---|---|---|
@@ -1007,7 +1009,7 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 | without marital, relationship | total, λ=10 | 0.818 | 0.058 | −0.027 / −0.003 | — | — |
 | without marital, relationship | total, λ=100 | 0.811 | 0.045 | −0.011 / +0.005 | — | — |
 
-**Table S49** Compact rule bases with $k = 3$ antecedents per rule, ranked by $\varrho_{lj}$ (unconstrained and $\lambda_f = 10$ models, 3 splits). Fidelity: agreement of test decisions with the full model; abs. Δgap: absolute change of the score-level gap; contribution corr.: correlation of the 16 centred rule shares before and after compaction; top-4 overlap: share of the four largest-share rules that remain among the four largest. Active rules and consequent weights: selected first-order models.
+**Table S50** Compact rule bases with $k = 3$ antecedents per rule, ranked by $\varrho_{lj}$ (unconstrained and $\lambda_f = 10$ models, 3 splits). Fidelity: agreement of test decisions with the full model; abs. Δgap: absolute change of the score-level gap; contribution corr.: correlation of the 16 centred rule shares before and after compaction; top-4 overlap: share of the four largest-share rules that remain among the four largest. Active rules and consequent weights: selected first-order models.
 
 | **Dataset** | $d$ | **FairTSK: active rules / non-zero consequent weights** | **FairTSK, k=3: fidelity / abs. Δgap / contribution corr. / top-4 overlap** | **FairTSK-0, k=3: fidelity / abs. Δgap / contribution corr. / top-4 overlap** |
 |---|---|---|---|---|
@@ -1021,9 +1023,9 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 | Census-KDD | 469 | 16.0 / 385.5 | 0.999 / 0.001 / 0.95 / 0.92 | 0.939 / 0.026 / 0.65 / 0.54 |
 | **Mean** | | | 0.983 / 0.004 / 0.86 / 0.82 | 0.880 / 0.022 / 0.53 / 0.52 |
 
-Compact rule bases keep the decisions of first-order models (mean fidelity 0.983) and the total gap (mean absolute change 0.004), but not the rule-level attribution: the shares correlate at 0.86 (first-order) and 0.53 (zero-order), the four largest-share rules are preserved in 82% and 52% of cases, and for zero-order models on Bank and Adult the correlation is −0.01 and 0.12. Ranking antecedents by $\varrho_{lj}$ instead of the non-identifiable gate leaves first-order fidelity unchanged (0.983 versus 0.984) and raises zero-order fidelity from 0.859 to 0.880. Compacting the consequents instead (the five terms with the largest $|a_{lj}|\,\mathrm{sd}(x_j)$ per rule) is less faithful (fidelity 0.84, share correlation 0.69, top-4 overlap 0.61) than compacting the antecedents (0.98, 0.87, 0.78 on this comparison, which uses splits 0–4 and $\lambda_f \in \{0, 10\}$, whereas Table S49 averages over its own runs: 0.983, 0.86, 0.82), and compacting both is worse still (0.83, 0.58, 0.53). Audits should therefore be computed on the full model.
+Compact rule bases keep the decisions of first-order models (mean fidelity 0.983) and the total gap (mean absolute change 0.004), but not the rule-level attribution: the shares correlate at 0.86 (first-order) and 0.53 (zero-order), the four largest-share rules are preserved in 82% and 52% of cases, and for zero-order models on Bank and Adult the correlation is −0.01 and 0.12. Ranking antecedents by $\varrho_{lj}$ instead of the non-identifiable gate leaves first-order fidelity unchanged (0.983 versus 0.984) and raises zero-order fidelity from 0.859 to 0.880. Compacting the consequents instead (the five terms with the largest $|a_{lj}|\,\mathrm{sd}(x_j)$ per rule) is less faithful (fidelity 0.84, share correlation 0.69, top-4 overlap 0.61) than compacting the antecedents (0.98, 0.87, 0.78 on this comparison, which uses splits 0–4 and $\lambda_f \in \{0, 10\}$, whereas Table S50 averages over its own runs: 0.983, 0.86, 0.82), and compacting both is worse still (0.83, 0.58, 0.53). Audits should therefore be computed on the full model.
 
-**Table S50** Stability of the feature-level attribution. Each rule's centred share is distributed over its features in proportion to the normalised $\varrho_{lj}$, giving a profile $\phi_j$ that sums to the gap and does not depend on the numbering of the rules; for the fair tree, each leaf's share is distributed equally over the features on its path. Spearman: mean pairwise rank correlation of $|\phi_j|$; top-5: mean pairwise overlap of the five features with the largest $|\phi_j|$, across 5 splits ($L = 16$) and across $L \in \{8,16,32\}$; chance top-5 $= 5/d$. $\lambda = 10$ for FairTSK corresponds to $\theta = 0.3$ for the tree (depth 4).
+**Table S51** Stability of the feature-level attribution. Each rule's centred share is distributed over its features in proportion to the normalised $\varrho_{lj}$, giving a profile $\phi_j$ that sums to the gap and does not depend on the numbering of the rules; for the fair tree, each leaf's share is distributed equally over the features on its path. Spearman: mean pairwise rank correlation of $|\phi_j|$; top-5: mean pairwise overlap of the five features with the largest $|\phi_j|$, across 5 splits ($L = 16$) and across $L \in \{8,16,32\}$; chance top-5 $= 5/d$. $\lambda = 10$ for FairTSK corresponds to $\theta = 0.3$ for the tree (depth 4).
 
 | **Dataset** | $d$ | **λ** | **FairTSK: across splits (Spearman / top-5)** | **FairTSK: across L (Spearman / top-5)** | **Fair tree: across splits (Spearman / top-5)** | **Chance top-5** | **Most important features (FairTSK, L = 16)** |
 |---|---|---|---|---|---|---|---|
@@ -1050,7 +1052,7 @@ The five features that carry most of the gap agree across splits in 50–100% of
 
 Each epoch of FairTSK costs $O(nLd)$ time and $O(BL + Ld)$ memory per mini-batch of size $B$, with $L(4d + 1)$ parameters: (2) evaluates $L \times d$ standardised distances per sample, the consequents are $L$ inner products of length $d$, and the softmax and the regularisers of (3) add $O(L)$ and $O(Ld)$.
 
-**Table S51** Ablation (mean over 3 splits): accuracy at $\lambda_{f} = 0$, FDP at $\lambda_{f} = 10$, and normalised entropy of mean rule usage (1 = uniform) at $\lambda_{f} = 0$.
+**Table S52** Ablation (mean over 3 splits): accuracy at $\lambda_{f} = 0$, FDP at $\lambda_{f} = 10$, and normalised entropy of mean rule usage (1 = uniform) at $\lambda_{f} = 0$.
 
 | **Variant**         | **COMPAS: acc (λ=0) / FDP (λ=10) / usage entropy** | **Bank: acc (λ=0) / FDP (λ=10) / usage entropy** | **Adult: acc (λ=0) / FDP (λ=10) / usage entropy** |
 |---|---|---|---|
@@ -1066,7 +1068,7 @@ Each epoch of FairTSK costs $O(nLd)$ time and $O(BL + Ld)$ memory per mini-batch
 
 Accuracy without a penalty changes by at most 0.4 points when the number of rules varies from 4 to 64 or the temperature or the gates change; FDP under $\lambda_f = 10$ varies by up to 0.009 on Adult. Without load balancing the normalised entropy of rule usage falls from 1.00 to 0.56 on Adult and 0.75 on Bank, i.e. a few rules absorb most samples, which makes an audit less informative.
 
-**Table S52** Seconds per epoch (mean of 3 epochs, one CPU thread, batch size 1024) on Census-KDD.
+**Table S53** Seconds per epoch (mean of 3 epochs, one CPU thread, batch size 1024) on Census-KDD.
 
 | $n$ | **DNN** | **FairTSK L=16** | **FairTSK L=64** |
 |---|---|---|---|
@@ -1083,7 +1085,7 @@ On Census-KDD ($d = 469$), the epoch time with 16 rules grows from 0.043 s at $n
 
 The ACSIncome task of Folktables (Ding et al. 2021) was built with folktables 0.0.12 from the 2018 American Community Survey 1-year person file for California (195,665 persons; the Folktables filter keeps persons over 16 with income above 100 USD and positive working hours; favourable outcome: income above 50,000 USD, base rate 0.41). Inputs: age, class of worker, education, marital status, occupation, place of birth, relationship, hours worked per week, race and (for the group *young*) sex; categorical codes are one-hot encoded (about 780 encoded features). The protected group is sex (women; sex is then not an input) or the fuzzy group *young* of Section 3 (age is then not an input). The subsampling is that of Census-KDD, with 10 random splits instead of 5, each with stratified subsamples of 60,000 training, 20,000 validation and 20,000 test instances, FairTSK with $L = 16$ and the regularisers and early stopping of Section 5.
 
-**Table S53** Displacement on ACSIncome (FairTSK, test data, means over 10 splits). U: unconstrained; RL: rule-local penalty; T: total penalty. $\mathcal R$, $\mathcal W$ and the gap at score level; retained: score-level gap divided by that of U. Corr. with U and changed decisions: agreement with U of the same split, as in Table S26. Paired tests, including agreement relative to the reseeded model, are in Table S54.
+**Table S54** Displacement on ACSIncome (FairTSK, test data, means over 10 splits). U: unconstrained; RL: rule-local penalty; T: total penalty. $\mathcal R$, $\mathcal W$ and the gap at score level; retained: score-level gap divided by that of U. Corr. with U and changed decisions: agreement with U of the same split, as in Table S26. Paired tests, including agreement relative to the reseeded model, are in Table S55.
 
 | **Group** | **Model** | **acc.** | **FDP** | $\mathcal R$ | $\mathcal W$ | **score gap** | **retained** | **corr. with U** | **changed decisions** |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1098,7 +1100,7 @@ The ACSIncome task of Folktables (Ding et al. 2021) was built with folktables 0.
 | *young* | RL, λ=100 | 0.815 | 0.297 | −0.256 | 0.000 | −0.255 | 0.98 | 0.985 | 4.3% |
 | *young* | T, λ=10 | 0.785 | 0.127 | −0.047 | +0.021 | −0.026 | 0.10 | 0.867 | 10.9% |
 
-**Table S54** Paired changes from U of the same split on ACSIncome (models as in Table S53), with the Nadeau–Bengio corrected $p$. 90% CI of Δ score gap: corrected 90% confidence interval of the change of the signed score-level gap; rel.: its largest absolute end divided by the absolute score-level gap of U. Δ corr. and Δ changed decisions vs U2: paired difference from the reseeded unconstrained model in the correlation with U and in the share of decisions that differ from U.
+**Table S55** Paired changes from U of the same split on ACSIncome (models as in Table S54), with the Nadeau–Bengio corrected $p$. 90% CI of Δ score gap: corrected 90% confidence interval of the change of the signed score-level gap; rel.: its largest absolute end divided by the absolute score-level gap of U. Δ corr. and Δ changed decisions vs U2: paired difference from the reseeded unconstrained model in the correlation with U and in the share of decisions that differ from U.
 
 | **Group** | **Model** | **Δ$\mathcal R$** ($p$) | **Δ abs. score gap** ($p$) | **90% CI of Δ score gap** | **rel.** | **Δ corr. vs U2** ($p$) | **Δ changed decisions vs U2** ($p$) |
 |---|---|---|---|---|---|---|---|
@@ -1111,20 +1113,20 @@ The ACSIncome task of Folktables (Ding et al. 2021) was built with folktables 0.
 | *young* | RL, λ=100 | −0.185 (< 0.001) | −0.006 (0.043) | [+0.001, +0.011] | 0.04 | −0.011 (< 0.001) | +2.3 pts (< 0.001) |
 | *young* | T, λ=10 | +0.023 (0.001) | −0.235 (< 0.001) | [+0.227, +0.243] | 0.93 | −0.130 (< 0.001) | +8.9 pts (< 0.001) |
 
-**Table S55** Total (T), share (S, $\lambda = 10$ only) and split-share (RW) penalties on ACSIncome (FairTSK, test data, means over 10 splits). $K$ and $C_{RW}$ as in Section 6.6 of the main article; within-cell gap: mean over 16 k-means cells of the absolute decision-level gap, weighted by the cell's share, as in Table S45. $p$: paired Nadeau–Bengio test, total minus split-share; not adjusted for multiplicity.
+**Table S56** Total (T), share (S, $\lambda = 10$ only) and split-share (RW) penalties on ACSIncome (FairTSK, test data, means over 10 splits). $C_{RW}$ as in Section 6.6 of the main article; within-cell gap: mean over 16 k-means cells of the absolute decision-level gap, weighted by the cell's share, as in Table S46. $p$: paired Nadeau–Bengio test, total minus split-share; not adjusted for multiplicity.
 
-| **Group** | **λ** | **acc. T / RW** ($p$) | **FDP T / RW** ($p$) | **abs. score gap T / S / RW** | $K$ **T / S / RW** ($p$, T vs RW) | $C_{RW}$ **RW** | **within-cell gap T / RW** ($p$) |
-|---|---|---|---|---|---|---|---|
-| sex | 3 | 0.820 / 0.821 (0.200) | 0.047 / 0.050 (0.058) | 0.039 / — / 0.042 | 0.020 / — / 0.000 (< 0.001) | 0.000 | 0.038 / 0.040 (0.225) |
-| sex | 10 | 0.816 / 0.816 (0.655) | 0.022 / 0.023 (0.652) | 0.018 / 0.019 / 0.020 | 0.036 / 0.002 / 0.000 (< 0.001) | 0.000 | 0.031 / 0.030 (0.550) |
-| sex | 30 | 0.813 / 0.813 (0.480) | 0.011 / 0.010 (0.655) | 0.008 / — / 0.008 | 0.031 / — / 0.000 (< 0.001) | 0.001 | 0.030 / 0.030 (0.663) |
-| *young* | 3 | 0.803 / 0.800 (0.116) | 0.189 / 0.179 (0.142) | 0.075 / — / 0.083 | 0.072 / — / 0.000 (< 0.001) | 0.000 | 0.065 / 0.062 (0.489) |
-| *young* | 10 | 0.785 / 0.786 (0.936) | 0.127 / 0.130 (0.766) | 0.026 / 0.030 / 0.031 | 0.109 / 0.044 / 0.000 (< 0.001) | 0.000 | 0.062 / 0.053 (0.124) |
-| *young* | 30 | 0.777 / 0.768 (< 0.001) | 0.099 / 0.081 (0.021) | 0.008 / — / 0.010 | 0.140 / — / 0.001 (< 0.001) | 0.001 | 0.063 / 0.053 (0.027) |
+| **Group** | **λ** | **acc. T / RW** ($p$) | **FDP T / RW** ($p$) | **abs. score gap T / S / RW** | $C_{RW}$ **T / S / RW** ($p$, T vs RW) | **within-cell gap T / RW** ($p$) |
+|---|---|---|---|---|---|---|
+| sex | 3 | 0.820 / 0.821 (0.200) | 0.047 / 0.050 (0.058) | 0.039 / — / 0.042 | 0.036 / — / 0.000 (< 0.001) | 0.038 / 0.040 (0.225) |
+| sex | 10 | 0.816 / 0.816 (0.655) | 0.022 / 0.023 (0.652) | 0.018 / 0.019 / 0.020 | 0.055 / 0.028 / 0.000 (< 0.001) | 0.031 / 0.030 (0.550) |
+| sex | 30 | 0.813 / 0.813 (0.480) | 0.011 / 0.010 (0.655) | 0.008 / — / 0.008 | 0.047 / — / 0.001 (< 0.001) | 0.030 / 0.030 (0.663) |
+| *young* | 3 | 0.803 / 0.800 (0.116) | 0.189 / 0.179 (0.142) | 0.075 / — / 0.083 | 0.096 / — / 0.000 (< 0.001) | 0.065 / 0.062 (0.489) |
+| *young* | 10 | 0.785 / 0.786 (0.936) | 0.127 / 0.130 (0.766) | 0.026 / 0.030 / 0.031 | 0.137 / 0.074 / 0.000 (< 0.001) | 0.062 / 0.053 (0.124) |
+| *young* | 30 | 0.777 / 0.768 (< 0.001) | 0.099 / 0.081 (0.021) | 0.008 / — / 0.010 | 0.154 / — / 0.001 (< 0.001) | 0.063 / 0.053 (0.027) |
 
 **Further Folktables settings.** ACSIncome for New York and Texas and ACSEmployment for California were built in the same way (data/README.md of the code archive) and run with the same protocol, with sex as protected group; the mixture of experts with a linear softmax gate of Table S35 (unconstrained, rule-local penalty $\lambda = 100$, total penalty $\lambda = 10$) was run on all Folktables settings. On ACSEmployment the favourable rates of women and men differ (0.42 and 0.49), but the score-level gap of the unconstrained model is only 0.005, so displacement is not defined there; the task is informative only about compensation.
 
-**Table S56** Displacement on all Folktables settings (FairTSK, test data, means over 10 splits). U: unconstrained; RL: rule-local penalty at $\lambda$; retained: score-level gap divided by that of U; 90% CI of Δ gap: Nadeau–Bengio corrected interval of the change of the signed score-level gap and, in parentheses, its largest absolute end relative to the absolute gap of U; changed decisions: share of decisions that differ from U for RL and for U trained with another seed (U2), with the paired corrected $p$.
+**Table S57** Displacement on all Folktables settings (FairTSK, test data, means over 10 splits). U: unconstrained; RL: rule-local penalty at $\lambda$; retained: score-level gap divided by that of U; 90% CI of Δ gap: Nadeau–Bengio corrected interval of the change of the signed score-level gap and, in parentheses, its largest absolute end relative to the absolute gap of U; changed decisions: share of decisions that differ from U for RL and for U trained with another seed (U2), with the paired corrected $p$.
 
 | **Task, group** | **U:** $\mathcal R$ / $\mathcal W$ / **gap** | **λ** | **RL:** $\mathcal R$ / $\mathcal W$ / **gap** | **retained** | **90% CI of Δ gap (rel.)** | **FDP U / RL** | **changed decisions RL / U2** ($p$) |
 |---|---|---|---|---|---|---|---|
@@ -1139,27 +1141,27 @@ The ACSIncome task of Folktables (Ding et al. 2021) was built with folktables 0.
 | Employment CA, sex | +0.003 / +0.001 / +0.005 | 30 | +0.006 / 0.000 / +0.006 | 1.32 | [0.000, +0.003] (0.71) | 0.008 / 0.008 | 2.2% / 2.0% (0.237) |
 | Employment CA, sex | +0.003 / +0.001 / +0.005 | 100 | +0.005 / 0.000 / +0.005 | 1.14 | [−0.001, +0.002] (0.52) | 0.008 / 0.007 | 2.4% / 2.0% (0.033) |
 
-**Table S57** Total (T) and split-share (RW) penalties on all Folktables settings (FairTSK, test data, means over splits): accuracy, decision-level FDP, absolute score-level gap, compensation $K$ (paired corrected $p$, T minus RW) and within-cell gap on 16 k-means cells.
+**Table S58** Total (T) and split-share (RW) penalties on all Folktables settings (FairTSK, test data, means over splits): accuracy, decision-level FDP, absolute score-level gap, total compensation $C_{RW}$ (paired corrected $p$, T minus RW) and within-cell gap on 16 k-means cells.
 
-| **Task, group** | **λ** | **acc. T / RW** | **FDP T / RW** | **abs. score gap T / RW** | $K$ **T / RW** ($p$) | **within-cell gap T / RW** ($p$) |
+| **Task, group** | **λ** | **acc. T / RW** | **FDP T / RW** | **abs. score gap T / RW** | $C_{RW}$ **T / RW** ($p$) | **within-cell gap T / RW** ($p$) |
 |---|---|---|---|---|---|---|
-| Income CA, sex | 3 | 0.820 / 0.821 | 0.047 / 0.050 | 0.039 / 0.042 | 0.020 / 0.000 (< 0.001) | 0.038 / 0.040 (0.225) |
-| Income CA, sex | 10 | 0.816 / 0.816 | 0.022 / 0.023 | 0.018 / 0.020 | 0.036 / 0.000 (< 0.001) | 0.031 / 0.030 (0.550) |
-| Income CA, sex | 30 | 0.813 / 0.813 | 0.011 / 0.010 | 0.008 / 0.008 | 0.031 / 0.000 (< 0.001) | 0.030 / 0.030 (0.663) |
-| Income CA, *young* | 3 | 0.803 / 0.800 | 0.189 / 0.179 | 0.075 / 0.083 | 0.072 / 0.000 (< 0.001) | 0.065 / 0.062 (0.489) |
-| Income CA, *young* | 10 | 0.785 / 0.786 | 0.127 / 0.130 | 0.026 / 0.031 | 0.109 / 0.000 (< 0.001) | 0.062 / 0.053 (0.124) |
-| Income CA, *young* | 30 | 0.777 / 0.768 | 0.099 / 0.081 | 0.008 / 0.010 | 0.140 / 0.001 (< 0.001) | 0.063 / 0.053 (0.027) |
-| Income NY, sex | 3 | 0.803 / 0.804 | 0.042 / 0.044 | 0.036 / 0.039 | 0.025 / 0.000 (0.003) | 0.047 / 0.047 (0.917) |
-| Income NY, sex | 10 | 0.800 / 0.801 | 0.019 / 0.018 | 0.017 / 0.018 | 0.036 / 0.000 (< 0.001) | 0.034 / 0.033 (0.592) |
-| Income NY, sex | 30 | 0.799 / 0.798 | 0.007 / 0.006 | 0.007 / 0.008 | 0.037 / 0.001 (0.002) | 0.030 / 0.030 (0.802) |
-| Income TX, sex | 3 | 0.809 / 0.810 | 0.059 / 0.062 | 0.048 / 0.050 | 0.010 / 0.000 (0.006) | 0.045 / 0.048 (0.074) |
-| Income TX, sex | 10 | 0.804 / 0.804 | 0.026 / 0.027 | 0.021 / 0.023 | 0.022 / 0.000 (< 0.001) | 0.034 / 0.033 (0.752) |
-| Income TX, sex | 30 | 0.800 / 0.799 | 0.010 / 0.009 | 0.008 / 0.007 | 0.028 / 0.001 (< 0.001) | 0.033 / 0.033 (0.682) |
-| Employment CA, sex | 3 | 0.815 / 0.815 | 0.008 / 0.007 | 0.005 / 0.007 | 0.035 / 0.010 (< 0.001) | 0.043 / 0.044 (0.570) |
-| Employment CA, sex | 10 | 0.815 / 0.814 | 0.006 / 0.007 | 0.005 / 0.005 | 0.034 / 0.001 (< 0.001) | 0.044 / 0.044 (0.914) |
-| Employment CA, sex | 30 | 0.815 / 0.813 | 0.006 / 0.006 | 0.005 / 0.004 | 0.030 / 0.001 (< 0.001) | 0.044 / 0.045 (0.267) |
+| Income CA, sex | 3 | 0.820 / 0.821 | 0.047 / 0.050 | 0.039 / 0.042 | 0.036 / 0.000 (< 0.001) | 0.038 / 0.040 (0.225) |
+| Income CA, sex | 10 | 0.816 / 0.816 | 0.022 / 0.023 | 0.018 / 0.020 | 0.055 / 0.000 (< 0.001) | 0.031 / 0.030 (0.550) |
+| Income CA, sex | 30 | 0.813 / 0.813 | 0.011 / 0.010 | 0.008 / 0.008 | 0.047 / 0.001 (< 0.001) | 0.030 / 0.030 (0.663) |
+| Income CA, *young* | 3 | 0.803 / 0.800 | 0.189 / 0.179 | 0.075 / 0.083 | 0.096 / 0.000 (< 0.001) | 0.065 / 0.062 (0.489) |
+| Income CA, *young* | 10 | 0.785 / 0.786 | 0.127 / 0.130 | 0.026 / 0.031 | 0.137 / 0.000 (< 0.001) | 0.062 / 0.053 (0.124) |
+| Income CA, *young* | 30 | 0.777 / 0.768 | 0.099 / 0.081 | 0.008 / 0.010 | 0.154 / 0.001 (< 0.001) | 0.063 / 0.053 (0.027) |
+| Income NY, sex | 3 | 0.803 / 0.804 | 0.042 / 0.044 | 0.036 / 0.039 | 0.049 / 0.001 (< 0.001) | 0.047 / 0.047 (0.917) |
+| Income NY, sex | 10 | 0.800 / 0.801 | 0.019 / 0.018 | 0.017 / 0.018 | 0.061 / 0.000 (< 0.001) | 0.034 / 0.033 (0.592) |
+| Income NY, sex | 30 | 0.799 / 0.798 | 0.007 / 0.006 | 0.007 / 0.008 | 0.061 / 0.001 (< 0.001) | 0.030 / 0.030 (0.802) |
+| Income TX, sex | 3 | 0.809 / 0.810 | 0.059 / 0.062 | 0.048 / 0.050 | 0.035 / 0.000 (< 0.001) | 0.045 / 0.048 (0.074) |
+| Income TX, sex | 10 | 0.804 / 0.804 | 0.026 / 0.027 | 0.021 / 0.023 | 0.046 / 0.000 (< 0.001) | 0.034 / 0.033 (0.752) |
+| Income TX, sex | 30 | 0.800 / 0.799 | 0.010 / 0.009 | 0.008 / 0.007 | 0.046 / 0.002 (< 0.001) | 0.033 / 0.033 (0.682) |
+| Employment CA, sex | 3 | 0.815 / 0.815 | 0.008 / 0.007 | 0.005 / 0.007 | 0.046 / 0.012 (< 0.001) | 0.043 / 0.044 (0.570) |
+| Employment CA, sex | 10 | 0.815 / 0.814 | 0.006 / 0.007 | 0.005 / 0.005 | 0.044 / 0.002 (< 0.001) | 0.044 / 0.044 (0.914) |
+| Employment CA, sex | 30 | 0.815 / 0.813 | 0.006 / 0.006 | 0.005 / 0.004 | 0.039 / 0.001 (< 0.001) | 0.044 / 0.045 (0.267) |
 
-**Table S58** Mixture of experts with a linear softmax gate on the Folktables settings (test data, means over 10 splits): decomposition of the unconstrained model (U) and of the rule-local penalty (RL, $\lambda = 100$), retained score-level gap, shift of $\mathcal R$ with the paired corrected $p$, and FDP and accuracy of U, RL and the total penalty at $\lambda = 10$.
+**Table S59** Mixture of experts with a linear softmax gate on the Folktables settings (test data, means over 10 splits): decomposition of the unconstrained model (U) and of the rule-local penalty (RL, $\lambda = 100$), retained score-level gap, shift of $\mathcal R$ with the paired corrected $p$, and FDP and accuracy of U, RL and the total penalty at $\lambda = 10$.
 
 | **Task, group** | **MoE U:** $\mathcal R$ / $\mathcal W$ / **gap** | **MoE RL (λ=100):** $\mathcal R$ / $\mathcal W$ / **gap** | **retained** | **Δ$\mathcal R$** ($p$) | **FDP U / RL / T10** | **acc. U / RL / T10** |
 |---|---|---|---|---|---|---|
@@ -1169,7 +1171,7 @@ The ACSIncome task of Folktables (Ding et al. 2021) was built with folktables 0.
 | Income TX, sex | −0.091 / −0.013 / −0.104 | −0.103 / 0.000 / −0.103 | 1.00 | −0.013 (< 0.001) | 0.126 / 0.126 / 0.024 | 0.812 / 0.812 / 0.802 |
 | Employment CA, sex | +0.006 / 0.000 / +0.006 | +0.006 / 0.000 / +0.006 | 1.01 | 0.000 (0.952) | 0.007 / 0.008 / 0.005 | 0.812 / 0.812 / 0.812 |
 
-**Table S59** Where the decisions change on the Folktables settings: rule-local (λ = 30, 100) minus unconstrained FairTSK of the same split, in accuracy, AUC and mean score of each group, and the share of decisions in each group that differ from the unconstrained model, for the rule-local model and for a reseeded unconstrained model (U2). Test data, means over 10 splits.
+**Table S60** Where the decisions change on the Folktables settings: rule-local (λ = 30, 100) minus unconstrained FairTSK of the same split, in accuracy, AUC and mean score of each group, and the share of decisions in each group that differ from the unconstrained model, for the rule-local model and for a reseeded unconstrained model (U2). Test data, means over 10 splits.
 
 | **Task, group** | **λ** | **Δ acc.** | **Δ AUC** | **Δ mean score** $G$ / $\neg G$ | **changed decisions** $G$ / $\neg G$ | **reseeded U2: changed decisions** $G$ / $\neg G$ |
 |---|---|---|---|---|---|---|

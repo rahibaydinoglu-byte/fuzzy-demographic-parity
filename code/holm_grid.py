@@ -1,5 +1,5 @@
 """Holm correction of the paired grid comparisons split-share vs total penalty (results/tables/r9_bylam.csv; 45 dataset-lambda
-pairs per family: accuracy, decision-level FDP, compensation K) and 90%/95% intervals of the dataset-level differences
+pairs per family: accuracy, decision-level FDP, total compensation C_RW, stored as K) and 90%/95% intervals of the dataset-level differences
 (split-share minus total) of test-front HV, validation-selected HV and accuracy (results/tables/r9_fam_perseed.csv, N = 8).
 Writes results/tables/holm_grid.csv and prints the intervals."""
 import os, numpy as np, pandas as pd

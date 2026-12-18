@@ -8,7 +8,7 @@ R = os.path.join(os.path.dirname(__file__), '..', 'results'); OUT = os.path.join
 DS = ['ACSIncome', 'ACSIncomeAge']; DSN = {'ACSIncome': 'ACSIncome (sex)', 'ACSIncomeAge': 'ACSIncome (*young*)'}
 RATIO = 0.2 / 0.6
 d = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(f'{R}/r11_*_[0-9].csv'))], ignore_index=True)
-d['gap'] = d.routing + d.within; d['K'] = d[['C', 'E']].max(axis=1)
+d['gap'] = d.routing + d.within; d['K'] = d['C_RW']   # total compensation C_RW (7)
 def nbp(x):
     x = np.asarray(x, float); k = len(x); sd = x.std(ddof=1)
     return 1.0 if sd == 0 else float(2 * stats.t.sf(abs(x.mean() / np.sqrt((1 / k + RATIO) * sd ** 2)), k - 1))
@@ -42,13 +42,13 @@ for ds in DS:
         rows.append('| ' + ' | '.join(cells) + ' |')
 open(f'{OUT}/acs_disp.md', 'w').write(neg('\n'.join(rows)) + '\n'); print('\n'.join(rows))
 open(f'{OUT}/acs_test.md', 'w').write(neg('\n'.join(rows2)) + '\n'); print('\n'.join(rows2))
-rows = ['| **Group** | **λ** | **acc. T / RW** ($p$) | **FDP T / RW** ($p$) | **abs. score gap T / S / RW** | $K$ **T / S / RW** ($p$, T vs RW) | $C_{RW}$ **RW** | **within-cell gap T / RW** ($p$) |', '|---|---|---|---|---|---|---|---|']
+rows = ['| **Group** | **λ** | **acc. T / RW** ($p$) | **FDP T / RW** ($p$) | **abs. score gap T / S / RW** | $C_{RW}$ **T / S / RW** ($p$, T vs RW) | **within-cell gap T / RW** ($p$) |', '|---|---|---|---|---|---|---|']
 for ds in DS:
     for lam in (3, 10, 30):
         t = per(ds, f'T{lam}'); w = per(ds, f'RW{lam}'); s = per(ds, 'S10') if lam == 10 else None
         sg = a3(s.gap.abs().mean()) if s is not None else '—'; sk = a3(s.K.mean()) if s is not None else '—'
         rows.append(f'| {DSS[ds]} | {lam} | {t.te_acc.mean():.3f} / {w.te_acc.mean():.3f} ({fp(nbp(t.te_acc - w.te_acc))}) | {t.te_fdp.mean():.3f} / {w.te_fdp.mean():.3f} ({fp(nbp(t.te_fdp - w.te_fdp))}) | '
-                    f'{a3(t.gap.abs().mean())} / {sg} / {a3(w.gap.abs().mean())} | {a3(t.K.mean())} / {sk} / {a3(w.K.mean())} ({fp(nbp(t.K - w.K))}) | {a3(abs(w.C_RW.mean()) if abs(w.C_RW.mean()) < 5e-4 else w.C_RW.mean())} | '
+                    f'{a3(t.gap.abs().mean())} / {sg} / {a3(w.gap.abs().mean())} | {a3(t.K.mean())} / {sk} / {a3(w.K.mean())} ({fp(nbp(t.K - w.K))}) | '
                     f'{t.sub_mean.mean():.3f} / {w.sub_mean.mean():.3f} ({fp(nbp(t.sub_mean - w.sub_mean))}) |')
 open(f'{OUT}/acs_comp.md', 'w').write(neg('\n'.join(rows)) + '\n'); print('\n'.join(rows))
 print(d.groupby('dataset').seed.nunique().to_dict())

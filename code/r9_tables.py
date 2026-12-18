@@ -1,11 +1,10 @@
 """Tables and figure for Section 6.6: total, share and split-share penalties on FairTSK (and the mixtures of experts).
-Reads results/r8_*.csv (total, share, unconstrained, MoE) and the split-share rows of results/r9_*.csv / r9s_*.csv
-(round9.py; the other rows of r9_*.csv are identical to round8.py). Compensation measures per model:
-  C   = sum_l |s_l| - |Delta|                 compensation between rules (centred shares, c = E[f])
-  E   = |R| + |W| - |Delta|                   compensation between the routing and the within-rule term
-  K   = max(C, E)                             a lower bound on the total compensation C_RW = sum_l (|rho_l| + |omega_l|) - |Delta|
-  C_RW is stored by round9.py for the split-share rows (and for all rows of r9_*.csv).
-Writes paper_v4/tables/{pen3,pen3_bylam,moe3}.md, paper_v4/figures/fig_compensation.{png,pdf}, results/tables/r9_*.csv."""
+Reads results/r9_*.csv (round9.py, all methods, all splits). The rows other than the split-share penalty are checked
+against results/r8_*.csv (round8.py) and the split-share rows against results/r9s_*.csv; both must agree to 1e-9.
+Compensation per model: the total compensation C_RW = sum_l (|rho_l| + |omega_l|) - |Delta| (column comp_split; stored
+as K below), the compensation between rules C = sum_l |s_l| - |Delta| and E = |R| + |W| - |Delta| (compensation between
+the routing and the within-rule term); max(C, E) <= C_RW.
+Writes paper_v4/tables/{pen3,pen3_bylam,moe3,hvdiff}.md, paper_v4/figures/fig_compensation.{png,pdf}, results/tables/r9_*.csv."""
 import os, glob, json, re, numpy as np, pandas as pd
 from decimal import Decimal, ROUND_HALF_UP
 from scipy import stats
@@ -27,12 +26,18 @@ def valfront(g):
     keep = [i for i, (a, f) in enumerate(pts) if not ((pts[:, 0] >= a) & (pts[:, 1] <= f) & ((pts[:, 0] > a) | (pts[:, 1] < f))).any()]
     return g.iloc[keep]
 
+A = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(f'{R}/r9_*_[0-9]*.csv'))], ignore_index=True)
+KEY = ['dataset', 'seed', 'model', 'method', 'cfg']; CHK = ['te_acc', 'te_fdp', 'va_acc', 'va_fdp', 'routing', 'within', 'compensation']
 r8 = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(f'{R}/r8_*_[0-9]*.csv'))], ignore_index=True)
-sp = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(f'{R}/r9s_*_[0-9]*.csv'))] +
-               [pd.read_csv(f).query("method == 'split'") for f in sorted(glob.glob(f'{R}/r9_*_[0-9]*.csv'))], ignore_index=True)
-A = pd.concat([r8, sp], ignore_index=True); A['lam'] = A.cfg.apply(lambda c: json.loads(c)['lam'])
-A['gapabs'] = (A.routing + A.within).abs(); A['E'] = A.routing.abs() + A.within.abs() - A.gapabs; A['K'] = A[['compensation', 'E']].max(axis=1)
-assert not A.duplicated(['dataset', 'seed', 'model', 'method', 'cfg']).any()
+r9s = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(f'{R}/r9s_*_[0-9]*.csv'))], ignore_index=True)
+for ref, sel in ((r8, A.method != 'split'), (r9s, A.method == 'split')):
+    m = A[sel].merge(ref, on=KEY, suffixes=('', '_ref'))
+    print('reproduction check:', len(m), 'rows matched; max abs difference', max(float((m[c] - m[c + '_ref']).abs().max()) for c in CHK))
+assert len(A[A.method != 'split'].merge(r8, on=KEY)) == len(r8)
+A['lam'] = A.cfg.apply(lambda c: json.loads(c)['lam'])
+A['gapabs'] = (A.routing + A.within).abs(); A['E'] = A.routing.abs() + A.within.abs() - A.gapabs; A['K'] = A.comp_split
+assert (A[['compensation', 'E']].max(axis=1) <= A.K + 1e-6).all()
+assert not A.duplicated(KEY).any()
 ALL = [d for d in DS + ['AdultAge'] if d in set(A.dataset)]
 maj = {d: (lambda y: max(y.mean(), 1 - y.mean()))(LOADERS[d]()[1]) for d in ALL}
 
@@ -48,7 +53,7 @@ for (ds, seed), g in A[A.model == 'TSK'].groupby(['dataset', 'seed']):
                          C=op.compensation, E=op.E, K=op.K, lam=op.lam, feas=len(ok) > 0))
 F = pd.DataFrame(rows); F.to_csv(f'{T}/r9_fam_perseed.csv', index=False)
 M = F.groupby(['ds', 'family']).mean(numeric_only=True)
-out = ['| **Dataset** | **HV T** | **HV S** | **HV RW** | **HV val. T** | **HV val. S** | **HV val. RW** | **acc T** | **FDP T** | **acc RW** | **FDP RW** | $K$ **T** | $K$ **S** | $K$ **RW** |',
+out = ['| **Dataset** | **HV T** | **HV S** | **HV RW** | **HV val. T** | **HV val. S** | **HV val. RW** | **acc T** | **FDP T** | **acc RW** | **FDP RW** | $C_{RW}$ **T** | $C_{RW}$ **S** | $C_{RW}$ **RW** |',
        '|' + '---|' * 14]
 for d in ALL:
     m = {f: M.loc[(d, f)] for f in FAM}
@@ -64,6 +69,19 @@ for a, b in [('split', 'total'), ('split', 'share'), ('share', 'total')]:
 G = F[F.ds == 'AdultAge'].pivot(index='seed', columns='family', values=['hv', 'hvv', 'acc', 'fdp', 'K'])
 for a, b in [('split', 'total'), ('split', 'share')]:
     print('  AdultAge', a, b, {m: (round((G[(m, a)] - G[(m, b)]).mean(), 4), round(nb(G[(m, a)] - G[(m, b)]), 3)) for m in ['hv', 'hvv', 'acc', 'fdp', 'K']})
+# ---------------- per-dataset differences, split-share minus total (supplement)
+def nbci(x, level=.95, ratio=0.2 / 0.6):
+    x = np.asarray(x, float); k = len(x); se = np.sqrt((1 / k + ratio) * x.var(ddof=1)); t = stats.t.ppf(0.5 + level / 2, k - 1)
+    return x.mean(), x.mean() - t * se, x.mean() + t * se
+def s4(v): s_ = f'{v:+.3f}'; return '0.000' if s_ in ('+0.000', '-0.000') else s_
+out = ['| **Dataset** | **splits** | **HV T** | **Δ HV [95% CI]** | **rel.** | **Δ HV val. [95% CI]** | **Δ acc. [95% CI]** | **Δ FDP [95% CI]** |', '|---|---|---|---|---|---|---|---|']
+for d in ALL:
+    G = F[F.ds == d].pivot(index='seed', columns='family', values=['hv', 'hvv', 'acc', 'fdp']); cells = []
+    for mtr in ['hv', 'hvv', 'acc', 'fdp']:
+        mu, lo, hi = nbci(G[(mtr, 'split')] - G[(mtr, 'total')]); cells.append(f'{s4(mu)} [{s4(lo)}, {s4(hi)}]')
+        if mtr == 'hv': cells.append(f'{mu / G[("hv", "total")].mean():+.2f}')
+    out.append(f'| {DSN.get(d, d)} | {len(G)} | {r3(G[("hv", "total")].mean())} | ' + ' | '.join(cells) + ' |')
+w('hvdiff', '\n'.join(out)); print('\n'.join(out))
 # ---------------- by lambda (supplement)
 TS = A[A.model == 'TSK']; out = []; CL = []
 for d in ALL:
@@ -72,13 +90,13 @@ for d in ALL:
         r = dict(ds=d, lam=lam)
         for f in FAM: r.update({f'K_{f}': x[f].K.mean(), f'gap_{f}': x[f].gapabs.mean(), f'acc_{f}': x[f].te_acc.mean(), f'fdp_{f}': x[f].te_fdp.mean()})
         r['CRW_split'] = x['split'].comp_split.mean()
-        r['C_share'] = x['share'].compensation.mean()
+        r['C_share'] = x['share'].compensation.mean(); r['E_share'] = x['share'].E.mean()
         r['p_K_split_total'] = nb(x['total'].K - x['split'].K); r['p_acc_split_total'] = nb(x['total'].te_acc - x['split'].te_acc)
         r['p_fdp_split_total'] = nb(x['total'].te_fdp - x['split'].te_fdp); CL.append(r)
 CL = pd.DataFrame(CL); CL.to_csv(f'{T}/r9_bylam.csv', index=False)
-out = ['| **Dataset** | **λ** | $K$ **T** | $K$ **S** | $C$ **S** | $K$ **RW** ($p$) | $C_{RW}$ **RW** | **gap T** | **gap S** | **gap RW** | **acc T** | **acc RW** ($p$) | **FDP T** | **FDP RW** ($p$) |', '|' + '---|' * 14]
+out = ['| **Dataset** | **λ** | $C_{RW}$ **T** | $C_{RW}$ **S** | $C$ **S** | $E$ **S** | $C_{RW}$ **RW** ($p$) | **gap T** | **gap S** | **gap RW** | **acc T** | **acc RW** ($p$) | **FDP T** | **FDP RW** ($p$) |', '|' + '---|' * 14]
 for _, r in CL.iterrows():
-    out.append(f"| {DSN.get(r.ds, r.ds)} | {int(r.lam)} | {r3(r.K_total)} | {r3(r.K_share)} | {r3(r.C_share)} | {r3(r.K_split)} ({pf(r.p_K_split_total)}) | {r3(r.CRW_split)} | {r3(r.gap_total)} | {r3(r.gap_share)} | {r3(r.gap_split)} | "
+    out.append(f"| {DSN.get(r.ds, r.ds)} | {int(r.lam)} | {r3(r.K_total)} | {r3(r.K_share)} | {r3(r.C_share)} | {r3(r.E_share)} | {r3(r.K_split)} ({pf(r.p_K_split_total)}) | {r3(r.gap_total)} | {r3(r.gap_share)} | {r3(r.gap_split)} | "
                f"{r3(r.acc_total)} | {r3(r.acc_split)} ({pf(r.p_acc_split_total)}) | {r3(r.fdp_total)} | {r3(r.fdp_split)} ({pf(r.p_fdp_split_total)}) |")
 w('pen3_bylam', '\n'.join(out))
 print(CL.round(3).to_string())
@@ -101,7 +119,7 @@ STY = {'total': ('o-', 'C3', 'total penalty'), 'share': ('s-', 'C1', 'share pena
 for ax, d in zip(axs.ravel(), ['Adult', 'AdultAge', 'COMPAS', 'Default']):
     g = CL[CL.ds == d]
     for f in FAM:
-        mk, col, lab = STY[f]; ax.plot(g.lam, g[f'K_{f}'], mk, color=col, ms=4, label=f'compensation $K$, {lab}')
+        mk, col, lab = STY[f]; ax.plot(g.lam, g[f'K_{f}'], mk, color=col, ms=4, label=f'compensation $C_{{RW}}$, {lab}')
     ax.plot(g.lam, g.gap_total, ':', color='0.35', label='|score-level gap| (all three)')
     ax.set_xscale('log'); ax.set_title(DSN.get(d, d).replace('*', '')); ax.grid(alpha=.3)
 for ax in axs[1]: ax.set_xlabel('λ')

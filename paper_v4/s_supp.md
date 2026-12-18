@@ -194,7 +194,7 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 
 {{TABLE:plainreal}}
 
-**Table {#tbl:moe}.** Mixtures of experts instead of fuzzy antecedents (16 experts; linear softmax gate with sigmoid-linear experts, or MLP experts with one hidden layer of 16 ReLU units and top-2 gating; load balancing, sparsity and training protocol of FairTSK; test data, means over splits). Each cell: $\mathcal R$ / $\mathcal W$ (score level) / decision-level FDP / compensation $K = \max(C, |\mathcal R| + |\mathcal W| - |\Delta_G|)$ (Section 6.6 of the main article). Under the rule-local penalty the shift of $\mathcal R$ is significant for both models on Adult, Adult with *young*, COMPAS and Census-KDD (paired Nadeau–Bengio $p \leq 0.013$; results/tables/moe_shift.csv in the code archive). With top-2 gating an expert can receive no members of a group; its group rate is then undefined and set to zero, which changes the split between $\mathcal R$ and $\mathcal W$ for that expert, its shares and the penalty values, but not the sum $\mathcal R + \mathcal W$ (Theorem 1 holds for any value of an undefined rate).
+**Table {#tbl:moe}.** Mixtures of experts instead of fuzzy antecedents (16 experts; linear softmax gate with sigmoid-linear experts, or MLP experts with one hidden layer of 16 ReLU units and top-2 gating; load balancing, sparsity and training protocol of FairTSK; test data, means over splits). Each cell: $\mathcal R$ / $\mathcal W$ (score level) / decision-level FDP / total compensation $C_{RW}$ (Section 6.6 of the main article). Under the rule-local penalty the shift of $\mathcal R$ is significant for both models on Adult, Adult with *young*, COMPAS and Census-KDD (paired Nadeau–Bengio $p \leq 0.013$; results/tables/moe_shift.csv in the code archive). With top-2 gating an expert can receive no members of a group; its group rate is then undefined and set to zero, which changes the split between $\mathcal R$ and $\mathcal W$ for that expert, its shares and the penalty values, but not the sum $\mathcal R + \mathcal W$ (Theorem 1 holds for any value of an undefined rate).
 
 {{TABLE:moe3}}
 
@@ -236,11 +236,13 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 
 {{TABLE:cmin}}
 
-**Table {#tbl:pen3bylam}.** FairTSK with the total penalty $\lambda\Delta_G^2$ (T), the share penalty $\lambda\Omega_S$ (S) and the split-share penalty $\lambda\Omega_{RW}$ (RW) at each grid value (test data, means over splits). $K = \max(C, |\mathcal R| + |\mathcal W| - |\Delta_G|)$; $C$ S: compensation between rules (7) under the share penalty; $C_{RW}$ RW: total compensation (7) under the split-share penalty; gap: absolute score-level gap. $p$: paired Nadeau–Bengio test over splits, total minus split-share; not adjusted for multiplicity.
+**Table {#tbl:pen3bylam}.** FairTSK with the total penalty $\lambda\Delta_G^2$ (T), the share penalty $\lambda\Omega_S$ (S) and the split-share penalty $\lambda\Omega_{RW}$ (RW) at each grid value (test data, means over splits). $C_{RW}$: total compensation (7); $C$ S: compensation between rules (7) under the share penalty; $E$ S: $|\mathcal R| + |\mathcal W| - |\Delta_G|$, the compensation between the routing and the within-rule term, under the share penalty; gap: absolute score-level gap. $p$: paired Nadeau–Bengio test over splits, total minus split-share; not adjusted for multiplicity.
 
 {{TABLE:pen3_bylam}}
 
-**Table {#tbl:r10sub}.** Subgroup disparity on a partition that the model did not learn: 16 k-means cells fitted on the training inputs of each split. Subgroup mean: mean over cells of the absolute decision-level gap in the cell, weighted by the cell's share of the test data; subgroup max: largest product of a cell's share and its absolute gap, a cell-wise analogue of the subgroup unfairness of Kearns et al. [@kearns], which compares a subgroup's rate with the overall rate. $K$ and $C_{RW}$ as in Section 6.6. T − RW: paired difference, total minus split-share penalty, with the Nadeau–Bengio corrected $p$ (not adjusted for multiplicity). Test data, means over 10 splits.
+**Table {#tbl:hvdiff}.** Split-share minus total penalty on FairTSK, per dataset (test data; the operating point at $\epsilon = 0.05$ as in @mtbl:pen3): mean paired difference over splits with its Nadeau–Bengio corrected 95% confidence interval for the HV of the test front, the HV of the validation-selected front, accuracy and decision-level FDP at the operating point; rel.: difference in test-front HV divided by the HV of the total penalty. No margin was fixed in advance, so the intervals state which differences the data do and do not exclude; they are not tests of equivalence or non-inferiority.
+
+**Table {#tbl:r10sub}.** Subgroup disparity on a partition that the model did not learn: 16 k-means cells fitted on the training inputs of each split. Subgroup mean: mean over cells of the absolute decision-level gap in the cell, weighted by the cell's share of the test data; subgroup max: largest product of a cell's share and its absolute gap, a cell-wise analogue of the subgroup unfairness of Kearns et al. [@kearns], which compares a subgroup's rate with the overall rate. $C_{RW}$ as in Section 6.6. T − RW: paired difference, total minus split-share penalty, with the Nadeau–Bengio corrected $p$ (not adjusted for multiplicity). Test data, means over 10 splits.
 
 {{TABLE:r10_sub}}
 
@@ -248,7 +250,7 @@ The covariance and HGR penalties on age lower the overall age correlation of dec
 
 {{TABLE:r12_cells}}
 
-**Max-share penalty.** $\Omega_{RW}$ squares an $\ell_1$ norm of the shares. Where it is differentiable and non-zero, a stationary point of $\mathcal L_{\log} + \lambda\Omega_{RW}$ is a stationary point of $\mathcal L_{\log} + \lambda'\sqrt{\Omega_{RW}}$ with $\lambda' = 2\lambda\sqrt{\Omega_{RW}}$, and conversely, so as $\lambda$ and $\lambda'$ range over $(0, \infty)$ the two families of objectives have the same stationary points where $\Omega_{RW} > 0$; the square changes how $\lambda$ maps to solutions, and it makes the penalty comparable in scale with $\lambda\Delta_G^2$. A max-share penalty $(\max_l \max(|\rho_l|,|\omega_l|))^2$ bounds every routing and within share but bounds $C_{RW}$ only by $2L$ times its square root. On the same three datasets ($\lambda$ from $10^2$ to $3 \times 10^4$) it also kept $K \leq 0.002$ and traced about the same trade-off (Adult: accuracy 0.829 at FDP 0.013, against 0.832 at 0.012 for the split-share penalty at $\lambda = 10$; Adult with *young*: 0.831 at 0.112 against 0.836 at 0.119; @tbl:r10max), with $\lambda$ two to three orders of magnitude larger.
+**Max-share penalty.** $\Omega_{RW}$ squares an $\ell_1$ norm of the shares. Where it is differentiable and non-zero, a stationary point of $\mathcal L_{\log} + \lambda\Omega_{RW}$ is a stationary point of $\mathcal L_{\log} + \lambda'\sqrt{\Omega_{RW}}$ with $\lambda' = 2\lambda\sqrt{\Omega_{RW}}$, and conversely, so as $\lambda$ and $\lambda'$ range over $(0, \infty)$ the two families of objectives have the same stationary points where $\Omega_{RW} > 0$; the square changes how $\lambda$ maps to solutions, and it makes the penalty comparable in scale with $\lambda\Delta_G^2$. A max-share penalty $(\max_l \max(|\rho_l|,|\omega_l|))^2$ bounds every routing and within share but bounds $C_{RW}$ only by $2L$ times its square root. On the same three datasets ($\lambda$ from $10^2$ to $3 \times 10^4$) it also kept $C_{RW} \leq 0.002$ and traced about the same trade-off (Adult: accuracy 0.829 at FDP 0.013, against 0.832 at 0.012 for the split-share penalty at $\lambda = 10$; Adult with *young*: 0.831 at 0.112 against 0.836 at 0.119; @tbl:r10max), with $\lambda$ two to three orders of magnitude larger.
 
 **Table {#tbl:r10max}.** The max-share penalty $\lambda(\max_l\max(|\rho_l|,|\omega_l|))^2$ against the split-share penalty (test and validation data, means over 10 splits). Abs. score gap: absolute score-level gap.
 
@@ -302,7 +304,7 @@ The ACSIncome task of Folktables [@ding] was built with folktables 0.0.12 from t
 
 {{TABLE:acs_test}}
 
-**Table {#tbl:acscomp}.** Total (T), share (S, $\lambda = 10$ only) and split-share (RW) penalties on ACSIncome (FairTSK, test data, means over 10 splits). $K$ and $C_{RW}$ as in Section 6.6 of the main article; within-cell gap: mean over 16 k-means cells of the absolute decision-level gap, weighted by the cell's share, as in @tbl:r10sub. $p$: paired Nadeau–Bengio test, total minus split-share; not adjusted for multiplicity.
+**Table {#tbl:acscomp}.** Total (T), share (S, $\lambda = 10$ only) and split-share (RW) penalties on ACSIncome (FairTSK, test data, means over 10 splits). $C_{RW}$ as in Section 6.6 of the main article; within-cell gap: mean over 16 k-means cells of the absolute decision-level gap, weighted by the cell's share, as in @tbl:r10sub. $p$: paired Nadeau–Bengio test, total minus split-share; not adjusted for multiplicity.
 
 {{TABLE:acs_comp}}
 
@@ -312,7 +314,7 @@ The ACSIncome task of Folktables [@ding] was built with folktables 0.0.12 from t
 
 {{TABLE:acsx_disp}}
 
-**Table {#tbl:acsxcomp}.** Total (T) and split-share (RW) penalties on all Folktables settings (FairTSK, test data, means over splits): accuracy, decision-level FDP, absolute score-level gap, compensation $K$ (paired corrected $p$, T minus RW) and within-cell gap on 16 k-means cells.
+**Table {#tbl:acsxcomp}.** Total (T) and split-share (RW) penalties on all Folktables settings (FairTSK, test data, means over splits): accuracy, decision-level FDP, absolute score-level gap, total compensation $C_{RW}$ (paired corrected $p$, T minus RW) and within-cell gap on 16 k-means cells.
 
 {{TABLE:acsx_comp}}
 

@@ -7,7 +7,7 @@ from scipy import stats
 R = os.path.join(os.path.dirname(__file__), '..', 'results'); OUT = os.path.join(os.path.dirname(__file__), '..', 'paper_v4', 'tables')
 SETS = [('ACSIncome', 'Income CA, sex'), ('ACSIncomeAge', 'Income CA, *young*'), ('ACSIncomeNY', 'Income NY, sex'), ('ACSIncomeTX', 'Income TX, sex'), ('ACSEmployment', 'Employment CA, sex')]
 a = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(f'{R}/r11_*_[0-9].csv'))] + [pd.read_csv(f) for f in sorted(glob.glob(f'{R}/r13_*_[0-9].csv'))], ignore_index=True)
-a['gap'] = a.routing + a.within; a['K'] = a[['C', 'E']].max(axis=1)
+a['gap'] = a.routing + a.within; a['K'] = a['C_RW']   # total compensation C_RW (7)
 a.groupby(['dataset', 'model']).mean(numeric_only=True).to_csv(f'{R}/tables/r13_summary.csv')
 RATIO = 0.2 / 0.6
 def per(ds, m): return a[(a.dataset == ds) & (a.model == m)].drop_duplicates('seed').set_index('seed').sort_index()
@@ -30,7 +30,7 @@ for ds, lab in avail:
         rows.append(f'| {lab} | {z(uu.routing.mean())} / {z(uu.within.mean())} / {z(uu.gap.mean())} | {lam} | {z(r.routing.mean())} / {z(r.within.mean())} / {z(r.gap.mean())} | '
                     f'{r.gap.mean() / uu.gap.mean():.2f} | [{z(lo)}, {z(hi)}] ({b:.2f}) | {uu.te_fdp.mean():.3f} / {r.te_fdp.mean():.3f} | {100 * r.flip_U.mean():.1f}% / {100 * vv.flip_U.mean():.1f}% ({fp(nbp(df))}) |')
 open(f'{OUT}/acsx_disp.md', 'w').write(neg('\n'.join(rows)) + '\n'); print('\n'.join(rows))
-rows = ['| **Task, group** | **λ** | **acc. T / RW** | **FDP T / RW** | **abs. score gap T / RW** | $K$ **T / RW** ($p$) | **within-cell gap T / RW** ($p$) |', '|---|---|---|---|---|---|---|']
+rows = ['| **Task, group** | **λ** | **acc. T / RW** | **FDP T / RW** | **abs. score gap T / RW** | $C_{RW}$ **T / RW** ($p$) | **within-cell gap T / RW** ($p$) |', '|---|---|---|---|---|---|---|']
 for ds, lab in avail:
     for lam in (3, 10, 30):
         t, w = per(ds, f'T{lam}'), per(ds, f'RW{lam}'); idx = t.index.intersection(w.index); t, w = t.loc[idx], w.loc[idx]
